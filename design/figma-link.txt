@@ -1,0 +1,3 @@
+LINK FIGMA: (dán link chia sẻ tại đây — quyền "Anyone with the link can view")
+
+Hướng dẫn lấy link: mở file thiết kế trên Figma → nút Share (góc trên phải) → chọn "Anyone with the link" → Copy link → thay vào dòng đầu của file này.

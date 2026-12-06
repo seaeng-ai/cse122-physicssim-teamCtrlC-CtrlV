@@ -52,7 +52,8 @@ Bài tập lớn **BTL-04 · CSE122** — **Nhóm Ctrl C Ctrl V** — website d�
 ├── css/                    # styles.css — toàn bộ giao diện Sky UI
 ├── js/                     # app.js, api.js, data.js
 ├── data/db.json            # Dữ liệu mẫu
-├── docs/sitemap.md         # Sitemap & phân công vai trò (tài liệu M1)
+├── docs/                   # Đề xuất, phân công, danh sách màn hình, sitemap
+├── design/figma-link.txt   # Link thiết kế Figma
 └── figma-plugin/           # Plugin tự sinh thiết kế Figma
 ```
 
@@ -66,5 +67,8 @@ Bài tập lớn **BTL-04 · CSE122** — **Nhóm Ctrl C Ctrl V** — website d�
 
 ## Liên kết
 
-- Thiết kế Figma: `[dán link Figma tại đây]`
-- Tài liệu sitemap & phân vai: [docs/sitemap.md](docs/sitemap.md)
+- Thiết kế Figma: xem [design/figma-link.txt](design/figma-link.txt)
+- Đề xuất dự án: [docs/project-proposal.md](docs/project-proposal.md)
+- Phân công & bảng công việc: [docs/team-assignment.md](docs/team-assignment.md)
+- Danh sách màn hình (bảng kiểm kê): [docs/screen-list.md](docs/screen-list.md)
+- Sitemap & phân quyền: [docs/sitemap.md](docs/sitemap.md)
