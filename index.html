@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhysicsSim — Học Vật lý đại cương dễ hơn cùng thí nghiệm ảo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="landing-nav">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>Học Vật lý bằng trải nghiệm</small></span>
+    </div>
+    <div class="links">
+      <a href="index.html">Trang chủ</a>
+      <a href="courses.html">Khóa học</a>
+      <a href="sim-library.html">Thí nghiệm ảo</a>
+      <a href="#process">Tính năng</a>
+    </div>
+    <div class="actions">
+      <a href="login.html" class="btn btn-ghost">Đăng nhập</a>
+      <a href="register.html" class="btn btn-primary">Đăng ký miễn phí</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-split">
+      <div class="hero-copy">
+        <span class="kicker">VẬT LÝ ĐẠI CƯƠNG · CƠ – NHIỆT – ĐIỆN – QUANG</span>
+        <h1>Chạm vào Vật lý.<br>Tự mình khám phá.</h1>
+        <p class="lead">
+          Dự đoán kết quả, chạy thí nghiệm ảo và đối chiếu với quỹ đạo thật.
+          Không cần phòng lab — chỉ cần một trình duyệt.
+        </p>
+        <div class="cta-row">
+          <a href="register.html" class="btn btn-lg btn-accent">Bắt đầu khám phá →</a>
+          <a href="sim-library.html" class="btn btn-lg btn-outline-light">Xem thí nghiệm mẫu</a>
+        </div>
+        <ul class="checklist">
+          <li>Miễn phí cho sinh viên</li>
+          <li>Chạy ngay trên trình duyệt</li>
+          <li>Không cần cài đặt gì cả</li>
+        </ul>
+      </div>
+
+      <div class="demo-window">
+        <div class="demo-head">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="demo-title">PhysicsSim — Thí nghiệm ném xiên</span>
+        </div>
+        <div class="demo-body">
+          <span class="demo-tag" style="top:12px;left:12px">t = 1.45 s</span>
+          <span class="demo-tag" style="top:12px;right:12px">v₀ = 20 m/s</span>
+          <span class="demo-tag" style="top:38px;right:12px">α = 45°</span>
+          <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" aria-label="Minh họa thí nghiệm ném xiên">
+            <rect x="0" y="250" width="520" height="50" fill="#DCEEFF" opacity=".55"/>
+            <line x1="0" y1="250" x2="520" y2="250" stroke="#CBE2FA" stroke-width="2"/>
+            <line x1="95" y1="212" x2="403" y2="80" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="3 5" opacity=".5"/>
+            <path d="M100 210 Q 255 -25 403 78" fill="none" stroke="#0284C7" stroke-width="3.5"/>
+            <path d="M100 210 Q 260 30 468 246" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="8 6"/>
+            <circle cx="252" cy="72" r="9" fill="#F58220" stroke="#A83E12" stroke-width="1.5"/>
+            <path d="M245 70 Q252 62 259 70 M247 75 Q252 80 257 75" stroke="#0F2942" stroke-width="1.2" fill="none"/>
+            <rect x="428" y="64" width="5" height="186" rx="2" fill="#0F2942"/>
+            <rect x="411" y="56" width="38" height="7" rx="3" fill="#0F2942"/>
+            <rect x="400" y="74" width="28" height="4" rx="2" fill="#F58220"/>
+            <path d="M404 78 L410 92 M412 78 L416 92 M420 78 L424 92" stroke="#0F2942" stroke-width="1.6" fill="none"/>
+            <circle cx="88" cy="202" r="9" fill="#FFD9B8"/>
+            <path d="M84 196 Q88 190 92 196" stroke="#0F2942" stroke-width="2.5" fill="none"/>
+            <path d="M88 211 L79 234 M79 234 L68 249 M79 234 L90 249 M84 217 L101 211" stroke="#0F2942" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="101" cy="211" r="4" fill="#F58220"/>
+          </svg>
+        </div>
+        <div class="demo-foot">
+          <span class="legend-item"><span class="legend-dot" style="background:#0284C7"></span>Quỹ đạo thực nghiệm</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#E11D48"></span>Dự đoán của bạn</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="process">
+    <div class="section-head">
+      <h2>Một vòng học tập, ba khoảnh khắc “A-ha!”</h2>
+      <p>Không xem thụ động — bạn đưa giả thuyết trước, rồi kiểm chứng sau.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card pc-red">
+        <span class="p-num">01</span>
+        <span class="p-tag">DỰ ĐOÁN</span>
+        <h3>Nêu giả thuyết của bạn</h3>
+        <p>Đặt điểm dự đoán màu Scarlet lên canvas trước khi chạy thí nghiệm.</p>
+      </div>
+      <div class="process-card pc-blue">
+        <span class="p-num">02</span>
+        <span class="p-tag">THỬ NGHIỆM</span>
+        <h3>Chạy mô phỏng thật</h3>
+        <p>Kéo thanh trượt, chạy thí nghiệm và xem dữ liệu thay đổi thời gian thực.</p>
+      </div>
+      <div class="process-card pc-teal">
+        <span class="p-num">03</span>
+        <span class="p-tag">ĐỐI CHIẾU</span>
+        <h3>Hiểu vì sao sai khác</h3>
+        <p>So kết quả với dự đoán, đọc giải thích ngắn gọn cho từng hiện tượng.</p>
+      </div>
+    </div>
+    <div class="flow-strip">
+      <span class="flow-step"><span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block"></span>ĐIỂM DỰ ĐOÁN MÀU SCARLET</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step"><span style="width:10px;height:10px;border-radius:50%;background:var(--primary);display:inline-block"></span>QUAN SÁT DỮ LIỆU THỜI GIAN THỰC</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step"><span style="width:10px;height:10px;border-radius:50%;background:#0D9488;display:inline-block"></span>HIỂU VÌ SAO CÓ SAI KHÁC</span>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head">
+      <h2>Bốn thế giới để khám phá</h2>
+      <p>Bám sát chương trình Vật lý đại cương</p>
+    </div>
+    <div class="module-grid">
+      <div class="module-card">
+        <div class="module-head mg-blue">
+          <span class="m-num">01</span>
+          <svg viewBox="0 0 300 98" preserveAspectRatio="none">
+            <path d="M10 84 Q75 -10 150 60 T300 40" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
+            <circle cx="150" cy="42" r="7" fill="#fff" opacity=".9"/>
+            <circle cx="262" cy="38" r="4" fill="#fff" opacity=".7"/>
+          </svg>
+          <h3>Cơ học</h3>
+        </div>
+        <div class="module-body">
+          <p class="sub">Quỹ đạo · Lực · Năng lượng</p>
+          <span class="chip">12 bài · 4 thí nghiệm</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-head mg-orange">
+          <span class="m-num">02</span>
+          <svg viewBox="0 0 300 98" preserveAspectRatio="none">
+            <circle cx="60" cy="40" r="8" fill="#fff" opacity=".9"/>
+            <circle cx="105" cy="62" r="6" fill="#fff" opacity=".7"/>
+            <circle cx="150" cy="30" r="10" fill="#fff" opacity=".9"/>
+            <circle cx="200" cy="66" r="7" fill="#fff" opacity=".7"/>
+            <circle cx="245" cy="34" r="9" fill="#fff" opacity=".85"/>
+            <path d="M60 40 L95 58 M105 62 L140 36 M150 30 L190 60 M200 66 L235 40" stroke="#fff" stroke-width="2" opacity=".6"/>
+            <path d="M260 70 L285 55 M278 66 L285 55 L276 50" stroke="#fff" stroke-width="2.5" fill="none" opacity=".85"/>
+          </svg>
+          <h3>Nhiệt học</h3>
+        </div>
+        <div class="module-body">
+          <p class="sub">Nhiệt độ · Khí · Entropy</p>
+          <span class="chip">9 bài · 2 thí nghiệm</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-head mg-teal">
+          <span class="m-num">03</span>
+          <svg viewBox="0 0 300 98" preserveAspectRatio="none">
+            <path d="M30 70 L70 70 L90 30 L130 30 L150 70 L190 70 L210 30 L250 30 L270 70" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+            <circle cx="30" cy="70" r="5" fill="#fff"/>
+            <circle cx="270" cy="70" r="5" fill="#fff"/>
+            <circle cx="160" cy="70" r="9" fill="#fff" opacity=".9"/>
+          </svg>
+          <h3>Điện học</h3>
+        </div>
+        <div class="module-body">
+          <p class="sub">Mạch điện · Điện trường</p>
+          <span class="chip">11 bài · 3 thí nghiệm</span>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-head mg-red">
+          <span class="m-num">04</span>
+          <svg viewBox="0 0 300 98" preserveAspectRatio="none">
+            <path d="M20 30 Q75 80 150 45 T285 40" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
+            <path d="M150 20 L150 78" stroke="#fff" stroke-width="2" opacity=".7" stroke-dasharray="4 5"/>
+            <path d="M150 45 L80 70 M150 45 L225 72" stroke="#fff" stroke-width="2" opacity=".8"/>
+          </svg>
+          <h3>Quang học</h3>
+        </div>
+        <div class="module-body">
+          <p class="sub">Sóng · Giao thoa · Khúc xạ</p>
+          <span class="chip">8 bài · 2 thí nghiệm</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head">
+      <h2>Một hệ thống, đồng hành cùng mọi vai trò</h2>
+      <p>Phân quyền rõ ràng cho sinh viên, giảng viên và quản trị viên</p>
+    </div>
+    <div class="role-row">
+      <div class="role-card2">
+        <span class="role-square" style="background:#0284C7">S</span>
+        <div>
+          <div class="role-kicker">HỌC &amp; LUYỆN TẬP</div>
+          <h3>Sinh viên</h3>
+          <p>Học bài giảng, chạy thí nghiệm ảo, làm bài tập và theo dõi tiến độ cá nhân.</p>
+        </div>
+      </div>
+      <div class="role-card2">
+        <span class="role-square" style="background:#10B981">G</span>
+        <div>
+          <div class="role-kicker">THIẾT KẾ &amp; GIẢNG DẠY</div>
+          <h3>Giảng viên</h3>
+          <p>Soạn bài giảng, thiết kế thí nghiệm ảo, giao bài tập và xem thống kê lớp.</p>
+        </div>
+      </div>
+      <div class="role-card2">
+        <span class="role-square" style="background:#E11D48">A</span>
+        <div>
+          <div class="role-kicker">QUẢN LÝ HỆ THỐNG</div>
+          <h3>Quản trị viên</h3>
+          <p>Quản lý tài khoản, phân quyền vai trò và điều hành danh mục nội dung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="footer-cta">
+      <div>
+        <h2>Sẵn sàng biến công thức thành trải nghiệm?</h2>
+        <p>Bắt đầu với thí nghiệm ném xiên — chỉ mất 2 phút.</p>
+      </div>
+      <a href="register.html" class="btn btn-lg btn-accent">Tạo tài khoản miễn phí →</a>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="cols">
+      <div style="flex:1;min-width:220px">
+        <div class="brand" style="padding:0 0 10px;border:none">
+          <span class="brand-logo">Φ</span>
+          <span style="color:#fff">PhysicsSim<small>Học Vật lý bằng trải nghiệm</small></span>
+        </div>
+        <p>Hệ thống hỗ trợ giảng dạy và học tập môn Vật lý đại cương.<br>Bài tập lớn môn CSE122 · BTL-04.</p>
+      </div>
+      <div>
+        <h4>Chuyên đề</h4>
+        <a href="courses.html">Cơ học</a>
+        <a href="courses.html">Nhiệt học</a>
+        <a href="courses.html">Điện - Từ học</a>
+        <a href="courses.html">Quang học</a>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <a href="courses.html">Khóa học</a>
+        <a href="sim-library.html">Thư viện thí nghiệm</a>
+        <a href="register.html">Đăng ký tài khoản</a>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <a href="mailto:physicssim@edu.vn">physicssim@edu.vn</a>
+        <a href="#">GitHub: BTL-04 · Nhóm Ctrl C Ctrl V</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 PhysicsSim — BTL-04 · CSE122 · Nhóm Ctrl C Ctrl V</span>
+      <span>Bản mẫu frontend · Dữ liệu minh họa</span>
+    </div>
+  </footer>
+
+</body>
+</html>

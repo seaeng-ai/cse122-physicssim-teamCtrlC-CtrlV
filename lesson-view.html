@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học bài giảng — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>Vật lý đại cương</small></span>
+    </div>
+    <nav class="side-nav">
+      <div class="nav-group-title">Học tập</div>
+      <a class="nav-item" href="lesson-view.html"><span class="ico">📚</span>Học bài giảng</a>
+      <a class="nav-item" href="simulation.html"><span class="ico">🧪</span>Thí nghiệm ảo</a>
+      <a class="nav-item" href="practice.html"><span class="ico">📝</span>Bài tập</a>
+      <a class="nav-item" href="exam-taking.html"><span class="ico">📋</span>Kiểm tra</a>
+      <div class="nav-group-title">Cá nhân</div>
+      <a class="nav-item" href="my-progress.html"><span class="ico">📈</span>Điểm & tiến độ</a>
+      <a class="nav-item" href="notifications.html"><span class="ico">🔔</span>Thông báo <span class="badge-count notif-count" style="display:none">0</span></a>
+      <a class="nav-item" href="profile.html"><span class="ico">👤</span>Hồ sơ</a>
+      <a class="nav-item" href="settings.html"><span class="ico">⚙️</span>Cài đặt</a>
+    </nav>
+    <div class="sidebar-user">
+      <span class="avatar user-avatar">A</span>
+      <div class="info">
+        <div class="name" id="sidebar-user-name">...</div>
+        <div class="role" id="sidebar-user-role">...</div>
+      </div>
+      <a href="login.html" class="icon-btn" title="Đăng xuất" onclick="API.logout()">⎋</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <h1 class="topbar-title">Học bài giảng</h1>
+      <div class="spacer"></div>
+      <button class="icon-btn" title="Thông báo" onclick="location.href='notifications.html'">🔔</button>
+      <div class="dropdown">
+        <button class="icon-btn dropdown-toggle"><span class="avatar user-avatar">A</span></button>
+        <div class="dropdown-menu">
+          <div style="padding:9px 12px;font-size:var(--fs-caption);color:var(--muted)">
+            <b id="topbar-user-name">...</b>
+          </div>
+          <a href="profile.html">👤 Hồ sơ cá nhân</a>
+          <a href="settings.html">⚙️ Cài đặt</a>
+          <div class="sep"></div>
+          <a href="login.html" onclick="API.logout()">⎋ Đăng xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="lesson-layout">
+        <!-- Cột trái: chọn bài học -->
+        <div class="card" id="picker-card">
+          <h3 class="card-title">📚 Chọn bài học</h3>
+          <div class="form-row">
+            <label class="form-label">Chuyên đề</label>
+            <select id="course-select" class="form-select"></select>
+          </div>
+          <div id="lesson-list">
+            <div class="skeleton" style="height:36px;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:36px;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:36px"></div>
+          </div>
+        </div>
+
+        <!-- Cột phải: nội dung bài học -->
+        <div class="card">
+          <div id="lesson-head">
+            <div class="skeleton" style="height:28px;width:60%"></div>
+            <div class="skeleton" style="height:16px;width:40%;margin-top:10px"></div>
+          </div>
+          <div class="divider"></div>
+          <div id="lesson-body">
+            <div class="skeleton" style="height:14px;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:14px;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:14px;width:80%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const user = initApp(['sinh_vien']);
+
+    // Nội dung bài giảng mẫu (theo id bài học)
+    const LESSON_CONTENT = {
+      l2: {
+        title: 'Chuyển động ném xiên',
+        courseId: 'c1',
+        html: `
+          <p>Khi một vật được ném lên với vận tốc đầu <b>v₀</b> hợp với phương ngang góc <b>α</b>
+          (bỏ qua sức cản không khí), vật chuyển động theo quỹ đạo <b>parabol</b>.</p>
+
+          <h2>1. Phân tích chuyển động</h2>
+          <p>Ta phân tích chuyển động thành hai thành phần độc lập:</p>
+          <div class="formula-box">v<sub>x</sub> = v₀·cosα &nbsp;(không đổi)<br>v<sub>y</sub> = v₀·sinα − g·t</div>
+          <ul>
+            <li>Theo phương ngang: chuyển động thẳng đều.</li>
+            <li>Theo phương thẳng đứng: chuyển động biến đổi đều với gia tốc −g.</li>
+          </ul>
+
+          <h2>2. Các đại lượng đặc trưng</h2>
+          <div class="formula-box">
+            Thời gian bay: T = 2v₀·sinα / g<br>
+            Tầm xa: L = v₀²·sin(2α) / g<br>
+            Độ cao cực đại: H = v₀²·sin²α / (2g)
+          </div>
+          <p>📌 <b>Tầm xa đạt cực đại khi α = 45°</b> (với cùng vận tốc đầu).</p>
+
+          <h2>3. Thử ngay với thí nghiệm ảo</h2>
+          <p>Mở <a href="simulation.html">Thí nghiệm ảo → Chuyển động ném xiên</a>
+          để kéo thanh trượt v₀, α và quan sát quỹ đạo thay đổi trực tiếp trên màn hình.</p>`,
+        quizIds: ['q1', 'q2'],
+      },
+      l1: {
+        title: 'Chuyển động thẳng đều',
+        courseId: 'c1',
+        html: `
+          <p>Chuyển động thẳng đều là chuyển động có quỹ đạo là đường thẳng và vận tốc không đổi.</p>
+          <h2>1. Phương trình chuyển động</h2>
+          <div class="formula-box">x = x₀ + v·t</div>
+          <p>Trong đó x₀ là tọa độ ban đầu, v là vận tốc (không đổi), t là thời gian.</p>
+          <h2>2. Vận tốc trung bình</h2>
+          <div class="formula-box">v = (x₂ − x₁) / (t₂ − t₁)</div>
+          <p>📌 Đơn vị vận tốc trong hệ SI là m/s.</p>`,
+        quizIds: [],
+      },
+      l3: {
+        title: 'Ba định luật Newton',
+        courseId: 'c1',
+        html: `
+          <p>Ba định luật Newton là nền tảng của cơ học cổ điển.</p>
+          <h2>Định luật I — Quán tính</h2>
+          <p>Vật giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều nếu không chịu lực tác dụng (hoặc hợp lực bằng 0).</p>
+          <h2>Định luật II — Gia tốc</h2>
+          <div class="formula-box">F = m·a</div>
+          <p>Gia tốc của vật cùng hướng với hợp lực tác dụng lên nó.</p>
+          <h2>Định luật III — Tương tác</h2>
+          <p>Lực tác dụng và phản lực luôn cùng phương, ngược chiều, cùng độ lớn.</p>`,
+        quizIds: [],
+      },
+      l4: {
+        title: 'Dao động điều hòa',
+        courseId: 'c2',
+        html: `
+          <p>Dao động điều hòa là dao động mà li độ là hàm sin (hoặc cosin) của thời gian.</p>
+          <h2>1. Phương trình dao động</h2>
+          <div class="formula-box">x = A·cos(ωt + φ)</div>
+          <p>A là biên độ, ω là tần số góc, φ là pha ban đầu.</p>
+          <h2>2. Chu kỳ và tần số</h2>
+          <div class="formula-box">T = 2π/ω = 1/f</div>`,
+        quizIds: ['q3'],
+      },
+      l5: {
+        title: 'Con lắc đơn & con lắc lò xo',
+        courseId: 'c2',
+        html: `
+          <p>Con lắc đơn và con lắc lò xo là hai mô hình dao động điều hòa tiêu biểu.</p>
+          <h2>1. Con lắc đơn</h2>
+          <div class="formula-box">T = 2π·√(l/g)</div>
+          <p>Chu kỳ chỉ phụ thuộc chiều dài dây l và gia tốc trọng trường g.</p>
+          <h2>2. Con lắc lò xo</h2>
+          <div class="formula-box">T = 2π·√(m/k)</div>
+          <p>Chu kỳ phụ thuộc khối lượng vật nặng m và độ cứng lò xo k.</p>
+          <p>📌 Mở <a href="simulation.html?s=s2">thí nghiệm Con lắc đơn</a> để kiểm chứng!</p>`,
+        quizIds: [],
+      },
+      l6: {
+        title: 'Điện trường & cường độ điện trường',
+        courseId: 'c3',
+        html: `
+          <p>Điện trường là môi trường vật chất bao quanh điện tích, tác dụng lực lên điện tích khác đặt trong nó.</p>
+          <h2>Cường độ điện trường</h2>
+          <div class="formula-box">E = F / q</div>
+          <p>Đơn vị: V/m. Vectơ E hướng ra xa điện tích dương, hướng vào điện tích âm.</p>`,
+        quizIds: [],
+      },
+      l7: {
+        title: 'Định luật Ôm cho đoạn mạch',
+        courseId: 'c3',
+        html: `
+          <p>Định luật Ôm mô tả quan hệ giữa hiệu điện thế, cường độ dòng điện và điện trở.</p>
+          <h2>1. Biểu thức</h2>
+          <div class="formula-box">I = U / R</div>
+          <p>I (A), U (V), R (Ω).</p>
+          <h2>2. Kiểm chứng bằng thí nghiệm ảo</h2>
+          <p>Mở <a href="simulation.html?s=s3">thí nghiệm Định luật Ôm</a>, thay đổi U và R để xem dòng điện biến thiên.</p>`,
+        quizIds: ['q4'],
+      },
+    };
+
+    let courses = [];
+    let currentLessonId = null;
+
+    function loadLessonList(courseId) {
+      const listEl = $('#lesson-list');
+      API.getAll('lessons').then(function (lessons) {
+        const items = lessons.filter(function (l) { return l.courseId === courseId; })
+          .sort(function (a, b) { return a.order - b.order; });
+        if (items.length === 0) {
+          showEmpty(listEl, 'Chưa có bài học', 'Chuyên đề này chưa có bài giảng nào.');
+          return;
+        }
+        listEl.innerHTML = items.map(function (l) {
+          return '<button class="btn btn-secondary" style="width:100%;justify-content:flex-start;margin-bottom:8px" ' +
+            'data-lesson="' + l.id + '">' +
+            '<span class="chip">Bài ' + l.order + '</span> ' + esc(l.title) +
+            '<span class="small muted" style="margin-left:auto">' + l.duration + ' phút</span></button>';
+        }).join('');
+        loadLesson(items[0].id);
+      }).catch(function (err) {
+        showError(listEl, err.message, function () { location.reload(); });
+      });
+    }
+
+    function loadLesson(lessonId) {
+      currentLessonId = lessonId;
+      const content = LESSON_CONTENT[lessonId];
+      if (!content) {
+        $('#lesson-head').innerHTML = '<h2>Bài học đang cập nhật</h2>';
+        $('#lesson-body').innerHTML =
+          '<div class="empty-state"><div class="e-ico">🛠️</div><h3>Nội dung đang được biên soạn</h3>' +
+          '<p>Giảng viên sẽ cập nhật nội dung bài học này sớm.</p></div>';
+        return;
+      }
+      const course = courses.find(function (c) { return c.id === content.courseId; });
+      $('#lesson-head').innerHTML =
+        '<div class="flex"><span class="chip">' + (course ? esc(course.code) : '') + '</span>' +
+        '<span class="badge badge-info">Bài học tương tác</span></div>' +
+        '<h2 class="serif mt-8">' + esc(content.title) + '</h2>';
+      $('#lesson-body').innerHTML = content.html;
+
+      // Gắn quiz (nếu có)
+      if (content.quizIds && content.quizIds.length) {
+        const quizWrap = document.createElement('div');
+        quizWrap.className = 'mt-24';
+        quizWrap.innerHTML = '<h2>✅ Câu hỏi kiểm tra nhanh</h2>';
+        const quizBank = window.DB_SEED.quizBank;
+        content.quizIds.forEach(function (qid) {
+          const q = quizBank.find(function (x) { return x.id === qid; });
+          if (!q) return;
+          const box = document.createElement('div');
+          box.className = 'quiz-q';
+          box.innerHTML = '<b>' + esc(q.question) + '</b><div class="options"></div>' +
+            '<div class="explain small muted" style="display:none;margin-top:8px"></div>';
+          const opts = box.querySelector('.options');
+          q.options.forEach(function (opt, i) {
+            const div = document.createElement('div');
+            div.className = 'opt';
+            div.textContent = String.fromCharCode(65 + i) + '. ' + opt;
+            div.addEventListener('click', function () {
+              if (box.dataset.done) return;
+              box.dataset.done = '1';
+              const all = box.querySelectorAll('.opt');
+              all[i].classList.add(i === q.answer ? 'correct' : 'wrong');
+              all[q.answer].classList.add('correct');
+              const ex = box.querySelector('.explain');
+              ex.textContent = '💡 ' + q.explain;
+              ex.style.display = 'block';
+            });
+            opts.appendChild(div);
+          });
+          quizWrap.appendChild(box);
+        });
+        $('#lesson-body').appendChild(quizWrap);
+      }
+
+      // Đánh dấu nút đang chọn
+      $$('#lesson-list button').forEach(function (b) {
+        b.className = 'btn btn-secondary';
+        if (b.dataset.lesson === lessonId) b.classList.add('active');
+      });
+      $$('#lesson-list button.active').forEach(function (b) { b.style.background = 'var(--primary)'; b.style.color = '#fff'; });
+    }
+
+    // Khởi tạo: nạp chuyên đề → nạp danh sách bài học
+    API.getAll('courses').then(function (list) {
+      courses = list;
+      const sel = $('#course-select');
+      sel.innerHTML = list.map(function (c) {
+        return '<option value="' + c.id + '">' + esc(c.title) + '</option>';
+      }).join('');
+      sel.addEventListener('change', function () { loadLessonList(sel.value); });
+      loadLessonList(list[0].id);
+    });
+
+    $('#lesson-list').addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-lesson]');
+      if (btn) loadLesson(btn.dataset.lesson);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab · Cú ném bóng rổ &amp; chuyển động ném xiên — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>SKY LEARNING SPACE</small></span>
+    </div>
+    <div class="sidebar-role">Sinh viên · CSE122</div>
+    <nav class="side-nav">
+      <a class="nav-item" href="index.html"><span class="ico">🏠</span>Trang chủ</a>
+      <a class="nav-item" href="lesson-view.html"><span class="ico">📚</span>Bài giảng</a>
+      <a class="nav-item active" href="simulation.html"><span class="ico">🧪</span>Thí nghiệm ảo</a>
+      <a class="nav-item" href="practice.html"><span class="ico">📝</span>Luyện tập</a>
+      <a class="nav-item" href="exam-taking.html"><span class="ico">📋</span>Đề kiểm tra</a>
+      <a class="nav-item" href="my-progress.html"><span class="ico">📈</span>Tiến độ</a>
+    </nav>
+    <div class="tip-card">
+      <div class="tip-title">💡 Mẹo học hôm nay</div>
+      <div class="tip-text">
+        <svg width="42" height="34" viewBox="0 0 42 34" style="float:right;margin:0 0 4px 6px">
+          <circle cx="30" cy="10" r="5" fill="#FFD9B8"/>
+          <g stroke="#075985" stroke-width="2.5" stroke-linecap="round" fill="none">
+            <path d="M30 15 L28 24 M28 24 L24 32 M28 24 L33 32"/>
+            <path d="M28 17 L22 20"/>
+          </g>
+          <rect x="6" y="20" width="16" height="11" rx="2" fill="#0EA5E9"/>
+          <line x1="10" y1="24" x2="18" y2="24" stroke="#FFFFFF" stroke-width="1.5"/>
+          <line x1="10" y1="27" x2="16" y2="27" stroke="#FFFFFF" stroke-width="1.5"/>
+        </svg>
+        Viết dự đoán <b>trước khi</b> chạy thí nghiệm — não ghi nhớ tốt hơn 40% khi bạn chủ động đoán trước.
+      </div>
+    </div>
+    <div class="sidebar-user">
+      <span class="avatar" style="background:#0EA5E9">H</span>
+      <div class="info">
+        <div class="name">Hải Anh</div>
+        <div class="role">Sinh viên</div>
+      </div>
+      <a href="login.html" class="icon-btn" title="Đăng xuất" onclick="API.logout()">⎋</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1 class="topbar-title">Thí nghiệm ảo</h1>
+      <div class="spacer"></div>
+      <input id="search-box" class="search-input" type="text" placeholder="Tìm bài học, công thức...">
+      <button class="icon-btn" title="Thông báo" onclick="location.href='notifications.html'">🔔<span class="dot"></span></button>
+      <div class="dropdown">
+        <button class="icon-btn dropdown-toggle"><span class="avatar" style="background:#0EA5E9">H</span></button>
+        <div class="dropdown-menu">
+          <div style="padding:9px 12px;font-size:var(--fs-caption);color:var(--muted)"><b>Hải Anh</b> · Sinh viên</div>
+          <a href="profile.html">👤 Hồ sơ cá nhân</a>
+          <a href="settings.html">⚙️ Cài đặt</a>
+          <div class="sep"></div>
+          <a href="login.html" onclick="API.logout()">⎋ Đăng xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content lab-wrap">
+
+      <svg class="deco-cloud" width="150" height="66" viewBox="0 0 160 72" style="top:120px;right:24px">
+        <g fill="#CFE7FC">
+          <circle cx="46" cy="46" r="18"/><circle cx="78" cy="36" r="24"/><circle cx="114" cy="46" r="19"/>
+          <rect x="40" y="42" width="80" height="22" rx="11"/>
+        </g>
+      </svg>
+      <svg class="deco-cloud" width="118" height="52" viewBox="0 0 160 72" style="bottom:110px;left:300px;opacity:.6">
+        <g fill="#CFE7FC">
+          <circle cx="46" cy="46" r="18"/><circle cx="78" cy="36" r="24"/><circle cx="114" cy="46" r="19"/>
+          <rect x="40" y="42" width="80" height="22" rx="11"/>
+        </g>
+      </svg>
+      <svg class="bg-sun" width="110" height="110" viewBox="0 0 80 80" style="bottom:20px;right:16px">
+        <g stroke="#FBBF24" stroke-width="4" stroke-linecap="round">
+          <line x1="40" y1="8" x2="40" y2="0"/><line x1="40" y1="72" x2="40" y2="80"/>
+          <line x1="8" y1="40" x2="0" y2="40"/><line x1="72" y1="40" x2="80" y2="40"/>
+          <line x1="17" y1="17" x2="11" y2="11"/><line x1="63" y1="63" x2="69" y2="69"/>
+          <line x1="63" y1="17" x2="69" y2="11"/><line x1="17" y1="63" x2="11" y2="69"/>
+        </g>
+        <circle cx="40" cy="40" r="16" fill="#FBBF24"/>
+      </svg>
+      <span class="bg-decor bg-formula" style="top:96px;left:-14px;font-size:110px">√x</span>
+      <span class="bg-decor bg-formula" style="top:330px;right:30px;font-size:88px">∑</span>
+      <span class="bg-decor bg-formula" style="bottom:40px;left:760px;font-size:76px">÷</span>
+
+      <div style="position:relative;z-index:1">
+        <div class="crumbs">
+          <a href="index.html">PhysicsSim</a><span>/</span>
+          <span>Lab · Cú ném bóng rổ &amp; chuyển động ném xiên</span>
+        </div>
+        <div class="lab-eyebrow">PHYSICSSIM · KHÔNG GIAN HỌC TẬP</div>
+        <h1>Lab · Cú ném bóng rổ &amp; chuyển động ném xiên</h1>
+
+        <div class="step-cards">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <div><div class="st-title">DỰ ĐOÁN</div><div class="st-sub">Nêu giả thuyết và đặt điểm dự đoán</div></div>
+          </div>
+          <div class="step-card active">
+            <span class="step-num">02</span>
+            <div><div class="st-title">THỬ NGHIỆM</div><div class="st-sub">Điều chỉnh tham số, chạy mô phỏng</div></div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <div><div class="st-title">ĐỐI CHIẾU</div><div class="st-sub">So kết quả, đọc giải thích ngắn</div></div>
+          </div>
+        </div>
+
+        <div class="alert-banner">
+          <span class="a-ico">?</span>
+          <div class="a-text">
+            Bạn dự đoán quả bóng sẽ chạm rổ hay rơi cách điểm ném bao xa?
+            Đặt điểm Scarlet lại vị trí bạn đoán. Sau khi chạy, so sánh với đường bóng thực nghiệm màu Sky Blue.
+          </div>
+          <div class="a-side">
+            <div class="pred-val">Dự đoán: <span id="pred-chip-val">36</span> m</div>
+            <button class="btn btn-secondary btn-sm" id="btn-pred-reset">Đặt lại điểm</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="card">
+            <div class="card-title">Bảng điều khiển <span class="live-badge">LIVE</span></div>
+            <div class="control-slider">
+              <label class="form-label">Góc ném <i>α</i> <b id="v-alpha">45°</b></label>
+              <input type="range" data-key="alpha" min="5" max="85" step="1" value="45">
+            </div>
+            <div class="control-slider">
+              <label class="form-label">Vận tốc đầu <i>v₀</i> <b id="v-v0">20 m/s</b></label>
+              <input type="range" data-key="v0" min="5" max="50" step="1" value="20">
+            </div>
+            <div class="control-slider">
+              <label class="form-label">Gia tốc <i>g</i> <b id="v-g">9.8 m/s²</b></label>
+              <input type="range" data-key="g" min="1" max="25" step="0.1" value="9.8">
+            </div>
+            <div class="control-slider">
+              <label class="form-label">Độ cao <i>h₀</i> <b id="v-h0">0 m</b></label>
+              <input type="range" data-key="h0" min="0" max="10" step="0.5" value="0">
+            </div>
+            <div class="control-slider">
+              <label class="form-label">Độ cao vành rổ <i>h<sub>r</sub></i> <b id="v-hr">2.4 m</b></label>
+              <input type="range" data-key="hr" min="0" max="5" step="0.1" value="2.4">
+            </div>
+            <p class="control-hint">Kéo thanh trượt, giá trị cập nhật tức thì.</p>
+            <div class="lab-btns">
+              <button class="btn btn-primary" id="btn-play">▶ Chạy</button>
+              <button class="btn btn-secondary" id="btn-pause">⏸ Tạm dừng</button>
+            </div>
+            <div class="lab-btns" style="margin-top:10px">
+              <button class="btn btn-ghost" id="btn-reset">↺ Đặt lại tham số</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="padding:0;overflow:hidden">
+              <div class="stage-head">
+                <span class="card-title" style="font-size:15px">Không gian mô phỏng</span>
+                <span>x: <b id="coord-x">24.6</b> m · y: <b id="coord-y">8.1</b> m</span>
+              </div>
+              <div class="lab-stage" style="border:none;border-radius:0;border-top:1px solid var(--line)">
+                <canvas id="stage" width="680" height="392"></canvas>
+                <div class="sim-toolbar">
+                  <span class="sim-chip chip-light">⏱ t = <b id="time-chip">0.00</b> s</span>
+                  <span class="sim-chip chip-light" style="margin-left:auto">🏀 Ném xiên</span>
+                </div>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-dot" style="background:#0284C7"></span>Thực nghiệm</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#E11D48"></span>Dự đoán</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#10B981"></span>Vectơ vận tốc</span>
+              </div>
+            </div>
+            <div class="card mt-16" style="padding:0;overflow:hidden">
+              <div class="stage-head">
+                <span class="card-title" style="font-size:15px">Đồ thị thời gian thực</span>
+                <span>V<sub>x</sub> · V<sub>y</sub></span>
+              </div>
+              <div class="chart-box" style="border:none;border-radius:0;border-top:1px solid var(--line)">
+                <canvas id="chart" width="680" height="140"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Đối chiếu kết quả <span class="badge badge-success">Bước 2 · Hoàn thành</span></div>
+            <div class="result-row"><span>Dự đoán của bạn</span><b class="pred" id="pred-val">36.0 m</b></div>
+            <div class="result-row"><span>Tầm xa thực nghiệm</span><b id="L-val">40.8 m</b></div>
+            <div class="result-row"><span>Độ cao cực đại</span><b id="H-val">10.2 m</b></div>
+            <div class="result-row"><span>Thời gian bay</span><b id="T-val">2.9 s</b></div>
+            <div class="error-box">
+              <div class="eb-label">SAI LỆCH DỰ ĐOÁN</div>
+              <div class="eb-value" id="err-val">12%</div>
+            </div>
+            <p class="explain">
+              Vì sao? Tầm xa phụ thuộc vào bình phương vận tốc đầu và góc ném.
+              Ở cùng <i>v₀</i>, góc 45° cho tầm xa lớn nhất khi bỏ qua sức cản không khí.
+            </p>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="btn-60">Thử góc 60° →</button>
+              <button class="btn btn-secondary" id="btn-save">Lưu kết quả</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const canvas = $('#stage');
+    const ctx = canvas.getContext('2d');
+    const chartEl = $('#chart');
+    const chartCtx = chartEl.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const S = { alpha: 45, v0: 20, g: 9.8, h0: 0, hr: 2.4, t: 0, playing: false, trail: [], pred: 36 };
+    const OX = 56;
+    const OY = H - 46;
+    const SC = 15;
+    const HOOP_X = 34;
+
+    const UNITS = { alpha: '°', v0: ' m/s', g: ' m/s²', h0: ' m', hr: ' m' };
+
+    function xm(v) { return OX + v * SC; }
+    function ym(v) { return OY - v * SC; }
+    function rad(a) { return a * Math.PI / 180; }
+    function yAt(x, v0, a, g, h0) {
+      return h0 + x * Math.tan(rad(a)) - (g * x * x) / (2 * v0 * v0 * Math.cos(rad(a)) * Math.cos(rad(a)));
+    }
+    function tFly() {
+      const vy = S.v0 * Math.sin(rad(S.alpha));
+      return (vy + Math.sqrt(vy * vy + 2 * S.g * S.h0)) / S.g;
+    }
+    function range() {
+      return S.v0 * Math.cos(rad(S.alpha)) / S.g * (S.v0 * Math.sin(rad(S.alpha)) + Math.sqrt(Math.pow(S.v0 * Math.sin(rad(S.alpha)), 2) + 2 * S.g * S.h0));
+    }
+    function hMax() {
+      return S.h0 + Math.pow(S.v0 * Math.sin(rad(S.alpha)), 2) / (2 * S.g);
+    }
+    function ballPos(t) {
+      return {
+        x: S.v0 * Math.cos(rad(S.alpha)) * t,
+        y: S.h0 + S.v0 * Math.sin(rad(S.alpha)) * t - 0.5 * S.g * t * t,
+      };
+    }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, W, H);
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#F0F8FF');
+      grad.addColorStop(1, '#FFFFFF');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(220,238,255,.55)';
+      ctx.fillRect(0, OY, W, H - OY);
+      ctx.strokeStyle = 'rgba(203,226,250,.55)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, OY); ctx.stroke(); }
+      for (let y = 0; y < OY; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.strokeStyle = '#47627A';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, OY); ctx.lineTo(W, OY); ctx.stroke();
+      ctx.fillStyle = '#5E7A93';
+      ctx.font = '10px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      for (let m = 0; m <= 40; m += 10) {
+        ctx.fillText(m + ' m', xm(m), OY + 15);
+      }
+      ctx.textAlign = 'left';
+    }
+
+    function drawHoop() {
+      const rimY = ym(S.hr);
+      ctx.strokeStyle = '#0F2942';
+      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(xm(HOOP_X), OY); ctx.lineTo(xm(HOOP_X), rimY); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#0F2942';
+      ctx.lineWidth = 2;
+      ctx.fillRect(xm(HOOP_X) - 8, rimY - 24, 18, 20);
+      ctx.strokeRect(xm(HOOP_X) - 8, rimY - 24, 18, 20);
+      ctx.strokeStyle = '#F58220';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xm(HOOP_X) - 12, rimY); ctx.lineTo(xm(HOOP_X) + 12, rimY); ctx.stroke();
+      ctx.strokeStyle = '#0F2942';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(xm(HOOP_X) - 11, rimY); ctx.lineTo(xm(HOOP_X) - 6, rimY + 12);
+      ctx.moveTo(xm(HOOP_X), rimY); ctx.lineTo(xm(HOOP_X), rimY + 12);
+      ctx.moveTo(xm(HOOP_X) + 11, rimY); ctx.lineTo(xm(HOOP_X) + 6, rimY + 12);
+      ctx.stroke();
+    }
+
+    function drawThrower() {
+      ctx.strokeStyle = '#0F2942';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(xm(0.3), ym(1.65)); ctx.lineTo(xm(0.4), ym(1.0));
+      ctx.moveTo(xm(0.4), ym(1.0)); ctx.lineTo(xm(0.05), OY);
+      ctx.moveTo(xm(0.4), ym(1.0)); ctx.lineTo(xm(0.65), OY);
+      ctx.moveTo(xm(0.3), ym(1.55)); ctx.lineTo(xm(0.05), ym(S.h0 + 0.35));
+      ctx.stroke();
+      ctx.fillStyle = '#FFD9B8';
+      ctx.beginPath(); ctx.arc(xm(0.3), ym(2.05), 6, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawBall(x, y) {
+      ctx.fillStyle = '#F58220';
+      ctx.strokeStyle = '#A83E12';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#0F2942';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x - 6, y - 3); ctx.lineTo(x + 6, y - 3);
+      ctx.moveTo(x - 4, y + 2); ctx.lineTo(x + 4, y + 2);
+      ctx.stroke();
+    }
+
+    function drawTrajectories() {
+      const L = range();
+      ctx.strokeStyle = '#0284C7';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = 0; x <= L; x += 0.4) {
+        const px = xm(x), py = ym(Math.max(0, yAt(x, S.v0, S.alpha, S.g, S.h0)));
+        if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      if (S.pred > 0.5 && Math.sin(rad(2 * S.alpha)) > 0.05) {
+        const vp = Math.sqrt(S.g * S.pred / Math.sin(rad(2 * S.alpha)));
+        ctx.strokeStyle = '#E11D48';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        for (let x = 0; x <= S.pred; x += 0.4) {
+          const px = xm(x), py = ym(Math.max(0, yAt(x, vp, S.alpha, S.g, S.h0)));
+          if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      const px = xm(S.pred);
+      ctx.strokeStyle = '#E11D48';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(px, OY, 11, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#E11D48';
+      ctx.beginPath(); ctx.arc(px, OY, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.strokeText('Dự đoán của bạn', px, OY - 16);
+      ctx.fillStyle = '#E11D48';
+      ctx.fillText('Dự đoán của bạn', px, OY - 16);
+      ctx.textAlign = 'left';
+    }
+
+    function drawScene() {
+      drawGrid();
+      drawHoop();
+      drawThrower();
+      drawTrajectories();
+
+      if (S.trail.length > 1) {
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        S.trail.forEach(function (p, i) {
+          const px = xm(p.x), py = ym(Math.max(0, p.y));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      }
+
+      const pos = ballPos(Math.min(S.t, tFly()));
+      const bx = xm(pos.x);
+      const by = ym(Math.max(0, pos.y));
+      if (S.t > 0) {
+        const vx = S.v0 * Math.cos(rad(S.alpha));
+        const vy = S.v0 * Math.sin(rad(S.alpha)) - S.g * S.t;
+        const ex = bx + vx * 1.6;
+        const ey = by - vy * 1.6;
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(ex, ey); ctx.stroke();
+        const ang = Math.atan2(ey - by, ex - bx);
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - 10 * Math.cos(ang - 0.45), ey - 10 * Math.sin(ang - 0.45));
+        ctx.lineTo(ex - 10 * Math.cos(ang + 0.45), ey - 10 * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fillStyle = '#10B981';
+        ctx.fill();
+      }
+      drawBall(bx, by);
+    }
+
+    function drawChart() {
+      const T = tFly();
+      const vx = S.v0 * Math.cos(rad(S.alpha));
+      const vy0 = S.v0 * Math.sin(rad(S.alpha));
+      chartCtx.clearRect(0, 0, chartEl.width, chartEl.height);
+      chartCtx.fillStyle = '#FFFFFF';
+      chartCtx.fillRect(0, 0, chartEl.width, chartEl.height);
+
+      chartCtx.strokeStyle = '#CBE2FA';
+      chartCtx.lineWidth = 1;
+      chartCtx.setLineDash([3, 4]);
+      chartCtx.beginPath(); chartCtx.moveTo(56, 100); chartCtx.lineTo(640, 100); chartCtx.stroke();
+      chartCtx.setLineDash([]);
+
+      chartCtx.strokeStyle = '#E2E8F0';
+      for (let t = 0; t <= 3; t++) {
+        const px = 56 + t * 188;
+        chartCtx.beginPath(); chartCtx.moveTo(px, 12); chartCtx.lineTo(px, 128); chartCtx.stroke();
+        chartCtx.fillStyle = '#94A3B8';
+        chartCtx.font = '10px Inter, sans-serif';
+        chartCtx.textAlign = 'center';
+        chartCtx.fillText(String(t), px, 138);
+      }
+
+      const yVx = 100 - vx * 2;
+      chartCtx.strokeStyle = '#0284C7';
+      chartCtx.lineWidth = 2.5;
+      chartCtx.beginPath(); chartCtx.moveTo(56, yVx); chartCtx.lineTo(640, yVx); chartCtx.stroke();
+      chartCtx.fillStyle = '#0284C7';
+      chartCtx.textAlign = 'left';
+      chartCtx.fillText('Vx', 16, yVx + 4);
+
+      const tEnd = Math.min(T, 3);
+      const yEnd = 100 - (vy0 - S.g * tEnd) * 2;
+      chartCtx.strokeStyle = '#E11D48';
+      chartCtx.beginPath(); chartCtx.moveTo(56, 100 - vy0 * 2); chartCtx.lineTo(56 + tEnd * 188, yEnd); chartCtx.stroke();
+      chartCtx.fillStyle = '#E11D48';
+      chartCtx.fillText('Vy', 16, 100 - vy0 * 2 + 4);
+
+      if (T <= 3) {
+        chartCtx.strokeStyle = '#94A3B8';
+        chartCtx.setLineDash([3, 4]);
+        chartCtx.beginPath(); chartCtx.moveTo(56 + T * 188, 12); chartCtx.lineTo(56 + T * 188, 128); chartCtx.stroke();
+        chartCtx.setLineDash([]);
+        chartCtx.fillStyle = '#94A3B8';
+        chartCtx.fillText('T', 56 + T * 188, 16);
+      }
+      chartCtx.textAlign = 'left';
+    }
+
+    function updateReadouts() {
+      const T = tFly();
+      const pos = ballPos(Math.min(S.t, T));
+      $('#time-chip').textContent = S.t.toFixed(2);
+      $('#coord-x').textContent = pos.x.toFixed(1);
+      $('#coord-y').textContent = Math.max(0, pos.y).toFixed(1);
+      $('#pred-val').textContent = S.pred.toFixed(1) + ' m';
+      $('#L-val').textContent = range().toFixed(1) + ' m';
+      $('#H-val').textContent = hMax().toFixed(1) + ' m';
+      $('#T-val').textContent = T.toFixed(1) + ' s';
+      const err = Math.abs(range() - S.pred) / range() * 100;
+      $('#err-val').textContent = Math.round(err) + '%';
+      $('#pred-chip-val').textContent = Math.round(S.pred);
+    }
+
+    function syncPlayLabel() {
+      $('#btn-play').textContent = S.playing ? '⏸ Tạm dừng' : '▶ Chạy';
+    }
+
+    let lastTime = performance.now();
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastTime) / 1000);
+      lastTime = ts;
+      if (S.playing) {
+        S.t += dt;
+        const T = tFly();
+        if (S.t >= T) {
+          S.t = T;
+          S.playing = false;
+          syncPlayLabel();
+        }
+        const pos = ballPos(Math.min(S.t, T));
+        S.trail.push({ x: pos.x, y: Math.max(0, pos.y) });
+        if (S.trail.length > 500) S.trail.shift();
+      }
+      drawScene();
+      drawChart();
+      updateReadouts();
+      requestAnimationFrame(loop);
+    }
+
+    $$('.control-slider input[type=range]').forEach(function (input) {
+      input.addEventListener('input', function () {
+        S[input.dataset.key] = parseFloat(input.value);
+        $('#' + 'v-' + input.dataset.key).textContent = S[input.dataset.key] + UNITS[input.dataset.key];
+        S.trail = [];
+        drawScene();
+        drawChart();
+        updateReadouts();
+      });
+    });
+
+    $('#btn-play').addEventListener('click', function () {
+      if (!S.playing && S.t >= tFly()) { S.t = 0; S.trail = []; }
+      S.playing = !S.playing;
+      syncPlayLabel();
+    });
+    $('#btn-pause').addEventListener('click', function () {
+      S.playing = false;
+      syncPlayLabel();
+    });
+    $('#btn-reset').addEventListener('click', function () {
+      S.alpha = 45; S.v0 = 20; S.g = 9.8; S.h0 = 0; S.hr = 2.4;
+      S.t = 0; S.trail = []; S.playing = false;
+      $$('.control-slider input[type=range]').forEach(function (input) {
+        input.value = S[input.dataset.key];
+        $('#' + 'v-' + input.dataset.key).textContent = S[input.dataset.key] + UNITS[input.dataset.key];
+      });
+      syncPlayLabel();
+      drawScene();
+      drawChart();
+      updateReadouts();
+    });
+    $('#btn-pred-reset').addEventListener('click', function () {
+      S.pred = 36;
+      drawScene();
+      updateReadouts();
+    });
+    $('#btn-60').addEventListener('click', function () {
+      S.alpha = 60; S.t = 0; S.trail = []; S.playing = true;
+      const aInput = document.querySelector('input[data-key="alpha"]');
+      aInput.value = 60;
+      $('#v-alpha').textContent = '60°';
+      syncPlayLabel();
+      drawScene();
+      drawChart();
+      updateReadouts();
+    });
+    $('#btn-save').addEventListener('click', function () {
+      toast('Đã lưu kết quả vào nhật ký học tập!', 'success');
+    });
+    $('#search-box').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') toast('Tính năng tìm kiếm sẽ có trong bản sau!', 'info');
+    });
+
+    let dragging = false;
+    function pointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height),
+      };
+    }
+    canvas.addEventListener('pointerdown', function (e) {
+      const p = pointerPos(e);
+      const dx = p.x - xm(S.pred);
+      const dy = p.y - OY;
+      if (dx * dx + dy * dy < 24 * 24) dragging = true;
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      const p = pointerPos(e);
+      S.pred = Math.max(2, Math.min(38, (p.x - OX) / SC));
+      drawScene();
+      updateReadouts();
+    });
+    window.addEventListener('pointerup', function () { dragging = false; });
+
+    updateReadouts();
+    drawScene();
+    drawChart();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

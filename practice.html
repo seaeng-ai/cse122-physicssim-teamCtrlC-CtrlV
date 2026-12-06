@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài tập — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>Vật lý đại cương</small></span>
+    </div>
+    <nav class="side-nav">
+      <div class="nav-group-title">Học tập</div>
+      <a class="nav-item" href="lesson-view.html"><span class="ico">📚</span>Học bài giảng</a>
+      <a class="nav-item" href="simulation.html"><span class="ico">🧪</span>Thí nghiệm ảo</a>
+      <a class="nav-item" href="practice.html"><span class="ico">📝</span>Bài tập</a>
+      <a class="nav-item" href="exam-taking.html"><span class="ico">📋</span>Kiểm tra</a>
+      <div class="nav-group-title">Cá nhân</div>
+      <a class="nav-item" href="my-progress.html"><span class="ico">📈</span>Điểm & tiến độ</a>
+      <a class="nav-item" href="notifications.html"><span class="ico">🔔</span>Thông báo <span class="badge-count notif-count" style="display:none">0</span></a>
+      <a class="nav-item" href="profile.html"><span class="ico">👤</span>Hồ sơ</a>
+      <a class="nav-item" href="settings.html"><span class="ico">⚙️</span>Cài đặt</a>
+    </nav>
+    <div class="sidebar-user">
+      <span class="avatar user-avatar">A</span>
+      <div class="info">
+        <div class="name" id="sidebar-user-name">...</div>
+        <div class="role" id="sidebar-user-role">...</div>
+      </div>
+      <a href="login.html" class="icon-btn" title="Đăng xuất" onclick="API.logout()">⎋</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <h1 class="topbar-title">Bài tập</h1>
+      <div class="spacer"></div>
+      <button class="icon-btn" title="Thông báo" onclick="location.href='notifications.html'">🔔</button>
+      <div class="dropdown">
+        <button class="icon-btn dropdown-toggle"><span class="avatar user-avatar">A</span></button>
+        <div class="dropdown-menu">
+          <div style="padding:9px 12px;font-size:var(--fs-caption);color:var(--muted)">
+            <b id="topbar-user-name">...</b>
+          </div>
+          <a href="profile.html">👤 Hồ sơ cá nhân</a>
+          <a href="settings.html">⚙️ Cài đặt</a>
+          <div class="sep"></div>
+          <a href="login.html" onclick="API.logout()">⎋ Đăng xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-head">
+        <h1>📝 Bài tập trắc nghiệm</h1>
+        <p class="sub">Làm bài, nộp và xem điểm ngay — bài nộp sẽ gửi tới giảng viên</p>
+      </div>
+
+      <div id="practice-list">
+        <div class="card"><div class="skeleton" style="height:60px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL LÀM BÀI ===== -->
+  <div class="modal-overlay" id="quiz-modal" style="display:none">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3 id="quiz-title">Bài tập</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <div id="quiz-progress" class="small muted mb-16"></div>
+      <div id="quiz-question" class="quiz-q"></div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="btn-prev" style="display:none">← Câu trước</button>
+        <span class="spacer" style="flex:1"></span>
+        <button class="btn btn-primary" id="btn-next">Câu tiếp →</button>
+        <button class="btn btn-accent" id="btn-submit" style="display:none">📨 Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const user = initApp(['sinh_vien']);
+    const listEl = $('#practice-list');
+
+    // ---------- Trạng thái làm bài ----------
+    let quiz = { questions: [], index: 0, answers: {}, practice: null };
+
+    function loadList() {
+      showSkeleton(listEl, 2);
+      Promise.all([API.getAll('practices'), API.getAll('assignments'), API.getAll('courses')])
+        .then(function (res) {
+          const practices = res[0];
+          const mine = res[2] && user
+            ? res[1].filter(function (a) { return a.studentId === user.id; })
+            : [];
+          const courses = res[2];
+          if (practices.length === 0) {
+            showEmpty(listEl, 'Chưa có bài tập nào', 'Giảng viên chưa giao bài tập.');
+            return;
+          }
+          listEl.innerHTML = practices.map(function (p) {
+            const course = courses.find(function (c) { return c.id === p.courseId; });
+            const done = mine.find(function (a) { return a.practiceTitle === p.title; });
+            const open = p.status === 'open';
+            return '<div class="card">' +
+              '<div class="flex flex-wrap">' +
+              '<div style="flex:1;min-width:220px">' +
+              '<div class="flex"><h3>' + esc(p.title) + '</h3>' +
+              (open
+                ? '<span class="badge badge-success">Đang mở</span>'
+                : '<span class="badge badge-neutral">Đã đóng</span>') + '</div>' +
+              '<p class="small muted mt-8">' + (course ? esc(course.code) + ' · ' : '') +
+              p.questionCount + ' câu · Hạn nộp: <b>' + fmtDate(p.deadline) + '</b>' +
+              (p.avgScore ? ' · Điểm TB lớp: ' + p.avgScore : '') + '</p>' +
+              '</div>' +
+              '<div class="flex">' +
+              (done
+                ? '<span class="badge badge-info">✓ Đã nộp — ' + (done.score != null ? done.score + ' điểm' : 'chờ chấm') + '</span>'
+                : (open
+                  ? '<button class="btn btn-primary btn-sm start-btn" data-id="' + p.id + '">Làm bài</button>'
+                  : '<button class="btn btn-secondary btn-sm" disabled>Hết hạn</button>')) +
+              '</div></div></div>';
+          }).join('');
+        }).catch(function (err) {
+          showError(listEl, err.message, function () { loadList(); });
+        });
+    }
+
+    // ---------- Luồng làm bài ----------
+    function startQuiz(practiceId) {
+      Promise.all([API.getById('practices', practiceId), API.getAll('courses')]).then(function (res) {
+        const practice = res[0];
+        const course = res[1].find(function (c) { return c.id === practice.courseId; });
+        const bank = (course ? window.DB_SEED.quizBank : []).filter(function (q) {
+          return q.courseId === practice.courseId;
+        });
+        // Trộn và lấy số câu theo bài
+        const picked = bank.slice().sort(function () { return Math.random() - 0.5; })
+          .slice(0, Math.min(practice.questionCount, bank.length));
+        quiz = { questions: picked, index: 0, answers: {}, practice: practice };
+        $('#quiz-title').textContent = practice.title;
+        openModal('quiz-modal');
+        renderQuestion();
+      });
+    }
+
+    function renderQuestion() {
+      const q = quiz.questions[quiz.index];
+      $('#quiz-progress').textContent =
+        'Câu ' + (quiz.index + 1) + '/' + quiz.questions.length +
+        (quiz.answers[q.id] != null ? ' — đã chọn ✓' : '');
+      const box = $('#quiz-question');
+      box.innerHTML = '<b>' + esc(q.question) + '</b><div class="options"></div>';
+      const opts = box.querySelector('.options');
+      q.options.forEach(function (opt, i) {
+        const div = document.createElement('div');
+        div.className = 'opt' + (quiz.answers[q.id] === i ? ' correct' : '');
+        div.textContent = String.fromCharCode(65 + i) + '. ' + opt;
+        div.addEventListener('click', function () {
+          quiz.answers[q.id] = i;
+          renderQuestion();
+        });
+        opts.appendChild(div);
+      });
+      $('#btn-prev').style.display = quiz.index > 0 ? '' : 'none';
+      $('#btn-next').style.display = quiz.index < quiz.questions.length - 1 ? '' : 'none';
+      $('#btn-submit').style.display = quiz.index === quiz.questions.length - 1 ? '' : 'none';
+    }
+
+    $('#btn-prev').addEventListener('click', function () {
+      quiz.index = Math.max(0, quiz.index - 1);
+      renderQuestion();
+    });
+    $('#btn-next').addEventListener('click', function () {
+      quiz.index = Math.min(quiz.questions.length - 1, quiz.index + 1);
+      renderQuestion();
+    });
+    $('#btn-submit').addEventListener('click', function () {
+      const total = quiz.questions.length;
+      let correct = 0;
+      quiz.questions.forEach(function (q) {
+        if (quiz.answers[q.id] === q.answer) correct++;
+      });
+      const unanswered = total - Object.keys(quiz.answers).length;
+      if (unanswered > 0) {
+        const sure = confirm('Bạn còn ' + unanswered + ' câu chưa trả lời. Nộp bài luôn?');
+        if (!sure) return;
+      }
+      const score = Math.round(correct / total * 100) / 10;
+      API.create('assignments', {
+        studentId: user.id,
+        studentName: user.name,
+        practiceTitle: quiz.practice.title,
+        submittedAt: new Date().toLocaleString('vi-VN').replace(',', ''),
+        score: score,
+        status: 'graded',
+      }).then(function () {
+        closeModal('quiz-modal');
+        toast('Đã nộp bài! Điểm của bạn: ' + score + '/10', 'success');
+        loadList();
+      });
+    });
+
+    listEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('.start-btn');
+      if (btn) startQuiz(btn.dataset.id);
+    });
+
+    loadList();
+  </script>
+</body>
+</html>

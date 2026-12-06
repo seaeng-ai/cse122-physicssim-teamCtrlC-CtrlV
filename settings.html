@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="page-head">
+    <h1>⚙️ Cài đặt</h1>
+    <p class="sub">Tùy chỉnh giao diện và quản lý dữ liệu</p>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="card">
+      <div class="card-title">🎨 Màu chủ đạo</div>
+      <p class="small muted mb-16">Chọn màu nhận diện cho giao diện (lưu trên trình duyệt của bạn)</p>
+      <div class="flex flex-wrap" id="accent-picker">
+        <button class="accent-btn" data-color="#1E3A8A" style="background:#1E3A8A" title="Xanh dương"></button>
+        <button class="accent-btn" data-color="#0F766E" style="background:#0F766E" title="Xanh ngọc"></button>
+        <button class="accent-btn" data-color="#7C3AED" style="background:#7C3AED" title="Tím"></button>
+        <button class="accent-btn" data-color="#BE185D" style="background:#BE185D" title="Hồng đậm"></button>
+        <button class="accent-btn" data-color="#B45309" style="background:#B45309" title="Cam đất"></button>
+      </div>
+      <div class="divider"></div>
+      <div class="card-title">🔔 Thông báo</div>
+      <label class="form-check mt-8"><input type="checkbox" id="opt-notif" checked>
+        Nhận thông báo khi có bài tập mới</label>
+      <label class="form-check mt-8"><input type="checkbox" id="opt-score" checked>
+        Nhận thông báo khi có điểm mới</label>
+      <label class="form-check mt-8"><input type="checkbox" id="opt-remind">
+        Nhắc nhở trước hạn nộp bài 1 ngày</label>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">💾 Dữ liệu (demo)</div>
+        <p class="small muted mb-16">
+          Toàn bộ dữ liệu của bản mẫu được lưu trong localStorage của trình duyệt.
+          Bạn có thể khôi phục về dữ liệu gốc bất cứ lúc nào.
+        </p>
+        <button class="btn btn-secondary" id="btn-reset">↺ Khôi phục dữ liệu mẫu gốc</button>
+      </div>
+      <div class="card">
+        <div class="card-title">ℹ️ Về dự án</div>
+        <div class="small muted" style="line-height:2">
+          <b>PhysicsSim</b> — Hệ thống hỗ trợ giảng dạy và học tập môn Vật lý đại cương<br>
+          Bài tập lớn CSE122 — Phát triển ứng dụng web cơ bản<br>
+          Nhóm BTL-04: Nguyễn Đắc Hải Anh, Vũ Thị Hương Giang, Đào Thị Minh Hiếu<br>
+          Phiên bản: 1.0.0 (bản mẫu frontend)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    buildShell('Cài đặt');
+
+    // ---------- Màu chủ đạo ----------
+    const ACCENT_KEY = 'physicsim_accent';
+    const accents = $$('.accent-btn');
+
+    function applyAccent(hex) {
+      // Đổi màu primary + các biến dẫn xuất
+      const root = document.documentElement;
+      root.style.setProperty('--primary', hex);
+      // Làm tối màu cho hover (đơn giản: pha với đen)
+      root.style.setProperty('--primary-700', shade(hex, -18));
+      root.style.setProperty('--primary-soft', tint(hex, 88));
+      localStorage.setItem(ACCENT_KEY, hex);
+      accents.forEach(function (b) {
+        b.style.outline = b.dataset.color === hex ? '3px solid ' + hex : 'none';
+        b.style.outlineOffset = '2px';
+      });
+    }
+
+    function shade(hex, pct) {
+      const n = parseInt(hex.slice(1), 16);
+      let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      r = Math.max(0, Math.min(255, r + (pct / 100) * 255));
+      g = Math.max(0, Math.min(255, g + (pct / 100) * 255));
+      b = Math.max(0, Math.min(255, b + (pct / 100) * 255));
+      return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    function tint(hex, pct) {
+      const n = parseInt(hex.slice(1), 16);
+      let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      r = Math.round(r + (255 - r) * (pct / 100));
+      g = Math.round(g + (255 - g) * (pct / 100));
+      b = Math.round(b + (255 - b) * (pct / 100));
+      return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    accents.forEach(function (b) {
+      b.style.cssText = 'width:38px;height:38px;border-radius:10px;border:2px solid #fff;box-shadow:var(--shadow-sm);cursor:pointer';
+      b.addEventListener('click', function () { applyAccent(b.dataset.color); });
+    });
+    const saved = localStorage.getItem(ACCENT_KEY) || '#1E3A8A';
+    applyAccent(saved);
+
+    // ---------- Khôi phục dữ liệu ----------
+    $('#btn-reset').addEventListener('click', function () {
+      if (confirm('Khôi phục toàn bộ dữ liệu mẫu gốc? Các thay đổi của bạn sẽ bị mất.')) {
+        API.resetDB();
+        toast('Đã khôi phục dữ liệu mẫu gốc', 'success');
+      }
+    });
+
+    // ---------- Tùy chọn thông báo ----------
+    ['opt-notif', 'opt-score', 'opt-remind'].forEach(function (id) {
+      $(id).addEventListener('change', function () {
+        toast('Đã lưu tùy chọn thông báo', 'info');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ cá nhân — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="page-head">
+    <h1>👤 Hồ sơ cá nhân</h1>
+    <p class="sub">Thông tin tài khoản của bạn trên PhysicsSim</p>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns:340px 1fr;align-items:start">
+    <!-- Thẻ thông tin -->
+    <div class="card" style="text-align:center">
+      <span class="avatar avatar-lg user-avatar" style="display:inline-flex;margin-bottom:10px">A</span>
+      <h2 id="profile-name">...</h2>
+      <p class="small muted" id="profile-email"></p>
+      <span class="badge badge-info mt-8" id="profile-role"></span>
+      <div class="divider"></div>
+      <div class="small muted" style="text-align:left;line-height:2">
+        <b>Lớp:</b> <span id="profile-class">—</span><br>
+        <b>Ngày tạo tài khoản:</b> <span id="profile-created">—</span>
+      </div>
+    </div>
+
+    <div>
+      <!-- Sửa thông tin -->
+      <div class="card">
+        <div class="card-title">✏️ Cập nhật thông tin</div>
+        <form id="profile-form" novalidate>
+          <div class="form-row">
+            <label class="form-label">Họ và tên</label>
+            <input type="text" id="f-name" class="form-input">
+          </div>
+          <div class="form-row">
+            <label class="form-label">Lớp</label>
+            <input type="text" id="f-class" class="form-input" placeholder="K68-CLC1">
+          </div>
+          <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        </form>
+      </div>
+
+      <!-- Đổi mật khẩu -->
+      <div class="card">
+        <div class="card-title">🔒 Đổi mật khẩu</div>
+        <form id="pass-form" novalidate>
+          <div class="form-row">
+            <label class="form-label">Mật khẩu hiện tại</label>
+            <input type="password" id="p-old" class="form-input" placeholder="••••••">
+            <div class="form-error" id="err-old"></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label class="form-label">Mật khẩu mới</label>
+              <input type="password" id="p-new" class="form-input" placeholder="Tối thiểu 6 ký tự">
+              <div class="form-error" id="err-new"></div>
+            </div>
+            <div class="form-row">
+              <label class="form-label">Nhập lại mật khẩu mới</label>
+              <input type="password" id="p-confirm" class="form-input" placeholder="••••••">
+              <div class="form-error" id="err-confirm"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-secondary">Đổi mật khẩu</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const user = buildShell('Hồ sơ cá nhân');
+
+    function fillProfile() {
+      $('#profile-name').textContent = user.name;
+      $('#profile-email').textContent = user.email;
+      $('#profile-role').textContent = ROLE_LABELS[user.role] || user.role;
+      $('#profile-class').textContent = user.class || '—';
+      $('#profile-created').textContent = fmtDate(user.createdAt);
+      $('#f-name').value = user.name;
+      $('#f-class').value = user.class || '';
+    }
+
+    $('#profile-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = $('#f-name').value.trim();
+      if (!name) { toast('Tên không được để trống', 'error'); return; }
+      API.update('users', user.id, { name: name, class: $('#f-class').value.trim() }).then(function () {
+        toast('Đã cập nhật thông tin', 'success');
+        user.name = name;
+        user.class = $('#f-class').value.trim();
+        fillProfile();
+        fillUserUI(user);
+      });
+    });
+
+    function passError(id, msg) {
+      const input = $(id);
+      const err = $('#err-' + id.slice(2));
+      if (msg) { input.classList.add('error'); err.textContent = msg; }
+      else { input.classList.remove('error'); err.textContent = ''; }
+    }
+
+    $('#pass-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const old = $('#p-old').value;
+      const neu = $('#p-new').value;
+      const confirm = $('#p-confirm').value;
+      let ok = true;
+      if (old !== user.password) { passError('#p-old', 'Mật khẩu hiện tại không đúng'); ok = false; }
+      if (neu.length < 6) { passError('#p-new', 'Mật khẩu mới tối thiểu 6 ký tự'); ok = false; }
+      if (confirm !== neu) { passError('#p-confirm', 'Mật khẩu nhập lại không khớp'); ok = false; }
+      if (!ok) return;
+      API.update('users', user.id, { password: neu }).then(function () {
+        toast('Đã đổi mật khẩu thành công', 'success');
+        user.password = neu;
+        $('#pass-form').reset();
+      });
+    });
+
+    fillProfile();
+  </script>
+</body>
+</html>

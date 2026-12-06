@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>Vật lý đại cương</small></span>
+    </div>
+    <nav class="side-nav">
+      <div class="nav-group-title">Quản trị</div>
+      <a class="nav-item" href="admin-dashboard.html"><span class="ico">📊</span>Bảng điều khiển</a>
+      <a class="nav-item" href="admin-users.html"><span class="ico">👥</span>Quản lý tài khoản</a>
+      <a class="nav-item" href="admin-topics.html"><span class="ico">🗂️</span>Quản lý chuyên đề</a>
+      <div class="nav-group-title">Cá nhân</div>
+      <a class="nav-item" href="notifications.html"><span class="ico">🔔</span>Thông báo <span class="badge-count notif-count" style="display:none">0</span></a>
+      <a class="nav-item" href="profile.html"><span class="ico">👤</span>Hồ sơ</a>
+      <a class="nav-item" href="settings.html"><span class="ico">⚙️</span>Cài đặt</a>
+    </nav>
+    <div class="sidebar-user">
+      <span class="avatar user-avatar">A</span>
+      <div class="info">
+        <div class="name" id="sidebar-user-name">...</div>
+        <div class="role" id="sidebar-user-role">...</div>
+      </div>
+      <a href="login.html" class="icon-btn" title="Đăng xuất" onclick="API.logout()">⎋</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <h1 class="topbar-title">Bảng điều khiển</h1>
+      <div class="spacer"></div>
+      <button class="icon-btn" title="Thông báo" onclick="location.href='notifications.html'">🔔</button>
+      <div class="dropdown">
+        <button class="icon-btn dropdown-toggle"><span class="avatar user-avatar">A</span></button>
+        <div class="dropdown-menu">
+          <div style="padding:9px 12px;font-size:var(--fs-caption);color:var(--muted)">
+            <b id="topbar-user-name">...</b>
+          </div>
+          <a href="profile.html">👤 Hồ sơ cá nhân</a>
+          <a href="settings.html">⚙️ Cài đặt</a>
+          <div class="sep"></div>
+          <a href="login.html" onclick="API.logout()">⎋ Đăng xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-head">
+        <h1>📊 Tổng quan hệ thống</h1>
+        <p class="sub">Số liệu toàn hệ thống PhysicsSim</p>
+      </div>
+
+      <div class="stats-grid" id="stats-row">
+        <div class="stat-card"><div class="skeleton" style="width:46px;height:46px"></div></div>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns:1.2fr 1fr">
+        <!-- Biểu đồ người dùng -->
+        <div class="card">
+          <div class="card-title">👥 Phân bố người dùng theo vai trò</div>
+          <canvas id="user-chart" width="520" height="280" style="width:100%"></canvas>
+        </div>
+        <!-- Hoạt động gần đây -->
+        <div class="card">
+          <div class="card-title">🕘 Hoạt động gần đây</div>
+          <div id="activity-list">
+            <div class="skeleton" style="height:40px;margin-bottom:10px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-title">📚 Các chuyên đề</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Chuyên đề</th><th>Bài học</th><th>Sinh viên</th><th>Thí nghiệm</th></tr>
+            </thead>
+            <tbody id="course-body">
+              <tr><td colspan="4"><div class="skeleton" style="height:30px"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initApp(['admin']);
+
+    function statCard(ico, bg, num, lbl) {
+      return '<div class="stat-card"><div class="stat-ico" style="background:' + bg + '">' + ico + '</div>' +
+        '<div><div class="num">' + num + '</div><div class="lbl">' + lbl + '</div></div></div>';
+    }
+
+    function drawUserChart(users) {
+      const canvas = $('#user-chart');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      const roles = [
+        { key: 'sinh_vien', label: 'Sinh viên', color: '#1E3A8A' },
+        { key: 'giang_vien', label: 'Giảng viên', color: '#F59E0B' },
+        { key: 'admin', label: 'Admin', color: '#10B981' },
+      ];
+      const total = users.length || 1;
+      const cx = W * 0.38, cy = H / 2, R = Math.min(H / 2 - 30, 110);
+      let angle = -Math.PI / 2;
+      roles.forEach(function (r) {
+        const count = users.filter(function (u) { return u.role === r.key; }).length;
+        if (count === 0) return;
+        const frac = count / total;
+        const a2 = angle + frac * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R, angle, a2);
+        ctx.closePath();
+        ctx.fillStyle = r.color;
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        angle = a2;
+      });
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 0.55, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 20px Inter';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(users.length), cx, cy + 7);
+      // Chú giải
+      let ly = cy - 60;
+      roles.forEach(function (r) {
+        const count = users.filter(function (u) { return u.role === r.key; }).length;
+        ctx.fillStyle = r.color;
+        ctx.fillRect(W * 0.62, ly - 9, 14, 14);
+        ctx.fillStyle = '#334155';
+        ctx.font = '12px Inter';
+        ctx.textAlign = 'left';
+        ctx.fillText(r.label + ': ' + count, W * 0.62 + 22, ly + 3);
+        ly += 30;
+      });
+    }
+
+    Promise.all([
+      API.getAll('users'),
+      API.getAll('courses'),
+      API.getAll('simulations'),
+      API.getAll('assignments'),
+      API.getAll('lessons'),
+    ]).then(function (res) {
+      const users = res[0];
+      const courses = res[1];
+      const sims = res[2];
+      const assignments = res[3];
+      const lessons = res[4];
+
+      $('#stats-row').innerHTML =
+        statCard('👥', '#E8EDF8', String(users.length), 'Người dùng') +
+        statCard('🗂️', '#FEF3C7', String(courses.length), 'Chuyên đề') +
+        statCard('🧪', '#D1FAE5', String(sims.length), 'Thí nghiệm ảo') +
+        statCard('📨', '#DBEAFE', String(assignments.length), 'Bài nộp');
+
+      drawUserChart(users);
+
+      // Hoạt động gần đây (từ bài nộp)
+      const actEl = $('#activity-list');
+      const recent = assignments.slice().sort(function (a, b) {
+        return String(b.submittedAt).localeCompare(String(a.submittedAt));
+      }).slice(0, 5);
+      actEl.innerHTML = recent.length === 0
+        ? '<div class="empty-state"><div class="e-ico">📭</div><h3>Chưa có hoạt động</h3></div>'
+        : recent.map(function (a) {
+          const graded = a.score != null;
+          return '<div class="flex" style="padding:8px 0;border-bottom:1px solid var(--line)">' +
+            '<span class="avatar avatar-sm">' + initials(a.studentName) + '</span>' +
+            '<div style="flex:1;min-width:0"><div class="small"><b>' + esc(a.studentName) + '</b> nộp bài</div>' +
+            '<div class="small muted">' + esc(a.practiceTitle) + ' · ' + fmtDateTime(a.submittedAt) + '</div></div>' +
+            '<span class="badge ' + (graded ? 'badge-success' : 'badge-warning') + '">' +
+            (graded ? a.score + ' điểm' : 'Chờ chấm') + '</span></div>';
+        }).join('');
+
+      // Bảng chuyên đề
+      $('#course-body').innerHTML = courses.map(function (c) {
+        const lessonCount = lessons.filter(function (l) { return l.courseId === c.id; }).length;
+        const simCount = sims.filter(function (s) { return s.courseId === c.id; }).length;
+        return '<tr>' +
+          '<td><div class="flex"><span class="feature-ico" style="background:' + c.color + '1A;width:34px;height:34px;font-size:15px;margin:0">' + c.icon + '</span>' +
+          '<div><div class="row-title">' + esc(c.title) + '</div>' +
+          '<div class="row-sub">' + esc(c.code) + '</div></div></div></td>' +
+          '<td>' + lessonCount + '</td>' +
+          '<td>' + c.studentCount + '</td>' +
+          '<td>' + simCount + '</td></tr>';
+      }).join('');
+    }).catch(function (err) {
+      showError($('#stats-row'), err.message, function () { location.reload(); });
+    });
+  </script>
+</body>
+</html>

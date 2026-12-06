@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thống kê lớp — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>Vật lý đại cương</small></span>
+    </div>
+    <nav class="side-nav">
+      <div class="nav-group-title">Giảng dạy</div>
+      <a class="nav-item" href="lesson-editor.html"><span class="ico">📝</span>Soạn bài giảng</a>
+      <a class="nav-item" href="sim-editor.html"><span class="ico">🧪</span>Thiết kế thí nghiệm</a>
+      <a class="nav-item" href="assignment-manager.html"><span class="ico">📨</span>Quản lý bài & chấm</a>
+      <a class="nav-item" href="class-stats.html"><span class="ico">📊</span>Thống kê lớp</a>
+      <div class="nav-group-title">Cá nhân</div>
+      <a class="nav-item" href="notifications.html"><span class="ico">🔔</span>Thông báo <span class="badge-count notif-count" style="display:none">0</span></a>
+      <a class="nav-item" href="profile.html"><span class="ico">👤</span>Hồ sơ</a>
+      <a class="nav-item" href="settings.html"><span class="ico">⚙️</span>Cài đặt</a>
+    </nav>
+    <div class="sidebar-user">
+      <span class="avatar user-avatar">A</span>
+      <div class="info">
+        <div class="name" id="sidebar-user-name">...</div>
+        <div class="role" id="sidebar-user-role">...</div>
+      </div>
+      <a href="login.html" class="icon-btn" title="Đăng xuất" onclick="API.logout()">⎋</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <h1 class="topbar-title">Thống kê lớp</h1>
+      <div class="spacer"></div>
+      <button class="icon-btn" title="Thông báo" onclick="location.href='notifications.html'">🔔</button>
+      <div class="dropdown">
+        <button class="icon-btn dropdown-toggle"><span class="avatar user-avatar">A</span></button>
+        <div class="dropdown-menu">
+          <div style="padding:9px 12px;font-size:var(--fs-caption);color:var(--muted)">
+            <b id="topbar-user-name">...</b>
+          </div>
+          <a href="profile.html">👤 Hồ sơ cá nhân</a>
+          <a href="settings.html">⚙️ Cài đặt</a>
+          <div class="sep"></div>
+          <a href="login.html" onclick="API.logout()">⎋ Đăng xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-head">
+        <h1>📊 Thống kê lớp học</h1>
+        <p class="sub">Tổng quan hoạt động học tập và kết quả của sinh viên</p>
+      </div>
+
+      <!-- Thẻ thống kê -->
+      <div class="stats-grid" id="stats-row">
+        <div class="stat-card"><div class="skeleton" style="width:46px;height:46px"></div></div>
+      </div>
+
+      <!-- Biểu đồ điểm trung bình theo bài -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-title">📈 Điểm trung bình theo bài nộp</div>
+        <canvas id="chart" width="840" height="300" style="width:100%"></canvas>
+      </div>
+
+      <!-- Bảng điểm theo sinh viên -->
+      <div class="card">
+        <div class="card-title">👥 Điểm theo sinh viên</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Sinh viên</th><th>Lớp</th><th>Số bài nộp</th><th>Điểm TB</th><th>Xếp loại</th></tr>
+            </thead>
+            <tbody id="student-body">
+              <tr><td colspan="5"><div class="skeleton" style="height:32px"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initApp(['giang_vien']);
+
+    function statCard(ico, bg, num, lbl, trend) {
+      return '<div class="stat-card"><div class="stat-ico" style="background:' + bg + '">' + ico + '</div>' +
+        '<div><div class="num">' + num + '</div><div class="lbl">' + lbl + '</div>' +
+        (trend ? '<div class="trend ' + trend.dir + '">' + trend.txt + '</div>' : '') + '</div></div>';
+    }
+
+    function drawChart(practices, assignments) {
+      const canvas = $('#chart');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Gom điểm theo bài
+      const groups = {};
+      assignments.forEach(function (a) {
+        if (a.score == null) return;
+        const key = a.practiceTitle.replace('Đề: ', '');
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(a.score);
+      });
+      const labels = Object.keys(groups);
+      const padL = 46, padB = 64, padT = 20, padR = 20;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+      const maxVal = 10;
+
+      // Lưới ngang + trục Y
+      ctx.font = '11px Inter';
+      ctx.fillStyle = '#64748B';
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.textAlign = 'right';
+      for (let v = 0; v <= 10; v += 2) {
+        const y = padT + chartH - (v / maxVal) * chartH;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillText(String(v), padL - 8, y + 4);
+      }
+
+      // Cột
+      const n = labels.length;
+      if (n === 0) {
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText('Chưa có điểm nào được chấm', W / 2, H / 2);
+        return;
+      }
+      const slot = chartW / n;
+      const barW = Math.min(52, slot * 0.55);
+      const colors = ['#1E3A8A', '#3B82F6', '#F59E0B', '#10B981', '#EF4444', '#8B5CF6'];
+      labels.forEach(function (label, i) {
+        const scores = groups[label];
+        const avg = scores.reduce(function (s, x) { return s + x; }, 0) / scores.length;
+        const x = padL + i * slot + (slot - barW) / 2;
+        const h = (avg / maxVal) * chartH;
+        const y = padT + chartH - h;
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, barW, h, [4, 4, 0, 0]);
+        else ctx.rect(x, y, barW, h);
+        ctx.fill();
+        // Giá trị
+        ctx.fillStyle = '#0F172A';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 12px Inter';
+        ctx.fillText(avg.toFixed(1), x + barW / 2, y - 6);
+        // Nhãn (rút gọn)
+        ctx.font = '11px Inter';
+        ctx.fillStyle = '#64748B';
+        let short = label;
+        if (short.length > 16) short = short.slice(0, 15) + '…';
+        ctx.fillText(short, x + barW / 2, padT + chartH + 16);
+      });
+    }
+
+    function rank(avg) {
+      if (avg == null) return { label: '—', cls: 'badge-neutral' };
+      if (avg >= 8.5) return { label: 'Giỏi', cls: 'badge-success' };
+      if (avg >= 7) return { label: 'Khá', cls: 'badge-info' };
+      if (avg >= 5) return { label: 'Trung bình', cls: 'badge-warning' };
+      return { label: 'Yếu', cls: 'badge-danger' };
+    }
+
+    Promise.all([
+      API.getAll('assignments'),
+      API.getAll('users'),
+      API.getAll('practices'),
+      API.getAll('simulations'),
+    ]).then(function (res) {
+      const assignments = res[0];
+      const students = res[1].filter(function (u) { return u.role === 'sinh_vien'; });
+      const practices = res[2];
+      const sims = res[3];
+
+      const graded = assignments.filter(function (a) { return a.score != null; });
+      const avg = graded.length
+        ? (graded.reduce(function (s, a) { return s + a.score; }, 0) / graded.length).toFixed(1)
+        : '—';
+      const totalPlays = sims.reduce(function (s, x) { return s + (x.playCount || 0); }, 0);
+
+      $('#stats-row').innerHTML =
+        statCard('👥', '#E8EDF8', String(students.length), 'Sinh viên trong lớp') +
+        statCard('📨', '#FEF3C7', String(assignments.length), 'Bài đã nộp') +
+        statCard('📊', '#D1FAE5', avg, 'Điểm trung bình lớp') +
+        statCard('🧪', '#DBEAFE', totalPlays.toLocaleString('vi-VN'), 'Lượt chạy thí nghiệm');
+
+      // Bảng điểm theo sinh viên
+      const body = $('#student-body');
+      body.innerHTML = students.map(function (s) {
+        const mine = assignments.filter(function (a) { return a.studentId === s.id && a.score != null; });
+        const avgS = mine.length
+          ? mine.reduce(function (sum, a) { return sum + a.score; }, 0) / mine.length
+          : null;
+        const r = rank(avgS);
+        return '<tr>' +
+          '<td><div class="flex"><span class="avatar avatar-sm">' + initials(s.name) + '</span>' +
+          '<span class="row-title">' + esc(s.name) + '</span></div></td>' +
+          '<td>' + (s.class ? esc(s.class) : '—') + '</td>' +
+          '<td>' + mine.length + '</td>' +
+          '<td>' + (avgS == null ? '—' : '<b>' + avgS.toFixed(1) + '</b>') + '</td>' +
+          '<td><span class="badge ' + r.cls + '">' + r.label + '</span></td></tr>';
+      }).join('');
+
+      drawChart(practices, assignments);
+    }).catch(function (err) {
+      showError($('#stats-row'), err.message, function () { location.reload(); });
+    });
+  </script>
+</body>
+</html>

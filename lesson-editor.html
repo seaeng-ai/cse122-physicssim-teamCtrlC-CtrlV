@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soạn bài giảng — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>Vật lý đại cương</small></span>
+    </div>
+    <nav class="side-nav">
+      <div class="nav-group-title">Giảng dạy</div>
+      <a class="nav-item" href="lesson-editor.html"><span class="ico">📝</span>Soạn bài giảng</a>
+      <a class="nav-item" href="sim-editor.html"><span class="ico">🧪</span>Thiết kế thí nghiệm</a>
+      <a class="nav-item" href="assignment-manager.html"><span class="ico">📨</span>Quản lý bài & chấm</a>
+      <a class="nav-item" href="class-stats.html"><span class="ico">📊</span>Thống kê lớp</a>
+      <div class="nav-group-title">Cá nhân</div>
+      <a class="nav-item" href="notifications.html"><span class="ico">🔔</span>Thông báo <span class="badge-count notif-count" style="display:none">0</span></a>
+      <a class="nav-item" href="profile.html"><span class="ico">👤</span>Hồ sơ</a>
+      <a class="nav-item" href="settings.html"><span class="ico">⚙️</span>Cài đặt</a>
+    </nav>
+    <div class="sidebar-user">
+      <span class="avatar user-avatar">A</span>
+      <div class="info">
+        <div class="name" id="sidebar-user-name">...</div>
+        <div class="role" id="sidebar-user-role">...</div>
+      </div>
+      <a href="login.html" class="icon-btn" title="Đăng xuất" onclick="API.logout()">⎋</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <h1 class="topbar-title">Soạn bài giảng</h1>
+      <div class="spacer"></div>
+      <button class="icon-btn" title="Thông báo" onclick="location.href='notifications.html'">🔔</button>
+      <div class="dropdown">
+        <button class="icon-btn dropdown-toggle"><span class="avatar user-avatar">A</span></button>
+        <div class="dropdown-menu">
+          <div style="padding:9px 12px;font-size:var(--fs-caption);color:var(--muted)">
+            <b id="topbar-user-name">...</b>
+          </div>
+          <a href="profile.html">👤 Hồ sơ cá nhân</a>
+          <a href="settings.html">⚙️ Cài đặt</a>
+          <div class="sep"></div>
+          <a href="login.html" onclick="API.logout()">⎋ Đăng xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-head">
+        <h1>📝 Quản lý bài giảng</h1>
+        <p class="sub">Tạo, chỉnh sửa và xóa bài giảng theo chuyên đề</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-add">＋ Tạo bài giảng mới</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Bài học</th>
+                <th>Chuyên đề</th>
+                <th>Thứ tự</th>
+                <th>Thời lượng</th>
+                <th style="text-align:right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="lesson-body">
+              <tr><td colspan="5"><div class="skeleton" style="height:36px"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL THÊM / SỬA ===== -->
+  <div class="modal-overlay" id="lesson-modal" style="display:none">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3 id="modal-title">Tạo bài giảng mới</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <form id="lesson-form" novalidate>
+        <input type="hidden" id="f-id">
+        <div class="form-row">
+          <label class="form-label">Tiêu đề bài giảng <span class="req">*</span></label>
+          <input type="text" id="f-title" class="form-input" placeholder="Ví dụ: Chuyển động ném xiên">
+          <div class="form-error" id="err-title"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label class="form-label">Chuyên đề <span class="req">*</span></label>
+            <select id="f-course" class="form-select"></select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Thứ tự bài</label>
+            <input type="number" id="f-order" class="form-input" value="1" min="1">
+          </div>
+          <div class="form-row">
+            <label class="form-label">Thời lượng (phút)</label>
+            <input type="number" id="f-duration" class="form-input" value="30" min="5">
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Nội dung tóm tắt</label>
+          <textarea id="f-content" class="form-textarea" placeholder="Nhập nội dung bài giảng..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close>Hủy</button>
+          <button type="submit" class="btn btn-primary" id="save-btn">Lưu bài giảng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    initApp(['giang_vien']);
+
+    let courses = [];
+
+    function loadList() {
+      const body = $('#lesson-body');
+      showSkeleton(body, 4);
+      Promise.all([API.getAll('lessons'), API.getAll('courses')]).then(function (res) {
+        const lessons = res[0].sort(function (a, b) {
+          return a.courseId === b.courseId ? a.order - b.order : a.courseId.localeCompare(b.courseId);
+        });
+        if (lessons.length === 0) {
+          body.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="e-ico">📭</div>' +
+            '<h3>Chưa có bài giảng nào</h3><p>Bấm "Tạo bài giảng mới" để bắt đầu</p></div></td></tr>';
+          return;
+        }
+        body.innerHTML = lessons.map(function (l) {
+          const course = courses.find(function (c) { return c.id === l.courseId; });
+          return '<tr>' +
+            '<td><div class="row-title">' + esc(l.title) + '</div></td>' +
+            '<td><span class="chip">' + (course ? esc(course.code) : l.courseId) + '</span></td>' +
+            '<td>' + l.order + '</td>' +
+            '<td>' + l.duration + ' phút</td>' +
+            '<td><div class="cell-actions">' +
+            '<button class="btn btn-secondary btn-sm edit-btn" data-id="' + l.id + '">✏️ Sửa</button>' +
+            '<button class="btn btn-danger btn-sm delete-btn" data-id="' + l.id + '" data-title="' + esc(l.title) + '">🗑 Xóa</button>' +
+            '</div></td></tr>';
+        }).join('');
+      }).catch(function (err) {
+        showError(body, err.message, function () { loadList(); });
+      });
+    }
+
+    function openEditor(lesson) {
+      $('#modal-title').textContent = lesson ? 'Sửa bài giảng' : 'Tạo bài giảng mới';
+      $('#f-id').value = lesson ? lesson.id : '';
+      $('#f-title').value = lesson ? lesson.title : '';
+      $('#f-course').value = lesson ? lesson.courseId : courses[0].id;
+      $('#f-order').value = lesson ? lesson.order : 1;
+      $('#f-duration').value = lesson ? lesson.duration : 30;
+      $('#f-content').value = lesson && lesson.content !== '...' ? lesson.content : '';
+      openModal('lesson-modal');
+    }
+
+    $('#btn-add').addEventListener('click', function () { openEditor(null); });
+
+    $('#lesson-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const id = $('#f-id').value;
+      const title = $('#f-title').value.trim();
+      if (!title) {
+        $('#f-title').classList.add('error');
+        $('#err-title').textContent = 'Vui lòng nhập tiêu đề';
+        return;
+      }
+      const data = {
+        title: title,
+        courseId: $('#f-course').value,
+        order: parseInt($('#f-order').value, 10) || 1,
+        duration: parseInt($('#f-duration').value, 10) || 30,
+        content: $('#f-content').value.trim(),
+      };
+      const btn = $('#save-btn');
+      btn.disabled = true;
+      const action = id ? API.update('lessons', id, data) : API.create('lessons', data);
+      action.then(function () {
+        closeModal('lesson-modal');
+        toast(id ? 'Đã cập nhật bài giảng' : 'Đã tạo bài giảng mới', 'success');
+        btn.disabled = false;
+        loadList();
+      }).catch(function (err) {
+        toast(err.message, 'error');
+        btn.disabled = false;
+      });
+    });
+
+    // Sự kiện bảng: sửa / xóa
+    $('#lesson-body').addEventListener('click', function (e) {
+      const editBtn = e.target.closest('.edit-btn');
+      const delBtn = e.target.closest('.delete-btn');
+      if (editBtn) {
+        API.getById('lessons', editBtn.dataset.id).then(openEditor);
+      } else if (delBtn) {
+        const name = delBtn.dataset.title;
+        if (confirm('Xóa bài giảng "' + name + '"? Hành động này không thể hoàn tác.')) {
+          API.remove('lessons', delBtn.dataset.id).then(function () {
+            toast('Đã xóa bài giảng', 'success');
+            loadList();
+          }).catch(function (err) { toast(err.message, 'error'); });
+        }
+      }
+    });
+
+    // Khởi tạo
+    API.getAll('courses').then(function (list) {
+      courses = list;
+      $('#f-course').innerHTML = list.map(function (c) {
+        return '<option value="' + c.id + '">' + esc(c.title) + '</option>';
+      }).join('');
+      loadList();
+    });
+  </script>
+</body>
+</html>

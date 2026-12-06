@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>Vật lý đại cương</small></span>
+    </div>
+    <h1>Chào mừng trở lại</h1>
+    <p class="sub">Đăng nhập để tiếp tục học tập hoặc giảng dạy</p>
+
+    <form id="login-form" novalidate>
+      <div class="form-row">
+        <label class="form-label" for="email">Email</label>
+        <input type="email" id="email" class="form-input" placeholder="ban@physicsim.vn" required>
+        <div class="form-error" id="err-email"></div>
+      </div>
+      <div class="form-row">
+        <label class="form-label" for="password">Mật khẩu</label>
+        <input type="password" id="password" class="form-input" placeholder="••••••" required>
+        <div class="form-error" id="err-password"></div>
+      </div>
+      <div class="form-row flex">
+        <label class="form-check"><input type="checkbox" id="remember"> Ghi nhớ đăng nhập</label>
+        <a href="forgot-password.html" class="small" style="margin-left:auto">Quên mật khẩu?</a>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%" id="submit-btn">Đăng nhập</button>
+    </form>
+
+    <p class="alt">Chưa có tài khoản? <a href="register.html"><b>Đăng ký miễn phí</b></a></p>
+
+    <div class="demo-hint">
+      <b>Tài khoản demo (mật khẩu: 123456):</b><br>
+      Sinh viên: sinhvien@physicsim.vn<br>
+      Giảng viên: giangvien@physicsim.vn<br>
+      Admin: admin@physicsim.vn
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Nếu đã đăng nhập → về thẳng trang theo vai trò
+    const current = API.me();
+    if (current) location.href = ROLE_HOME[current.role] || 'index.html';
+
+    const form = $('#login-form');
+
+    function fieldError(id, msg) {
+      const input = $(id);
+      const err = $('#err-' + id.slice(1));
+      if (msg) {
+        input.classList.add('error');
+        err.textContent = msg;
+      } else {
+        input.classList.remove('error');
+        err.textContent = '';
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = $('#email').value.trim();
+      const password = $('#password').value;
+      let ok = true;
+      if (!email) { fieldError('#email', 'Vui lòng nhập email'); ok = false; }
+      if (!password) { fieldError('#password', 'Vui lòng nhập mật khẩu'); ok = false; }
+      if (!ok) return;
+
+      const btn = $('#submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Đang đăng nhập...';
+
+      API.login(email, password).then(function (user) {
+        toast('Đăng nhập thành công! Xin chào ' + user.name, 'success');
+        setTimeout(function () {
+          location.href = ROLE_HOME[user.role] || 'index.html';
+        }, 400);
+      }).catch(function (err) {
+        fieldError('#password', err.message);
+        btn.disabled = false;
+        btn.textContent = 'Đăng nhập';
+      });
+    });
+
+    // Bỏ lỗi khi người dùng gõ lại
+    $('#email').addEventListener('input', function () { fieldError('#email', ''); });
+    $('#password').addEventListener('input', function () { fieldError('#password', ''); });
+  </script>
+</body>
+</html>

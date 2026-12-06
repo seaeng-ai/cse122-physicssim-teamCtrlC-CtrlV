@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý tài khoản — PhysicsSim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">Φ</span>
+      <span>PhysicsSim<small>Vật lý đại cương</small></span>
+    </div>
+    <nav class="side-nav">
+      <div class="nav-group-title">Quản trị</div>
+      <a class="nav-item" href="admin-dashboard.html"><span class="ico">📊</span>Bảng điều khiển</a>
+      <a class="nav-item" href="admin-users.html"><span class="ico">👥</span>Quản lý tài khoản</a>
+      <a class="nav-item" href="admin-topics.html"><span class="ico">🗂️</span>Quản lý chuyên đề</a>
+      <div class="nav-group-title">Cá nhân</div>
+      <a class="nav-item" href="notifications.html"><span class="ico">🔔</span>Thông báo <span class="badge-count notif-count" style="display:none">0</span></a>
+      <a class="nav-item" href="profile.html"><span class="ico">👤</span>Hồ sơ</a>
+      <a class="nav-item" href="settings.html"><span class="ico">⚙️</span>Cài đặt</a>
+    </nav>
+    <div class="sidebar-user">
+      <span class="avatar user-avatar">A</span>
+      <div class="info">
+        <div class="name" id="sidebar-user-name">...</div>
+        <div class="role" id="sidebar-user-role">...</div>
+      </div>
+      <a href="login.html" class="icon-btn" title="Đăng xuất" onclick="API.logout()">⎋</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+      <h1 class="topbar-title">Quản lý tài khoản</h1>
+      <div class="spacer"></div>
+      <button class="icon-btn" title="Thông báo" onclick="location.href='notifications.html'">🔔</button>
+      <div class="dropdown">
+        <button class="icon-btn dropdown-toggle"><span class="avatar user-avatar">A</span></button>
+        <div class="dropdown-menu">
+          <div style="padding:9px 12px;font-size:var(--fs-caption);color:var(--muted)">
+            <b id="topbar-user-name">...</b>
+          </div>
+          <a href="profile.html">👤 Hồ sơ cá nhân</a>
+          <a href="settings.html">⚙️ Cài đặt</a>
+          <div class="sep"></div>
+          <a href="login.html" onclick="API.logout()">⎋ Đăng xuất</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-head">
+        <h1>👥 Quản lý tài khoản</h1>
+        <p class="sub">Thêm, sửa vai trò hoặc khóa tài khoản người dùng</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-add">＋ Thêm tài khoản</button>
+          <input type="search" id="search-box" class="form-input" style="max-width:280px" placeholder="🔍 Tìm theo tên / email...">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Người dùng</th>
+                <th>Email</th>
+                <th>Vai trò</th>
+                <th>Lớp</th>
+                <th>Ngày tạo</th>
+                <th style="text-align:right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="user-body">
+              <tr><td colspan="6"><div class="skeleton" style="height:36px"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL THÊM / SỬA ===== -->
+  <div class="modal-overlay" id="user-modal" style="display:none">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Thêm tài khoản</h3>
+        <button class="icon-btn" data-close>✕</button>
+      </div>
+      <form id="user-form" novalidate>
+        <input type="hidden" id="f-id">
+        <div class="form-row">
+          <label class="form-label">Họ và tên <span class="req">*</span></label>
+          <input type="text" id="f-name" class="form-input" placeholder="Nguyễn Văn An">
+          <div class="form-error" id="err-name"></div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Email <span class="req">*</span></label>
+          <input type="email" id="f-email" class="form-input" placeholder="ban@physicsim.vn">
+          <div class="form-error" id="err-email"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label class="form-label">Vai trò <span class="req">*</span></label>
+            <select id="f-role" class="form-select">
+              <option value="sinh_vien">Sinh viên</option>
+              <option value="giang_vien">Giảng viên</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Lớp</label>
+            <input type="text" id="f-class" class="form-input" placeholder="K68-CLC1">
+          </div>
+        </div>
+        <div class="form-row" id="pass-row">
+          <label class="form-label">Mật khẩu <span class="req">*</span></label>
+          <input type="password" id="f-pass" class="form-input" placeholder="Tối thiểu 6 ký tự">
+          <div class="form-error" id="err-pass"></div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close>Hủy</button>
+          <button type="submit" class="btn btn-primary" id="save-btn">Lưu tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const currentUser = initApp(['admin']);
+    let allUsers = [];
+
+    const ROLE_BADGE = {
+      sinh_vien: '<span class="badge badge-info">Sinh viên</span>',
+      giang_vien: '<span class="badge badge-warning">Giảng viên</span>',
+      admin: '<span class="badge badge-success">Admin</span>',
+    };
+
+    function loadList() {
+      const body = $('#user-body');
+      showSkeleton(body, 4);
+      API.getAll('users').then(function (users) {
+        allUsers = users;
+        const kw = $('#search-box').value.toLowerCase();
+        const items = users.filter(function (u) {
+          return u.name.toLowerCase().indexOf(kw) !== -1 || u.email.toLowerCase().indexOf(kw) !== -1;
+        });
+        if (items.length === 0) {
+          body.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="e-ico">📭</div>' +
+            '<h3>Không tìm thấy người dùng</h3><p>Thử từ khóa khác</p></div></td></tr>';
+          return;
+        }
+        body.innerHTML = items.map(function (u) {
+          const isSelf = u.id === currentUser.id;
+          return '<tr>' +
+            '<td><div class="flex"><span class="avatar avatar-sm">' + initials(u.name) + '</span>' +
+            '<span class="row-title">' + esc(u.name) + (isSelf ? ' (bạn)' : '') + '</span></div></td>' +
+            '<td>' + esc(u.email) + '</td>' +
+            '<td>' + (ROLE_BADGE[u.role] || u.role) + '</td>' +
+            '<td>' + (u.class ? esc(u.class) : '—') + '</td>' +
+            '<td class="small">' + fmtDate(u.createdAt) + '</td>' +
+            '<td><div class="cell-actions">' +
+            '<button class="btn btn-secondary btn-sm edit-btn" data-id="' + u.id + '">✏️ Sửa</button>' +
+            '<button class="btn btn-danger btn-sm delete-btn" data-id="' + u.id + '" data-name="' + esc(u.name) + '"' +
+            (isSelf ? ' disabled title="Không thể xóa chính mình"' : '') + '>🗑 Xóa</button>' +
+            '</div></td></tr>';
+        }).join('');
+      }).catch(function (err) {
+        showError(body, err.message, function () { loadList(); });
+      });
+    }
+
+    function openEditor(u) {
+      $('#modal-title').textContent = u ? 'Sửa tài khoản' : 'Thêm tài khoản';
+      $('#f-id').value = u ? u.id : '';
+      $('#f-name').value = u ? u.name : '';
+      $('#f-email').value = u ? u.email : '';
+      $('#f-role').value = u ? u.role : 'sinh_vien';
+      $('#f-class').value = u ? (u.class || '') : '';
+      $('#f-pass').value = '';
+      $('#pass-row').style.display = u ? 'none' : '';
+      openModal('user-modal');
+    }
+
+    $('#btn-add').addEventListener('click', function () { openEditor(null); });
+
+    $('#user-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const id = $('#f-id').value;
+      const name = $('#f-name').value.trim();
+      const email = $('#f-email').value.trim();
+      const pass = $('#f-pass').value;
+      let ok = true;
+      if (!name) { $('#f-name').classList.add('error'); $('#err-name').textContent = 'Vui lòng nhập tên'; ok = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        $('#f-email').classList.add('error'); $('#err-email').textContent = 'Email không hợp lệ'; ok = false;
+      }
+      if (!id && pass.length < 6) {
+        $('#f-pass').classList.add('error'); $('#err-pass').textContent = 'Mật khẩu tối thiểu 6 ký tự'; ok = false;
+      }
+      if (!ok) return;
+
+      // Kiểm tra trùng email
+      const dup = allUsers.some(function (u) {
+        return u.email.toLowerCase() === email.toLowerCase() && u.id !== id;
+      });
+      if (dup) {
+        $('#f-email').classList.add('error'); $('#err-email').textContent = 'Email đã tồn tại';
+        return;
+      }
+
+      const data = { name: name, email: email, role: $('#f-role').value, class: $('#f-class').value.trim() };
+      if (!id) data.password = pass;
+      const action = id ? API.update('users', id, data) : API.create('users', data);
+      action.then(function () {
+        closeModal('user-modal');
+        toast(id ? 'Đã cập nhật tài khoản' : 'Đã thêm tài khoản mới', 'success');
+        loadList();
+      }).catch(function (err) { toast(err.message, 'error'); });
+    });
+
+    $('#user-body').addEventListener('click', function (e) {
+      const editBtn = e.target.closest('.edit-btn');
+      const delBtn = e.target.closest('.delete-btn');
+      if (editBtn) {
+        API.getById('users', editBtn.dataset.id).then(openEditor);
+      } else if (delBtn && !delBtn.disabled) {
+        if (confirm('Xóa tài khoản "' + delBtn.dataset.name + '"? Hành động này không thể hoàn tác.')) {
+          API.remove('users', delBtn.dataset.id).then(function () {
+            toast('Đã xóa tài khoản', 'success');
+            loadList();
+          }).catch(function (err) { toast(err.message, 'error'); });
+        }
+      }
+    });
+
+    $('#search-box').addEventListener('input', loadList);
+    loadList();
+  </script>
+</body>
+</html>
