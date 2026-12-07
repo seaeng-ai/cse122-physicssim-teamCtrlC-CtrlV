@@ -59,37 +59,56 @@
     </header>
 
     <div class="content">
-      <div class="page-head">
-        <h1>📈 Bảng điểm & tiến độ học tập</h1>
-        <p class="sub">Theo dõi kết quả học tập của bạn theo từng chuyên đề</p>
-      </div>
+      <section class="page-hero">
+        <span class="bg-decor bg-formula" style="top:20px;left:44%;font-size:44px">v = s/t</span>
+        <span class="bg-decor bg-formula" style="top:66px;left:60%;font-size:30px">W = F·s</span>
+        <span class="bg-decor bg-formula" style="top:30px;left:74%;font-size:26px">P = W/t</span>
+        <svg class="hero-orbit" viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="none" stroke="#0284C7" stroke-width="1.6">
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(-18 100 100)"/>
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(42 100 100)"/>
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(102 100 100)"/>
+          </g>
+          <circle cx="100" cy="100" r="10" fill="#0284C7"/>
+          <circle cx="166" cy="70" r="6" fill="#E11D48"/>
+          <circle cx="52" cy="52" r="5" fill="#F59E0B"/>
+          <circle cx="72" cy="152" r="5" fill="#10B981"/>
+        </svg>
+        <div style="position:relative;z-index:1">
+          <div class="lab-eyebrow">PHYSICSSIM · KẾT QUẢ HỌC TẬP</div>
+          <h1 class="serif">📈 Bảng điểm & tiến độ học tập</h1>
+          <p class="hero-sub">Theo dõi kết quả học tập của bạn theo từng chuyên đề.</p>
+        </div>
+      </section>
 
       <!-- Thống kê tổng quan -->
       <div class="stats-grid" id="stats-row">
         <div class="stat-card"><div class="skeleton" style="width:46px;height:46px"></div><div><div class="skeleton" style="width:60px"></div></div></div>
       </div>
 
-      <!-- Tiến độ theo chuyên đề -->
-      <div class="card" style="margin-bottom:16px">
-        <div class="card-title">🎯 Tiến độ theo chuyên đề</div>
-        <div id="progress-list">
-          <div class="skeleton" style="height:40px;margin-bottom:12px"></div>
-          <div class="skeleton" style="height:40px;margin-bottom:12px"></div>
+      <div class="progress-cols">
+        <!-- Tiến độ theo chuyên đề -->
+        <div class="card">
+          <div class="card-title">🎯 Tiến độ theo chuyên đề</div>
+          <div id="progress-list">
+            <div class="skeleton" style="height:40px;margin-bottom:12px"></div>
+            <div class="skeleton" style="height:40px;margin-bottom:12px"></div>
+          </div>
         </div>
-      </div>
 
-      <!-- Bảng điểm chi tiết -->
-      <div class="card">
-        <div class="card-title">📊 Điểm các bài đã nộp</div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead>
-              <tr><th>Bài nộp</th><th>Thời gian</th><th>Điểm</th><th>Trạng thái</th></tr>
-            </thead>
-            <tbody id="score-body">
-              <tr><td colspan="4"><div class="skeleton" style="height:30px"></div></td></tr>
-            </tbody>
-          </table>
+        <!-- Bảng điểm chi tiết -->
+        <div class="card">
+          <div class="card-title">📊 Điểm các bài đã nộp</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Bài nộp</th><th>Thời gian</th><th>Điểm</th><th>Trạng thái</th></tr>
+              </thead>
+              <tbody id="score-body">
+                <tr><td colspan="4"><div class="skeleton" style="height:30px"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>

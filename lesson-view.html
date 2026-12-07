@@ -59,6 +59,28 @@
     </header>
 
     <div class="content">
+      <section class="page-hero">
+        <span class="bg-decor bg-formula" style="top:20px;left:44%;font-size:44px">F = m·a</span>
+        <span class="bg-decor bg-formula" style="top:66px;left:60%;font-size:30px">x = x₀ + v·t</span>
+        <span class="bg-decor bg-formula" style="top:30px;left:74%;font-size:26px">T = 2π√(l/g)</span>
+        <svg class="hero-orbit" viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="none" stroke="#0284C7" stroke-width="1.6">
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(-18 100 100)"/>
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(42 100 100)"/>
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(102 100 100)"/>
+          </g>
+          <circle cx="100" cy="100" r="10" fill="#0284C7"/>
+          <circle cx="166" cy="70" r="6" fill="#E11D48"/>
+          <circle cx="52" cy="52" r="5" fill="#F59E0B"/>
+          <circle cx="72" cy="152" r="5" fill="#10B981"/>
+        </svg>
+        <div style="position:relative;z-index:1">
+          <div class="lab-eyebrow">PHYSICSSIM · HỌC THEO CHUYÊN ĐỀ</div>
+          <h1 class="serif">Học bài giảng</h1>
+          <p class="hero-sub">Đọc lý thuyết, nắm công thức và trả lời câu hỏi kiểm tra nhanh ngay trong bài.</p>
+        </div>
+      </section>
+
       <div class="lesson-layout">
         <!-- Cột trái: chọn bài học -->
         <div class="card" id="picker-card">
@@ -81,13 +103,15 @@
             <div class="skeleton" style="height:16px;width:40%;margin-top:10px"></div>
           </div>
           <div class="divider"></div>
-          <div id="lesson-body">
+          <div id="lesson-body" class="lesson-body">
             <div class="skeleton" style="height:14px;margin-bottom:8px"></div>
             <div class="skeleton" style="height:14px;margin-bottom:8px"></div>
             <div class="skeleton" style="height:14px;width:80%"></div>
           </div>
         </div>
       </div>
+
+      <div class="rel-grid" id="rel-grid"></div>
     </div>
   </div>
 
@@ -205,6 +229,7 @@
     };
 
     let courses = [];
+    let courseLessons = [];
     let currentLessonId = null;
 
     function loadLessonList(courseId) {
@@ -222,6 +247,7 @@
             '<span class="chip">Bài ' + l.order + '</span> ' + esc(l.title) +
             '<span class="small muted" style="margin-left:auto">' + l.duration + ' phút</span></button>';
         }).join('');
+        courseLessons = items;
         loadLesson(items[0].id);
       }).catch(function (err) {
         showError(listEl, err.message, function () { location.reload(); });
@@ -236,6 +262,7 @@
         $('#lesson-body').innerHTML =
           '<div class="empty-state"><div class="e-ico">🛠️</div><h3>Nội dung đang được biên soạn</h3>' +
           '<p>Giảng viên sẽ cập nhật nội dung bài học này sớm.</p></div>';
+        $('#rel-grid').innerHTML = '';
         return;
       }
       const course = courses.find(function (c) { return c.id === content.courseId; });
@@ -286,6 +313,49 @@
         if (b.dataset.lesson === lessonId) b.classList.add('active');
       });
       $$('#lesson-list button.active').forEach(function (b) { b.style.background = 'var(--primary)'; b.style.color = '#fff'; });
+
+      renderRelated(course, lessonId);
+    }
+
+    function renderRelated(course, lessonId) {
+      const grid = $('#rel-grid');
+      if (!course) { grid.innerHTML = ''; return; }
+
+      const sims = window.DB_SEED.simulations.filter(function (s) { return s.courseId === course.id; });
+      const practices = window.DB_SEED.practices.filter(function (p) { return p.courseId === course.id; });
+      const idx = courseLessons.findIndex(function (l) { return l.id === lessonId; });
+      const next = idx >= 0 ? courseLessons[idx + 1] : null;
+
+      const simHtml = sims.length
+        ? sims.map(function (s) {
+            return '<a class="rel-item" href="simulation.html?s=' + s.id + '">' +
+              '<span>🧪</span><span class="rel-name">' + esc(s.title) +
+              ' <span class="small muted">· ' + esc(s.params) + '</span></span></a>';
+          }).join('')
+        : '<div class="rel-empty">Chưa có thí nghiệm cho chuyên đề này.</div>';
+
+      const pracHtml = practices.length
+        ? practices.map(function (p) {
+            const open = p.status === 'open';
+            return '<a class="rel-item" href="practice.html">' +
+              '<span>📝</span><span class="rel-name">' + esc(p.title) +
+              ' <span class="small muted">· ' + p.questionCount + ' câu</span></span>' +
+              '<span class="badge ' + (open ? 'badge-success' : 'badge-neutral') + '">' +
+              (open ? 'Đang mở' : 'Đã đóng') + '</span></a>';
+          }).join('')
+        : '<div class="rel-empty">Chưa có bài tập cho chuyên đề này.</div>';
+
+      const nextHtml = next
+        ? '<div class="rel-next"><span>➡️</span><div style="min-width:0;flex:1"><b>' + esc(next.title) + '</b>' +
+          '<div class="small muted">Bài ' + next.order + ' · ' + next.duration + ' phút</div></div>' +
+          '<button class="btn btn-primary btn-sm" data-next="' + next.id + '">Học tiếp →</button></div>'
+        : '<div class="rel-next"><span>🎉</span><div><b>Đã hết bài trong chuyên đề</b>' +
+          '<div class="small muted">Chúc mừng bạn đã học xong chuyên đề này.</div></div></div>';
+
+      grid.innerHTML =
+        '<div class="card"><h3 class="card-title">🧪 Thí nghiệm liên quan</h3>' + simHtml + '</div>' +
+        '<div class="card"><h3 class="card-title">📝 Bài tập chương</h3>' + pracHtml + '</div>' +
+        '<div class="card"><h3 class="card-title">➡️ Bài tiếp theo</h3>' + nextHtml + '</div>';
     }
 
     // Khởi tạo: nạp chuyên đề → nạp danh sách bài học
@@ -302,6 +372,11 @@
     $('#lesson-list').addEventListener('click', function (e) {
       const btn = e.target.closest('button[data-lesson]');
       if (btn) loadLesson(btn.dataset.lesson);
+    });
+
+    $('#rel-grid').addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-next]');
+      if (btn) loadLesson(btn.dataset.next);
     });
   </script>
 </body>

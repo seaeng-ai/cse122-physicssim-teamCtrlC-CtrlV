@@ -59,13 +59,38 @@
     </header>
 
     <div class="content">
-      <div class="page-head">
-        <h1>📝 Bài tập trắc nghiệm</h1>
-        <p class="sub">Làm bài, nộp và xem điểm ngay — bài nộp sẽ gửi tới giảng viên</p>
+      <section class="page-hero">
+        <span class="bg-decor bg-formula" style="top:20px;left:44%;font-size:44px">I = U/R</span>
+        <span class="bg-decor bg-formula" style="top:66px;left:60%;font-size:30px">v = s/t</span>
+        <span class="bg-decor bg-formula" style="top:30px;left:74%;font-size:26px">E = F/q</span>
+        <svg class="hero-orbit" viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="none" stroke="#0284C7" stroke-width="1.6">
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(-18 100 100)"/>
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(42 100 100)"/>
+            <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(102 100 100)"/>
+          </g>
+          <circle cx="100" cy="100" r="10" fill="#0284C7"/>
+          <circle cx="166" cy="70" r="6" fill="#E11D48"/>
+          <circle cx="52" cy="52" r="5" fill="#F59E0B"/>
+          <circle cx="72" cy="152" r="5" fill="#10B981"/>
+        </svg>
+        <div style="position:relative;z-index:1">
+          <div class="lab-eyebrow">PHYSICSSIM · RÈN LUYỆN</div>
+          <h1 class="serif">📝 Bài tập trắc nghiệm</h1>
+          <p class="hero-sub">Làm bài, nộp và xem điểm ngay — bài nộp sẽ gửi tới giảng viên.</p>
+        </div>
+      </section>
+
+      <div class="stats-grid" id="practice-stats"></div>
+
+      <div id="practice-list" class="practice-grid">
+        <div class="card"><div class="skeleton" style="height:60px"></div></div>
       </div>
 
-      <div id="practice-list">
-        <div class="card"><div class="skeleton" style="height:60px"></div></div>
+      <div class="flow-strip">
+        <span class="flow-step">① Làm bài</span><span class="flow-arrow">→</span>
+        <span class="flow-step">② Nộp bài</span><span class="flow-arrow">→</span>
+        <span class="flow-step">③ Xem điểm ngay</span>
       </div>
     </div>
   </div>
@@ -107,6 +132,15 @@
             ? res[1].filter(function (a) { return a.studentId === user.id; })
             : [];
           const courses = res[2];
+          const openCount = practices.filter(function (p) { return p.status === 'open'; }).length;
+          const scored = mine.filter(function (a) { return a.score != null; });
+          const avg = scored.length
+            ? (scored.reduce(function (s, a) { return s + a.score; }, 0) / scored.length).toFixed(1)
+            : '—';
+          $('#practice-stats').innerHTML =
+            pStat('📋', '#DBEAFE', String(openCount), 'Bài tập đang mở') +
+            pStat('✅', '#D1FAE5', String(mine.length), 'Bài đã nộp') +
+            pStat('⭐', '#FEF3C7', avg + '<span class="small">/10</span>', 'Điểm trung bình');
           if (practices.length === 0) {
             showEmpty(listEl, 'Chưa có bài tập nào', 'Giảng viên chưa giao bài tập.');
             return;
@@ -140,6 +174,11 @@
     }
 
     // ---------- Luồng làm bài ----------
+    function pStat(ico, bg, num, lbl) {
+      return '<div class="stat-card"><div class="stat-ico" style="background:' + bg + '">' + ico + '</div>' +
+        '<div><div class="num">' + num + '</div><div class="lbl">' + lbl + '</div></div></div>';
+    }
+
     function startQuiz(practiceId) {
       Promise.all([API.getById('practices', practiceId), API.getAll('courses')]).then(function (res) {
         const practice = res[0];
