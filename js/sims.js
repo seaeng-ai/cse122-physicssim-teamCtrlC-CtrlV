@@ -811,8 +811,33 @@
 
   // ===================== KHỞI TẠO TRANG =====================
   const sims = (window.DB_SEED && window.DB_SEED.simulations) || [];
-  const wanted = new URLSearchParams(location.search).get('s') || 's1';
-  const sim = sims.filter(function (x) { return x.id === wanted; })[0] || sims[0] || { id: 's1', title: 'Ném bóng rổ · Ném xiên', type: 'projectile', category: 'Cơ học' };
+  const wanted = new URLSearchParams(location.search).get('s');
+  const sim = wanted ? sims.filter(function (x) { return x.id === wanted; })[0] : null;
+
+  function renderPicker() {
+    $('#lab-view').hidden = true;
+    $('#picker-view').hidden = false;
+    document.title = 'Thí nghiệm ảo — PhysicsSim';
+    $('#picker-grid').innerHTML = sims.slice()
+      .sort(function (a, b) { return b.playCount - a.playCount; })
+      .map(function (s) {
+        const badge = s.badge === 'popular'
+          ? '<span class="sim-badge pop">Phổ biến</span>'
+          : s.badge === 'new' ? '<span class="sim-badge new">Mới</span>' : '';
+        const tip = s.tip ? '<span class="sim-tip">' + esc(s.tip) + '</span>' : '';
+        return '<div class="sim-card">' +
+          '<div class="sim-art">' + badge + tip + ((window.SIM_ART || {})[s.id] || '') + '</div>' +
+          '<div class="sim-body">' +
+            '<span class="cat" style="color:' + ((window.SIM_CAT_COLORS || {})[s.category] || '#0284C7') + '">' + esc(s.category) + '</span>' +
+            '<h3>' + esc(s.title) + '</h3>' +
+            '<p class="params">Tham số: ' + esc(s.params) + '</p>' +
+            '<div class="sim-actions"><a href="simulation.html?s=' + s.id + '" class="btn btn-primary btn-sm">Chọn thí nghiệm</a></div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+  }
+
+  if (!sim) { renderPicker(); return; }
   const DEF = SIM_DEFS[sim.type] || SIM_DEFS.projectile;
 
   const P = {};

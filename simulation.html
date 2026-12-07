@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab · Cú ném bóng rổ &amp; chuyển động ném xiên — PhysicsSim</title>
+  <title>Thí nghiệm ảo — PhysicsSim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
@@ -96,6 +96,19 @@
       <span class="bg-decor bg-formula" style="bottom:40px;left:760px;font-size:76px">÷</span>
 
       <div style="position:relative;z-index:1">
+        <div id="picker-view" hidden>
+          <div class="crumbs">
+            <a href="index.html">PhysicsSim</a><span>/</span>
+            <span>Thí nghiệm ảo</span>
+          </div>
+          <div class="lab-eyebrow">PHYSICSSIM · KHÔNG GIAN HỌC TẬP</div>
+          <h1>Chọn thí nghiệm</h1>
+          <p class="picker-sub">6 thí nghiệm tương tác — chọn một thẻ để mở phòng Lab.</p>
+          <div id="picker-grid" class="sim-grid"></div>
+        </div>
+
+        <div id="lab-view">
+        <a class="back-link" href="simulation.html">← Danh sách thí nghiệm</a>
         <div class="crumbs">
           <a href="index.html">PhysicsSim</a><span>/</span>
           <span id="crumb-title">Lab · Cú ném bóng rổ &amp; chuyển động ném xiên</span>
@@ -184,6 +197,7 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </div>
   </div>
@@ -191,6 +205,7 @@
   <script src="js/data.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/sim-art.js"></script>
   <script src="js/sims.js"></script>
 </body>
 </html>

@@ -1270,3 +1270,14 @@ input[type=range] { accent-color: var(--primary); width: 100%; }
   }
   .alert-banner .a-side .pred-val { margin: 0; }
 }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.picker-sub { color: var(--muted); font-size: 14px; margin: 6px 0 22px; }
