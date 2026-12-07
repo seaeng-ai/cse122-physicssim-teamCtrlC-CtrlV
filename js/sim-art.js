@@ -18,7 +18,6 @@ window.SIM_ART = {
     '<circle cx="62" cy="116" r="7" fill="#F58220" stroke="#A83E12" stroke-width="1.5"/>' +
     '<circle cx="296" cy="54" r="8" fill="#F58220" stroke="#A83E12" stroke-width="1.5"/>' +
     '<path d="M290 52 Q296 46 302 52 M292 58 Q296 62 300 58" stroke="#0F2942" stroke-width="1.2" fill="none"/>' +
-    '<g><rect x="14" y="12" width="76" height="22" rx="11" fill="#FFFFFF" opacity=".92" stroke="#CBE2FA"/><text x="52" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2942">t = 1.45 s</text></g>' +
   '</svg>',
   s2: '<svg viewBox="0 0 352 176" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
     '<rect x="0" y="148" width="352" height="28" fill="#DCEEFF" opacity=".55"/>' +
