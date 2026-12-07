@@ -291,3 +291,51 @@ function showError(container, message, onRetry) {
     '<button class="btn btn-secondary retry-action">Thử lại</button></div>';
   container.querySelector('.retry-action').addEventListener('click', onRetry || function () { location.reload(); });
 }
+
+// ---------- Menu điều hướng mobile (drawer) ----------
+function initMobileNav() {
+  const sidebar = $('.sidebar');
+  const topbar = $('.topbar');
+  if (!sidebar || !topbar) return;
+
+  if (!$('.menu-btn')) {
+    const btn = document.createElement('button');
+    btn.className = 'icon-btn menu-btn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Mở menu điều hướng');
+    btn.textContent = '☰';
+    topbar.insertBefore(btn, topbar.firstChild);
+  }
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'sidebar-backdrop';
+  document.body.appendChild(backdrop);
+
+  function openNav() {
+    sidebar.classList.add('open');
+    backdrop.classList.add('show');
+    document.body.classList.add('drawer-open');
+  }
+  function closeNav() {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('show');
+    document.body.classList.remove('drawer-open');
+  }
+
+  $('.menu-btn').addEventListener('click', function () {
+    if (sidebar.classList.contains('open')) closeNav(); else openNav();
+  });
+  backdrop.addEventListener('click', closeNav);
+  sidebar.addEventListener('click', function (e) {
+    if (e.target.closest('.nav-item')) closeNav();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeNav();
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMobileNav);
+} else {
+  initMobileNav();
+}
