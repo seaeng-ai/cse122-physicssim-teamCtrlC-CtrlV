@@ -1253,3 +1253,20 @@ input[type=range] { accent-color: var(--primary); width: 100%; }
 .sim-tip { top: 12px; right: 12px; }
 .chip-light { background: rgba(255, 255, 255, .94); border-color: var(--line); color: var(--ink); }
 .chip-light b { color: var(--primary); }
+
+.lab-layout > * { min-width: 0; }
+.lab-wrap { overflow: hidden; }
+.pred-slider { margin-bottom: 6px; }
+.pred-slider input[type="range"] { width: 150px; }
+@media (max-width: 900px) {
+  .alert-banner { flex-wrap: wrap; }
+  .alert-banner .a-side {
+    text-align: left;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .alert-banner .a-side .pred-val { margin: 0; }
+}
