@@ -2,210 +2,32 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thí nghiệm ảo — PhysicsSim</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thí nghiệm ảo · PhysicsSim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body class="app">
-
-  <aside class="sidebar">
-    <div class="brand">
-      <span class="brand-logo">Φ</span>
-      <span>PhysicsSim<small>SKY LEARNING SPACE</small></span>
-    </div>
-    <div class="sidebar-role">Sinh viên · CSE122</div>
-    <nav class="side-nav">
-      <a class="nav-item" href="index.html"><span class="ico">🏠</span>Trang chủ</a>
-      <a class="nav-item" href="lesson-view.html"><span class="ico">📚</span>Bài giảng</a>
-      <a class="nav-item active" href="simulation.html"><span class="ico">🧪</span>Thí nghiệm ảo</a>
-      <a class="nav-item" href="practice.html"><span class="ico">📝</span>Luyện tập</a>
-      <a class="nav-item" href="exam-taking.html"><span class="ico">📋</span>Đề kiểm tra</a>
-      <a class="nav-item" href="my-progress.html"><span class="ico">📈</span>Tiến độ</a>
-    </nav>
-    <div class="tip-card">
-      <div class="tip-title">💡 Mẹo học hôm nay</div>
-      <div class="tip-text">
-        <svg width="42" height="34" viewBox="0 0 42 34" style="float:right;margin:0 0 4px 6px">
-          <circle cx="30" cy="10" r="5" fill="#FFD9B8"/>
-          <g stroke="#075985" stroke-width="2.5" stroke-linecap="round" fill="none">
-            <path d="M30 15 L28 24 M28 24 L24 32 M28 24 L33 32"/>
-            <path d="M28 17 L22 20"/>
-          </g>
-          <rect x="6" y="20" width="16" height="11" rx="2" fill="#0EA5E9"/>
-          <line x1="10" y1="24" x2="18" y2="24" stroke="#FFFFFF" stroke-width="1.5"/>
-          <line x1="10" y1="27" x2="16" y2="27" stroke="#FFFFFF" stroke-width="1.5"/>
-        </svg>
-        Viết dự đoán <b>trước khi</b> chạy thí nghiệm — não ghi nhớ tốt hơn 40% khi bạn chủ động đoán trước.
-      </div>
-    </div>
-    <div class="sidebar-user">
-      <span class="avatar" style="background:#0EA5E9">H</span>
-      <div class="info">
-        <div class="name">Hải Anh</div>
-        <div class="role">Sinh viên</div>
-      </div>
-      <a href="login.html" class="icon-btn" title="Đăng xuất" onclick="API.logout()">⎋</a>
-    </div>
-  </aside>
-
-  <div class="main">
-    <header class="topbar">
-      <h1 class="topbar-title">Thí nghiệm ảo</h1>
-      <div class="spacer"></div>
-      <input id="search-box" class="search-input" type="text" placeholder="Tìm bài học, công thức...">
-      <button class="icon-btn" title="Thông báo" onclick="location.href='notifications.html'">🔔<span class="dot"></span></button>
-      <div class="dropdown">
-        <button class="icon-btn dropdown-toggle"><span class="avatar" style="background:#0EA5E9">H</span></button>
-        <div class="dropdown-menu">
-          <div style="padding:9px 12px;font-size:var(--fs-caption);color:var(--muted)"><b>Hải Anh</b> · Sinh viên</div>
-          <a href="profile.html">👤 Hồ sơ cá nhân</a>
-          <a href="settings.html">⚙️ Cài đặt</a>
-          <div class="sep"></div>
-          <a href="login.html" onclick="API.logout()">⎋ Đăng xuất</a>
-        </div>
-      </div>
-    </header>
-
-    <div class="content lab-wrap">
-
-      <svg class="deco-cloud" width="150" height="66" viewBox="0 0 160 72" style="top:120px;right:24px">
-        <g fill="#CFE7FC">
-          <circle cx="46" cy="46" r="18"/><circle cx="78" cy="36" r="24"/><circle cx="114" cy="46" r="19"/>
-          <rect x="40" y="42" width="80" height="22" rx="11"/>
-        </g>
-      </svg>
-      <svg class="deco-cloud" width="118" height="52" viewBox="0 0 160 72" style="bottom:110px;left:300px;opacity:.6">
-        <g fill="#CFE7FC">
-          <circle cx="46" cy="46" r="18"/><circle cx="78" cy="36" r="24"/><circle cx="114" cy="46" r="19"/>
-          <rect x="40" y="42" width="80" height="22" rx="11"/>
-        </g>
-      </svg>
-      <svg class="bg-sun" width="110" height="110" viewBox="0 0 80 80" style="bottom:20px;right:16px">
-        <g stroke="#FBBF24" stroke-width="4" stroke-linecap="round">
-          <line x1="40" y1="8" x2="40" y2="0"/><line x1="40" y1="72" x2="40" y2="80"/>
-          <line x1="8" y1="40" x2="0" y2="40"/><line x1="72" y1="40" x2="80" y2="40"/>
-          <line x1="17" y1="17" x2="11" y2="11"/><line x1="63" y1="63" x2="69" y2="69"/>
-          <line x1="63" y1="17" x2="69" y2="11"/><line x1="17" y1="63" x2="11" y2="69"/>
-        </g>
-        <circle cx="40" cy="40" r="16" fill="#FBBF24"/>
-      </svg>
-      <span class="bg-decor bg-formula" style="top:96px;left:-14px;font-size:110px">√x</span>
-      <span class="bg-decor bg-formula" style="top:330px;right:30px;font-size:88px">∑</span>
-      <span class="bg-decor bg-formula" style="bottom:40px;left:760px;font-size:76px">÷</span>
-
-      <div style="position:relative;z-index:1">
-        <div id="picker-view" hidden>
-          <div class="crumbs">
-            <a href="index.html">PhysicsSim</a><span>/</span>
-            <span>Thí nghiệm ảo</span>
-          </div>
-          <div class="lab-eyebrow">PHYSICSSIM · KHÔNG GIAN HỌC TẬP</div>
-          <h1>Chọn thí nghiệm</h1>
-          <p class="picker-sub">6 thí nghiệm tương tác — chọn một thẻ để mở phòng Lab.</p>
-          <div id="picker-grid" class="sim-grid"></div>
-        </div>
-
-        <div id="lab-view">
-        <a class="back-link" href="simulation.html">← Danh sách thí nghiệm</a>
-        <div class="crumbs">
-          <a href="index.html">PhysicsSim</a><span>/</span>
-          <span id="crumb-title">Lab · Cú ném bóng rổ &amp; chuyển động ném xiên</span>
-        </div>
-        <div class="lab-eyebrow">PHYSICSSIM · KHÔNG GIAN HỌC TẬP</div>
-        <h1 id="lab-title">Lab · Cú ném bóng rổ &amp; chuyển động ném xiên</h1>
-
-        <div class="step-cards">
-          <div class="step-card">
-            <span class="step-num">01</span>
-            <div><div class="st-title">DỰ ĐOÁN</div><div class="st-sub">Nêu giả thuyết và đặt điểm dự đoán</div></div>
-          </div>
-          <div class="step-card active">
-            <span class="step-num">02</span>
-            <div><div class="st-title">THỬ NGHIỆM</div><div class="st-sub">Điều chỉnh tham số, chạy mô phỏng</div></div>
-          </div>
-          <div class="step-card">
-            <span class="step-num">03</span>
-            <div><div class="st-title">ĐỐI CHIẾU</div><div class="st-sub">So kết quả, đọc giải thích ngắn</div></div>
-          </div>
-        </div>
-
-        <div class="alert-banner">
-          <span class="a-ico">?</span>
-          <div class="a-text" id="ask-text">
-            Bạn dự đoán quả bóng sẽ chạm rổ hay rơi cách điểm ném bao xa?
-          </div>
-          <div class="a-side">
-            <div class="pred-val"><span id="pred-label">Dự đoán</span>: <span id="pred-chip-val">36</span><span id="pred-unit"> m</span></div>
-            <div class="pred-slider">
-              <input type="range" id="pred-range" min="5" max="45" step="0.5" value="36">
-            </div>
-            <button class="btn btn-secondary btn-sm" id="btn-pred-reset">Đặt lại</button>
-          </div>
-        </div>
-
-        <div class="lab-layout">
-          <div class="card">
-            <div class="card-title">Bảng điều khiển <span class="live-badge">LIVE</span></div>
-            <div id="controls"></div>
-            <div class="lab-btns">
-              <button class="btn btn-primary" id="btn-play">▶ Chạy</button>
-              <button class="btn btn-secondary" id="btn-pause">⏸ Tạm dừng</button>
-            </div>
-            <div class="lab-btns" style="margin-top:10px">
-              <button class="btn btn-ghost" id="btn-reset">↺ Đặt lại tham số</button>
-            </div>
-          </div>
-
-          <div>
-            <div class="card" style="padding:0;overflow:hidden">
-              <div class="stage-head">
-                <span class="card-title" style="font-size:15px">Không gian mô phỏng</span>
-                <span id="coord-info">x: 0.0 m · y: 0.0 m</span>
-              </div>
-              <div class="lab-stage" style="border:none;border-radius:0;border-top:1px solid var(--line)">
-                <canvas id="stage" width="680" height="392"></canvas>
-                <div class="sim-toolbar">
-                  <span class="sim-chip chip-light">⏱ t = <b id="time-chip">0.00</b> s</span>
-                  <span class="sim-chip chip-light" style="margin-left:auto" id="sim-chip">🏀 Ném xiên</span>
-                </div>
-              </div>
-              <div class="legend-strip" id="legend"></div>
-            </div>
-            <div class="card mt-16" style="padding:0;overflow:hidden">
-              <div class="stage-head">
-                <span class="card-title" style="font-size:15px" id="chart-title">Đồ thị thời gian thực</span>
-                <span id="chart-axis">V<sub>x</sub> · V<sub>y</sub></span>
-              </div>
-              <div class="chart-box" style="border:none;border-radius:0;border-top:1px solid var(--line)">
-                <canvas id="chart" width="680" height="140"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">Đối chiếu kết quả</div>
-            <div id="results"></div>
-            <div class="error-box">
-              <div class="eb-label">SAI LỆCH DỰ ĐOÁN</div>
-              <div class="eb-value" id="err-val">12%</div>
-            </div>
-            <p class="explain" id="explain"></p>
-            <div class="result-actions">
-              <button class="btn btn-secondary" id="btn-save">Lưu kết quả</button>
-            </div>
-          </div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/data.js"></script>
+<body data-page="simulation" data-role="student">
+  <header id="app-header"></header>
+  <main id="main">
+<h1>Thí nghiệm ảo</h1>
+<label>Chọn thí nghiệm<select id="pick"></select></label><p id="desc"></p>
+<section class="card"><div id="stage"></div><div class="actions"><button type="button" class="btn" id="save">💾 Lưu kết quả</button></div></section>
+<section class="card challenge" id="game"><h2>🎯 Thử thách: Bắn trúng đích</h2><p id="game-goal"></p><div id="game-stage"></div><p id="game-result" role="status"></p><button type="button" class="btn ghost" id="game-new">Đổi mục tiêu</button></section>
+<section class="card challenge" id="rescue"><h2>🧑‍🚀 Nhiệm vụ: Cứu phi hành gia</h2><div class="chips" id="rescue-levels"></div><p id="rescue-goal"></p><div id="rescue-stage"></div><p id="rescue-result" role="status"></p></section>
+<h2>Kết quả đã thu</h2><div id="results"></div>
+  </main>
+  <footer id="app-footer"></footer>
+  <script src="js/seed.js"></script>
   <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/sim-art.js"></script>
-  <script src="js/sims.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/sim.js"></script>
+  <script src="js/modules/fbd.js"></script>
+  <script src="js/modules/student.js"></script>
+  <script src="js/modules/fun.js"></script>
+  <script src="js/modules/rescue.js"></script>
+  <script>
+    if (!window.SEED) document.getElementById("main").innerHTML = "<h1>Chưa tải được tệp của web</h1><p>Hãy giải nén file PhysicsSim.zip (chuột phải &gt; Extract All / Giải nén), rồi mở index.html trong thư mục vừa giải nén.</p>";
+  </script>
 </body>
 </html>
