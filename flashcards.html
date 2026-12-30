@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcard · PhysicsSim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="flashcards" data-role="student">
+  <header id="app-header"></header>
+  <main id="main">
+<h1>Flashcard</h1>
+<p>Chọn bộ thẻ và ôn ngay, không cần đọc bài trước.</p>
+<div class="toolbar">
+  <label>Bộ thẻ<select id="fc-set"></select></label>
+  <button type="button" class="btn ghost" id="fc-shuffle">🔀 Trộn và ôn lại</button>
+</div>
+<div class="split">
+  <section class="card">
+    <h2>Ôn thẻ</h2>
+    <button type="button" class="flash" id="fc-card" aria-live="polite"></button>
+    <p role="status" id="fc-count"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="fc-no">✗ Chưa nhớ</button>
+      <button type="button" class="btn" id="fc-yes">✓ Nhớ rồi</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Tự tạo thẻ</h2>
+    <form id="fc-form">
+      <label>Mặt trước (câu hỏi)<textarea id="fc-front" rows="2" maxlength="200" required></textarea></label>
+      <label>Mặt sau (đáp án)<textarea id="fc-back" rows="2" maxlength="200" required></textarea></label>
+      <button class="btn">+ Thêm thẻ</button>
+    </form>
+  </section>
+</div>
+<section class="card">
+  <h2>Thẻ của tôi</h2>
+  <p>Thẻ được lưu trên trình duyệt của máy này.</p>
+  <div id="fc-mine"></div>
+</section>
+  </main>
+  <footer id="app-footer"></footer>
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/flashcards.js"></script>
+  <script>
+    if (!window.SEED) document.getElementById("main").innerHTML = "<h1>Chưa tải được tệp của web</h1><p>Hãy giải nén file PhysicsSim.zip (chuột phải &gt; Extract All / Giải nén), rồi mở index.html trong thư mục vừa giải nén.</p>";
+  </script>
+</body>
+</html>
