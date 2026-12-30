@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiến độ của tôi · PhysicsSim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="progress" data-role="student">
+  <header id="app-header"></header>
+  <main id="main">
+<h1>Bảng điểm và tiến độ</h1>
+<div id="progress"></div>
+<h2>Nên ôn gì?</h2>
+<p>Xem chương bạn làm sai nhiều trong đề kiểm tra để ôn lại.</p>
+<button type="button" class="btn" id="analyze">Phân tích bài làm của tôi</button><div id="analysis"></div>
+<h2>Chứng nhận</h2>
+<div id="road"></div>
+<h2>Huy hiệu của tôi</h2>
+<div id="badges"></div>
+  </main>
+  <footer id="app-footer"></footer>
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/sim.js"></script>
+  <script src="js/modules/fbd.js"></script>
+  <script src="js/modules/gate.js"></script>
+  <script src="js/modules/student.js"></script>
+  <script src="js/modules/fun.js"></script>
+  <script src="js/modules/path.js"></script>
+  <script src="js/modules/review.js"></script>
+  <script>
+    if (!window.SEED) document.getElementById("main").innerHTML = "<h1>Chưa tải được tệp của web</h1><p>Hãy giải nén file PhysicsSim.zip (chuột phải &gt; Extract All / Giải nén), rồi mở index.html trong thư mục vừa giải nén.</p>";
+  </script>
+</body>
+</html>
