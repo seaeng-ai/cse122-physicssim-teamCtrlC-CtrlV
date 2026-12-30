@@ -1,0 +1,22 @@
+/* Màn hình vừa và nhỏ: menu thu vào nút ☰ */
+@media (max-width:1180px){
+  header#app-header{flex-wrap:wrap;justify-content:space-between}
+  #menu-btn{display:inline-block}
+  #nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;max-height:75vh;overflow:auto}
+  #nav.open{display:flex}
+  #nav ul{flex-direction:column}
+  .account{flex-wrap:wrap}
+}
+@media (max-width:860px){
+  .split,.hero,.map{grid-template-columns:1fr}
+  .lab-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  h1{font-size:1.6rem}
+  .path li,.path li:nth-child(n){left:0}
+  main{padding:20px 14px 40px}
+  thead{display:none}
+  tr{display:block;border-bottom:8px solid var(--bg)}
+  td{display:flex;justify-content:space-between;gap:12px;text-align:right}
+  td::before{content:attr(data-label);font-weight:600;text-align:left}
+}
