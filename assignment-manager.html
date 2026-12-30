@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý bài và chấm · PhysicsSim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="assignment-manager" data-role="teacher">
+  <header id="app-header"></header>
+  <main id="main">
+<h1>Quản lý bài và chấm</h1>
+<section><h2>Chấm bài</h2><div id="grading"></div></section>
+<section><h2>Bài tập</h2><div id="assignments"></div></section>
+<section><h2>Ngân hàng câu hỏi</h2><div id="questions"></div></section>
+<section><h2>Đề kiểm tra</h2><div id="exams"></div></section>
+<section><h2>Vụ án (Phá án vật lý)</h2><div id="casefiles"></div></section>
+  </main>
+  <footer id="app-footer"></footer>
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/sim.js"></script>
+  <script src="js/modules/manage.js"></script>
+  <script>
+    if (!window.SEED) document.getElementById("main").innerHTML = "<h1>Chưa tải được tệp của web</h1><p>Hãy giải nén file PhysicsSim.zip (chuột phải &gt; Extract All / Giải nén), rồi mở index.html trong thư mục vừa giải nén.</p>";
+  </script>
+</body>
+</html>
