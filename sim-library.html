@@ -2,201 +2,27 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thư viện thí nghiệm ảo — PhysicsSim</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thư viện thí nghiệm · PhysicsSim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
-
-  <nav class="landing-nav">
-    <div class="brand">
-      <span class="brand-logo">Φ</span>
-      <span>PhysicsSim<small>Vật lý đại cương</small></span>
-    </div>
-    <div class="links">
-      <a href="index.html">Trang chủ</a>
-      <a href="courses.html">Khóa học</a>
-      <a href="sim-library.html">Thí nghiệm ảo</a>
-      <a href="index.html#process">Tính năng</a>
-    </div>
-    <div class="actions">
-      <a href="login.html" class="btn btn-ghost">Đăng nhập</a>
-      <a href="register.html" class="btn btn-primary">Đăng ký miễn phí</a>
-    </div>
-  </nav>
-
-  <section class="lib-hero">
-    <svg class="deco-cloud" width="150" height="66" viewBox="0 0 160 72" style="top:26px;left:6%">
-      <g fill="#CFE7FC">
-        <circle cx="46" cy="46" r="18"/><circle cx="78" cy="36" r="24"/><circle cx="114" cy="46" r="19"/>
-        <rect x="40" y="42" width="80" height="22" rx="11"/>
-      </g>
-    </svg>
-    <svg class="deco-cloud" width="110" height="50" viewBox="0 0 160 72" style="top:62px;right:9%;opacity:.8">
-      <g fill="#CFE7FC">
-        <circle cx="46" cy="46" r="18"/><circle cx="78" cy="36" r="24"/><circle cx="114" cy="46" r="19"/>
-        <rect x="40" y="42" width="80" height="22" rx="11"/>
-      </g>
-    </svg>
-    <svg class="bg-sun" width="92" height="92" viewBox="0 0 80 80" style="top:14px;right:15%">
-      <g stroke="#FBBF24" stroke-width="4" stroke-linecap="round">
-        <line x1="40" y1="8" x2="40" y2="0"/><line x1="40" y1="72" x2="40" y2="80"/>
-        <line x1="8" y1="40" x2="0" y2="40"/><line x1="72" y1="40" x2="80" y2="40"/>
-        <line x1="17" y1="17" x2="11" y2="11"/><line x1="63" y1="63" x2="69" y2="69"/>
-        <line x1="63" y1="17" x2="69" y2="11"/><line x1="17" y1="63" x2="11" y2="69"/>
-      </g>
-      <circle cx="40" cy="40" r="16" fill="#FBBF24"/>
-    </svg>
-    <span class="bg-decor bg-formula" style="top:36px;left:44%;font-size:60px">√x</span>
-    <span class="bg-decor bg-formula" style="top:64px;left:60%;font-size:40px">E = mc²</span>
-    <div style="position:relative;z-index:1">
-      <h1>Thư viện thí nghiệm ảo</h1>
-      <p class="sub">Chạy trực tiếp trên trình duyệt — đổi tham số và quan sát kết quả ngay lập tức.</p>
-    </div>
-  </section>
-
-  <section class="section section-wide" style="padding-top:34px">
-    <div class="filter-bar">
-      <div id="cat-filter" style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="cat-pill active" data-cat="">Tất cả</button>
-      </div>
-      <select id="sort-select" class="sort-select">
-        <option value="popular">Sắp xếp: Phổ biến nhất</option>
-        <option value="newest">Sắp xếp: Mới nhất</option>
-        <option value="az">Sắp xếp: Tên A → Z</option>
-      </select>
-    </div>
-
-    <div id="sim-list" class="sim-grid">
-      <div class="skeleton" style="height:300px"></div>
-      <div class="skeleton" style="height:300px"></div>
-      <div class="skeleton" style="height:300px"></div>
-    </div>
-
-    <div class="flow-strip">
-      <span class="flow-step">① Chọn thí nghiệm</span><span class="flow-arrow">→</span>
-      <span class="flow-step">② Điều chỉnh tham số</span><span class="flow-arrow">→</span>
-      <span class="flow-step">③ Đối chiếu dự đoán</span>
-    </div>
-  </section>
-
-  <section class="section section-wide" style="padding-top:8px;padding-bottom:8px">
-    <div class="footer-cta">
-      <div style="flex:1;min-width:260px">
-        <h2>Sẵn sàng khám phá?</h2>
-        <p>Tạo tài khoản miễn phí để theo dõi tiến độ và điểm số của bạn.</p>
-      </div>
-      <a href="register.html" class="btn btn-primary btn-lg">Đăng ký miễn phí</a>
-    </div>
-  </section>
-
-  <footer class="landing-footer">
-    <div class="cols">
-      <div style="flex:1;min-width:220px">
-        <div class="brand" style="padding:0 0 10px;border:none">
-          <span class="brand-logo">Φ</span>
-          <span style="color:#fff">PhysicsSim<small>Học Vật lý bằng trải nghiệm</small></span>
-        </div>
-        <p>Hệ thống hỗ trợ giảng dạy và học tập môn Vật lý đại cương.<br>Bài tập lớn môn CSE122 · BTL-04.</p>
-      </div>
-      <div>
-        <h4>Chuyên đề</h4>
-        <a href="courses.html">Cơ học</a>
-        <a href="courses.html">Nhiệt học</a>
-        <a href="courses.html">Điện - Từ học</a>
-        <a href="courses.html">Quang học</a>
-      </div>
-      <div>
-        <h4>Liên kết</h4>
-        <a href="courses.html">Khóa học</a>
-        <a href="sim-library.html">Thư viện thí nghiệm</a>
-        <a href="register.html">Đăng ký tài khoản</a>
-      </div>
-      <div>
-        <h4>Liên hệ</h4>
-        <a href="mailto:physicssim@edu.vn">physicssim@edu.vn</a>
-        <a href="#">GitHub: BTL-04 · Nhóm Ctrl C Ctrl V</a>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>© 2026 PhysicsSim — BTL-04 · CSE122 · Nhóm Ctrl C Ctrl V</span>
-      <span>Bản mẫu frontend · Dữ liệu minh họa</span>
-    </div>
-  </footer>
-
-  <script src="js/data.js"></script>
+<body data-page="library">
+  <header id="app-header"></header>
+  <main id="main">
+<h1>Thư viện thí nghiệm ảo</h1>
+<div class="toolbar"><label>Loại<select id="type"><option value="">Tất cả</option></select></label><label>Tìm kiếm<input type="search" id="search"></label></div>
+<div id="list" class="grid"></div>
+<section id="runner" class="card" hidden><h2></h2><div id="stage"></div></section>
+  </main>
+  <footer id="app-footer"></footer>
+  <script src="js/seed.js"></script>
   <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/sim-art.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/sim.js"></script>
+  <script src="js/modules/guest.js"></script>
   <script>
-    const listEl = $('#sim-list');
-    const catEl = $('#cat-filter');
-    const sortEl = $('#sort-select');
-    let allSims = [];
-    let currentCat = '';
-    let sortMode = 'popular';
-
-    function sorted(list) {
-      const arr = list.slice();
-      if (sortMode === 'popular') arr.sort(function (a, b) { return b.playCount - a.playCount; });
-      if (sortMode === 'newest') arr.sort(function (a, b) { return b.id.localeCompare(a.id); });
-      if (sortMode === 'az') arr.sort(function (a, b) { return a.title.localeCompare(b.title, 'vi'); });
-      return arr;
-    }
-
-    function render() {
-      const items = sorted(currentCat ? allSims.filter(function (s) { return s.category === currentCat; }) : allSims);
-      if (items.length === 0) {
-        showEmpty(listEl, 'Chưa có thí nghiệm nào', 'Thí nghiệm thuộc danh mục này đang được xây dựng.');
-        return;
-      }
-      listEl.innerHTML = items.map(function (s) {
-        const badge = s.badge === 'popular'
-          ? '<span class="sim-badge pop">Phổ biến</span>'
-          : s.badge === 'new' ? '<span class="sim-badge new">Mới</span>' : '';
-        const tip = s.tip ? '<span class="sim-tip">' + esc(s.tip) + '</span>' : '';
-        return '<div class="sim-card">' +
-          '<div class="sim-art">' + badge + tip + (SIM_ART[s.id] || '') + '</div>' +
-          '<div class="sim-body">' +
-            '<span class="cat" style="color:' + (SIM_CAT_COLORS[s.category] || '#0284C7') + '">' + esc(s.category) + '</span>' +
-            '<h3>' + esc(s.title) + '</h3>' +
-            '<p class="params">Tham số: ' + esc(s.params) + '</p>' +
-            '<div class="sim-actions">' +
-              '<a href="simulation.html?s=' + s.id + '" class="btn btn-primary btn-sm">Chạy mô phỏng</a>' +
-              '<a href="lesson-view.html" class="detail-link">Chi tiết →</a>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      }).join('');
-    }
-
-    API.getAll('simulations').then(function (sims) {
-      allSims = sims;
-      const cats = ['Tất cả'].concat(Array.from(new Set(sims.map(function (s) { return s.category; }))));
-      catEl.innerHTML = cats.map(function (c) {
-        const val = c === 'Tất cả' ? '' : c;
-        return '<button class="cat-pill' + (val === '' ? ' active' : '') + '" data-cat="' + val + '">' + esc(c) + '</button>';
-      }).join('');
-      render();
-    }).catch(function (err) {
-      showError(listEl, err.message, function () { location.reload(); });
-    });
-
-    catEl.addEventListener('click', function (e) {
-      const btn = e.target.closest('button[data-cat]');
-      if (!btn) return;
-      currentCat = btn.getAttribute('data-cat');
-      $$('.cat-pill', catEl).forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      render();
-    });
-
-    sortEl.addEventListener('change', function () {
-      sortMode = sortEl.value;
-      render();
-    });
+    if (!window.SEED) document.getElementById("main").innerHTML = "<h1>Chưa tải được tệp của web</h1><p>Hãy giải nén file PhysicsSim.zip (chuột phải &gt; Extract All / Giải nén), rồi mở index.html trong thư mục vừa giải nén.</p>";
   </script>
 </body>
 </html>
