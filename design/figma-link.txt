@@ -1,4 +1,1 @@
-LINK FIGMA: https://www.figma.com/design/JcoMOIcXQfOmkGxEu0s3SF/Untitled?node-id=1-25
-
-Quyền xem: Anyone with the link can view.
-Gồm 3 trang: 01 · Sky UI — Design System & Guest | 02 · Sky UI — Desktop 1440 · All Roles | 03 · Sky UI — Mobile 390 · States & Flows
+Dán link Figma/Canva vào đây
