@@ -2,19 +2,22 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>403 — Không có quyền truy cập — PhysicsSim</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Không có quyền · PhysicsSim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body class="error-page">
-  <div class="code" style="color:var(--warning)">403</div>
-  <h1>Bạn không có quyền truy cập</h1>
-  <p>Tài khoản hiện tại không được phép mở trang này. Mỗi vai trò (Sinh viên, Giảng viên, Admin) chỉ truy cập được các chức năng dành riêng cho mình.</p>
-  <div class="flex">
-    <a href="index.html" class="btn btn-secondary">Về trang chủ</a>
-    <a href="login.html" class="btn btn-primary">Đăng nhập vai trò khác</a>
-  </div>
+<body data-page="403">
+  <header id="app-header"></header>
+  <main id="main">
+<div class="state"><h1>403</h1><p>Tài khoản của bạn không có quyền xem trang này.</p><a class="btn" href="index.html">Về trang chủ</a></div>
+  </main>
+  <footer id="app-footer"></footer>
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    if (!window.SEED) document.getElementById("main").innerHTML = "<h1>Chưa tải được tệp của web</h1><p>Hãy giải nén file PhysicsSim.zip (chuột phải &gt; Extract All / Giải nén), rồi mở index.html trong thư mục vừa giải nén.</p>";
+  </script>
 </body>
 </html>

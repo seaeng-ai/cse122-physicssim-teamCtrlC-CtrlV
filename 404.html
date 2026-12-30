@@ -2,19 +2,22 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — Không tìm thấy trang — PhysicsSim</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Không tìm thấy · PhysicsSim</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body class="error-page">
-  <div class="code">404</div>
-  <h1>Trang không tồn tại</h1>
-  <p>Trang bạn tìm kiếm có thể đã bị di chuyển, đổi tên hoặc chưa từng tồn tại. Hãy kiểm tra lại đường dẫn.</p>
-  <div class="flex">
-    <a href="index.html" class="btn btn-primary">Về trang chủ</a>
-    <a href="javascript:history.back()" class="btn btn-secondary">Quay lại</a>
-  </div>
+<body data-page="404">
+  <header id="app-header"></header>
+  <main id="main">
+<div class="state"><h1>404</h1><p>Trang bạn tìm không tồn tại.</p><a class="btn" href="index.html">Về trang chủ</a></div>
+  </main>
+  <footer id="app-footer"></footer>
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    if (!window.SEED) document.getElementById("main").innerHTML = "<h1>Chưa tải được tệp của web</h1><p>Hãy giải nén file PhysicsSim.zip (chuột phải &gt; Extract All / Giải nén), rồi mở index.html trong thư mục vừa giải nén.</p>";
+  </script>
 </body>
 </html>
