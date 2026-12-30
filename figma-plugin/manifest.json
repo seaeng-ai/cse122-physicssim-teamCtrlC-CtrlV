@@ -1,0 +1,6 @@
+{
+  "name": "PhysicsSim Design Generator",
+  "api": "1.0.0",
+  "main": "code-v3.js",
+  "editorType": ["figma"]
+}
