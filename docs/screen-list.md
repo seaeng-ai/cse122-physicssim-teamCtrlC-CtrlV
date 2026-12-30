@@ -1,0 +1,30 @@
+# Bảng kiểm kê màn hình
+
+| Vai trò | Tệp | Màn hình | CRUD | Phụ trách | Video OBS |
+|---|---|---|---|---|---|
+| Khách | index.html | Trang chủ | R | SV1 | |
+| Khách | courses.html | Danh sách khoá học, lọc học kỳ | R/C | SV1 | |
+| Khách | sim-library.html | Thư viện thí nghiệm | R | SV1 | |
+| Sinh viên | lesson-view.html | Học bài, quang học từng bước | R/C | SV1 | |
+| Sinh viên | simulation.html | Thí nghiệm ảo | R/C/U | SV1 | |
+| Sinh viên | practice.html | Bài tập, FBD, flashcard | R/C | SV1 | |
+| Sinh viên | exam-taking.html | Làm đề có đồng hồ | R/C | SV1 | |
+| Sinh viên | my-progress.html | Điểm và tiến độ | R | SV1 | |
+| Giảng viên | lesson-editor.html | Soạn bài giảng | C/R/U/D | SV2 | |
+| Giảng viên | sim-editor.html | Thiết kế thí nghiệm | C/R/U/D | SV2 | |
+| Giảng viên | assignment-manager.html | Quản lý bài, đề, chấm | C/R/U | SV2 | |
+| Giảng viên | class-stats.html | Thống kê lớp | R | SV2 | |
+| Quản trị | admin-users.html | Tài khoản | C/R/U/D | SV3 | |
+| Quản trị | admin-topics.html | Chương | C/R/U/D | SV3 | |
+| Quản trị | admin-dashboard.html | Bảng điều khiển, cấu hình | R/U | SV3 | |
+| Dùng chung | login.html | Đăng nhập | R | SV3 | |
+| Dùng chung | register.html | Đăng ký | C | SV3 | |
+| Dùng chung | forgot-password.html | Quên mật khẩu | - | SV3 | |
+| Dùng chung | profile.html | Hồ sơ | R/U | SV3 | |
+| Dùng chung | settings.html | Cài đặt | U | SV3 | |
+| Dùng chung | notifications.html | Thông báo | R/U | SV3 | |
+| Dùng chung | 403.html | Không có quyền | - | SV3 | |
+| Dùng chung | 404.html | Không tìm thấy | - | SV3 | |
+
+## Lộ trình học (roadmap.html)
+Trang lộ trình: mỗi chặng là một bài, mở khoá theo thứ tự. Bấm chặng để vào bài (Bài giảng, Thí nghiệm, Flashcard, Bài tập).
