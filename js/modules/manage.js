@@ -303,8 +303,10 @@
       });
     });
     var form = $("#config");
+    $("button", form).disabled = true; /* chờ tải xong cấu hình mới cho lưu */
     API.get("config", 1).then(function (c) {
       form.elements.siteName.value = c.siteName; form.elements.allowRegister.checked = c.allowRegister;
+      $("button", form).disabled = false;
     }).catch(function (e) { $(".form-error", form).textContent = e.message; });
     form.onsubmit = function (e) {
       e.preventDefault();
