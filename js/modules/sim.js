@@ -51,6 +51,17 @@
         }
         function pos(s, grav) { return [30 + v * Math.cos(a) * s * k, 320 - (v * Math.sin(a) * s - (grav || g) * s * s / 2) * k]; }
         c.fillStyle = (PLANETS[p.planet] || PLANETS.earth).ground; c.fillRect(0, 320, W, 40); /* mặt đất hành tinh */
+        if (!p.target && !p.rescue) { /* thước đo mét trên mặt đất */
+          var steps = [1, 2, 5, 10, 20, 25, 50, 100], step = 100;
+          for (var si = 0; si < steps.length; si++) if (steps[si] * k >= 45) { step = steps[si]; break; }
+          c.font = "11px system-ui";
+          for (var d = step; 30 + d * k <= W - 6; d += step) {
+            var rx = 30 + d * k;
+            line(c, rx, 316, rx, 330, "#8be9fd", 1.5);
+            c.fillStyle = "rgba(191,233,255,.85)";
+            c.fillText(f(d) + " m", rx + 3, 345);
+          }
+        }
         line(c, 0, 320, W, 320, "#8be9fd", 3);
         c.setLineDash([3, 8]);
         for (var s = 0; !p.rescue && !p.target && s < T; s += T / 60) { var q = pos(s), n = pos(Math.min(s + T / 60, T)); line(c, q[0], q[1], n[0], n[1], "rgba(139,233,253,.45)"); }
@@ -92,7 +103,7 @@
           }
           c.shadowBlur = 0;
         }
-        text(c, "t = " + f(now) + " s   x = " + f(v * Math.cos(a) * now) + " m" + (T > 5 ? "   (tua nhanh ×" + f(T / 5) + ")" : ""), 70, 345);
+        text(c, "t = " + f(now) + " s   x = " + f(v * Math.cos(a) * now) + " m" + (T > 5 ? "   (tua nhanh ×" + f(T / 5) + ")" : ""), 20, 24);
         return t >= T; /* true = đã xong */
       }
     },
