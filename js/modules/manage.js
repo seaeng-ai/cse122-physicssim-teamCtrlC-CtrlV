@@ -6,14 +6,17 @@
 
   function crud(cfg) {
     var root = $(cfg.el);
-    root.innerHTML = '<div class="toolbar"><label>Tìm kiếm<input type="search" class="q"></label><label>Trạng thái<select class="st"><option value="">Tất cả</option></select></label><button type="button" class="btn add">+ Thêm ' + cfg.noun + '</button></div><div class="out"></div>';
-    var out = $(".out", root), q = $(".q", root), st = $(".st", root);
+    root.innerHTML = '<div class="toolbar"><label>Tìm kiếm<input type="search" class="q"></label><label>Trạng thái<select class="st"><option value="">Tất cả</option></select></label>' + (cfg.filter ? '<label>' + cfg.filter.label + '<select class="ft"><option value="">Tất cả</option></select></label>' : "") + '<button type="button" class="btn add">+ Thêm ' + cfg.noun + '</button></div><div class="out"></div>';
+    var out = $(".out", root), q = $(".q", root), st = $(".st", root), ft = $(".ft", root);
+    if (ft) { cfg.filter.values.forEach(function (v) { ft.add(new Option(App.label(v), v)); }); ft.onchange = function () { reload(); }; }
     if (cfg.readOnly) $(".add", root).remove();
     cfg.statuses.forEach(function (s) { st.add(new Option(App.label(s), s)); });
     function draw() {
       return API.list(cfg.table).then(function (rows) {
         var shown = rows.filter(function (r) {
-          return (!st.value || r.status === st.value) && String(r[cfg.search] || "").toLowerCase().indexOf(q.value.trim().toLowerCase()) > -1;
+          var word = q.value.trim().toLowerCase();
+          return (!st.value || r.status === st.value) && (!ft || !ft.value || r[cfg.filter.key] === ft.value) &&
+            [].concat(cfg.search).some(function (k) { return String(r[k] || "").toLowerCase().indexOf(word) > -1; });
         });
         if (cfg.sort) shown.sort(cfg.sort);
         out.innerHTML = App.table(cfg.columns.concat([
@@ -243,7 +246,7 @@
 
   if (page === "admin-users") {
     crud({
-      el: "#crud", table: "users", noun: "tài khoản", search: "name", statuses: ["active", "pending", "rejected", "disabled"], defaults: { role: "student", status: "active" },
+      el: "#crud", table: "users", noun: "tài khoản", search: ["name", "email"], filter: { key: "role", label: "Vai trò", values: ["student", "teacher", "admin"] }, statuses: ["active", "pending", "rejected", "disabled"], defaults: { role: "student", status: "active" },
       columns: [col("Họ tên", "name"), col("Email", "email"), ["Vai trò", function (r) { return App.label(r.role); }]],
       fields: [{ name: "name", label: "Họ tên", required: true }, { name: "email", label: "Email", type: "email", required: true }, { name: "role", label: "Vai trò", type: "select", options: options(["student", "teacher", "admin"]) }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "pending", "rejected", "disabled"]) }],
       validate: function (rec, row, rows) {
