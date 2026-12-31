@@ -53,7 +53,7 @@
         if (problem) throw new Error(problem);
         if (!row && cfg.onNew) cfg.onNew(record, rows);
         var job = row ? API.update(cfg.table, row.id, record) : API.create(cfg.table, record);
-        return job.then(function () { App.toast("Đã lưu."); reload(); });
+        return job.then(function () { App.toast(!row && cfg.created || "Đã lưu."); reload(); });
       });
     }
     function reload() { App.loadInto(out, draw); }
@@ -246,7 +246,7 @@
 
   if (page === "admin-users") {
     crud({
-      el: "#crud", table: "users", noun: "tài khoản", search: ["name", "email"], filter: { key: "role", label: "Vai trò", values: ["student", "teacher", "admin"] }, statuses: ["active", "pending", "rejected", "disabled"], defaults: { role: "student", status: "active" },
+      el: "#crud", table: "users", noun: "tài khoản", search: ["name", "email"], filter: { key: "role", label: "Vai trò", values: ["student", "teacher", "admin"] }, created: "Đã tạo tài khoản. Mật khẩu mặc định: 123456", statuses: ["active", "pending", "rejected", "disabled"], defaults: { role: "student", status: "active" },
       columns: [col("Họ tên", "name"), col("Email", "email"), ["Vai trò", function (r) { return App.label(r.role); }]],
       fields: [{ name: "name", label: "Họ tên", required: true }, { name: "email", label: "Email", type: "email", required: true }, { name: "role", label: "Vai trò", type: "select", options: options(["student", "teacher", "admin"]) }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "pending", "rejected", "disabled"]) }],
       validate: function (rec, row, rows) {
