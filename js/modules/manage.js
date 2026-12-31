@@ -313,7 +313,7 @@
       var name = form.elements.siteName.value.trim();
       if (!name) { $(".form-error", form).textContent = "Tên hệ thống không được để trống."; return; }
       $(".form-error", form).textContent = "";
-      API.update("config", 1, { siteName: name, allowRegister: form.elements.allowRegister.checked }).then(function () { App.toast("Đã lưu cấu hình."); });
+      API.update("config", 1, { siteName: name, allowRegister: form.elements.allowRegister.checked }).then(function () { App.setSiteName(name); App.toast("Đã lưu cấu hình."); });
     };
   }
 })();
