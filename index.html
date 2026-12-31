@@ -12,11 +12,16 @@
   <main id="main">
 <section class="hero"><div><p class="eyebrow">Vật lý đại cương · Cơ · Nhiệt · Điện · Quang</p><h1>Nhìn thấy định luật <em>chuyển động</em></h1><p class="lead">Kéo thanh trượt, bấm chạy, quan sát quỹ đạo. Hiểu bằng mắt trước khi nhớ công thức.</p><a class="btn pill" href="roadmap.html">Bắt đầu học</a> <a class="btn pill line" href="simulation.html">Mở thí nghiệm</a><a class="btn pill line" href="register.html">Đăng ký</a></div><svg class="orbit" viewBox="0 0 552 420" aria-hidden="true"><circle cx="276" cy="210" r="200" fill="#111a45"/><g transform="rotate(-18 276 210)"><ellipse cx="276" cy="210" rx="250" ry="92" fill="none" stroke="#4b5bb0" stroke-width="1.5"/><circle class="moon" r="13" fill="#8be9fd"><animateMotion dur="9s" repeatCount="indefinite" path="M526 210a250 92 0 1 1 -500 0a250 92 0 1 1 500 0"/></circle></g><g transform="rotate(32 276 210)"><ellipse cx="276" cy="210" rx="190" ry="66" fill="none" stroke="#4b5bb0" stroke-width="1.5"/><circle class="moon" r="10" fill="#ffd166"><animateMotion dur="6s" repeatCount="indefinite" path="M466 210a190 66 0 1 1 -380 0a190 66 0 1 1 380 0"/></circle></g><g transform="rotate(80 276 210)"><ellipse cx="276" cy="210" rx="150" ry="55" fill="none" stroke="#4b5bb0" stroke-width="1.5"/><circle class="moon" r="7" fill="#ff7eb6"><animateMotion dur="4s" repeatCount="indefinite" path="M426 210a150 55 0 1 1 -300 0a150 55 0 1 1 300 0"/></circle></g><circle cx="276" cy="210" r="56" fill="#a78bfa"/><circle cx="258" cy="192" r="16" fill="#d9ccff"/><g fill="#fff"><circle cx="70" cy="60" r="2"/><circle cx="150" cy="380" r="1.5"/><circle cx="500" cy="220" r="2"/><circle cx="330" cy="30" r="1.5"/></g></svg></section>
 <div class="lab-cards"><a class="lab-card c1" href="simulation.html?sim=projectile"><h3>Ném xiên</h3><p>Góc nào bay xa nhất?</p></a><a class="lab-card c2" href="simulation.html?sim=pendulum"><h3>Con lắc đơn</h3><p>Chu kì phụ thuộc vào đâu?</p></a><a class="lab-card c3" href="simulation.html?sim=circuit"><h3>Mạch điện</h3><p>Đổi U, R và đọc dòng điện.</p></a><a class="lab-card c4" href="simulation.html?sim=refraction"><h3>Khúc xạ</h3><p>Tia sáng gãy ra sao?</p></a></div>
+<section class="card"><h2>Thử ngay: Ném xiên</h2><div id="demo"></div></section>
+<h2>Bài giảng mới nhất</h2>
+<div id="lessons" class="grid"></div>
   </main>
   <footer id="app-footer"></footer>
   <script src="js/seed.js"></script>
   <script src="js/api.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/modules/sim.js"></script>
+  <script src="js/modules/guest.js"></script>
   <script>
     if (!window.SEED) document.getElementById("main").innerHTML = "<h1>Chưa tải được tệp của web</h1><p>Hãy giải nén file PhysicsSim.zip (chuột phải &gt; Extract All / Giải nén), rồi mở index.html trong thư mục vừa giải nén.</p>";
   </script>
