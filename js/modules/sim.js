@@ -53,7 +53,7 @@
         c.fillStyle = (PLANETS[p.planet] || PLANETS.earth).ground; c.fillRect(0, 320, W, 40); /* mặt đất hành tinh */
         line(c, 0, 320, W, 320, "#8be9fd", 3);
         c.setLineDash([3, 8]);
-        for (var s = 0; !p.rescue && s < T; s += T / 60) { var q = pos(s), n = pos(Math.min(s + T / 60, T)); line(c, q[0], q[1], n[0], n[1], "rgba(139,233,253,.45)"); }
+        for (var s = 0; !p.rescue && !p.target && s < T; s += T / 60) { var q = pos(s), n = pos(Math.min(s + T / 60, T)); line(c, q[0], q[1], n[0], n[1], "rgba(139,233,253,.45)"); }
         c.setLineDash([]);
         if (!p.rescue && g !== G && T > 0) { /* đường bay mờ của cùng cú ném trên Trái Đất */
           var TE = 2 * v * Math.sin(a) / G;
