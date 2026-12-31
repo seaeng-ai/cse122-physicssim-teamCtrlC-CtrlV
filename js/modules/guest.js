@@ -32,6 +32,7 @@
     box.onclick = function (e) {
       var key = e.target.dataset.key;
       if (!key) return;
+      if (App.user.guest) { location.href = App.url("login.html") + "?next=roadmap.html"; return; }
       var list = App.store("physicssim_enrolled") || [];
       if (list.indexOf(key) < 0) App.store("physicssim_enrolled", list.concat(key)); /* vẫn ghi lại khoá đã vào học */
       location.href = "roadmap.html";

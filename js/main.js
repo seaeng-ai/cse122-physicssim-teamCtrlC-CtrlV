@@ -34,7 +34,7 @@
   ];
 
   function layout() {
-    var links = MENU.guest.concat(user ? MENU[user.role] : []);
+    var links = MENU.guest.concat(user && !user.guest ? MENU[user.role] : []);
     var current = page === "lesson-view.html" ? "roadmap.html" : page;
     var names = {};
     links.forEach(function (l) { names[l[0]] = l[1]; });
@@ -193,7 +193,7 @@
 
   /* Phân quyền: <body data-role="student"> chỉ cho sinh viên vào */
   var need = document.body.dataset.role;
-  if (need && need !== "student" && user.guest) { location.replace(url("login.html") + "?next=" + page); return; }
+  if (need && user.guest) { location.replace(url("login.html") + "?next=" + page); return; }
   if (need && need !== "any" && user.role !== need) { location.replace(url("403.html")); return; }
   layout();
   window.App.ready = true;

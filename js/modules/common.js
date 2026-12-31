@@ -28,7 +28,8 @@
         if (!u) fail("Sai email hoặc mật khẩu.");
         if (u.status !== "active") fail("Tài khoản đang ở trạng thái: " + App.label(u.status) + ".");
         App.store("physicssim_user", { id: u.id, name: u.name, email: u.email, role: u.role });
-        location.href = HOME[u.role];
+        var next = new URLSearchParams(location.search).get("next");
+        location.href = (next && /^[a-z0-9-]+\.html$/i.test(next)) ? next : HOME[u.role];
       });
     });
   }
