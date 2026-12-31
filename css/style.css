@@ -101,6 +101,10 @@ canvas{width:100%;height:auto;background:#fff;border:1px solid var(--line);borde
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .chip{border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--card);color:var(--text);cursor:pointer;font:inherit;text-decoration:none}
 .chip:hover{border-color:var(--primary)}
+#demo-box .chips{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:0}
+#demo-box .chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:14px;padding:10px 16px;text-align:left;font:inherit}
+#demo-box .chip span{opacity:.75;font-size:.92em}
+#demo-box .chip b{color:var(--primary)}
 .chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 .step-ok{color:var(--ok)}
 .medal{text-align:center}.grid .medal{align-items:center}.medal .icon{font-size:2.4rem;margin:0}
