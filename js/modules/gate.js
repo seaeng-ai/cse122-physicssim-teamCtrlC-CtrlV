@@ -21,7 +21,7 @@
   function status(r) {
     var cards = App.store(key) || {}, previousDone = true;
     return r[0].filter(function (l) { return l.status === "published"; })
-      .sort(function (a, b) { return a.chapterId - b.chapterId || a.order - b.order; })
+      .sort(function (a, b) { return a.chapterId - b.chapterId || (a.order || 0) - (b.order || 0); })
       .map(function (l) {
         var read = r[1].some(function (x) { return x.studentId === me && x.lessonId === l.id; });
         var exercises = r[2].filter(function (a) { return a.lessonId === l.id && a.status === "active"; });
