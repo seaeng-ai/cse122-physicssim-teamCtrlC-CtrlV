@@ -177,6 +177,7 @@
       });
     };
     d.showModal();
+    return d;
   }
 
   /* Phi hành gia dẫn đường (hình tự vẽ): hiện lời nhắn ở góc màn hình */

@@ -30,6 +30,7 @@
           b.onclick = function () {
             var row = rows.find(function (r) { return r.id === Number(b.dataset.id); }), act = b.dataset.act;
             if (act === "edit") return edit(row, rows);
+            if (cfg.onAction && cfg.onAction(act, row, rows)) return;
             if (act === "delete" && !confirm("Xoá vĩnh viễn mục này?")) return;
             b.disabled = true;
             var job = act === "delete" ? API.remove(cfg.table, row.id)
@@ -47,7 +48,7 @@
     }
     function edit(row, rows) {
       var values = row ? (cfg.toForm ? cfg.toForm(row) : row) : cfg.defaults;
-      App.formDialog((row ? "Sửa " : "Thêm ") + cfg.noun, cfg.fields, values, function (data) {
+      var dialog = App.formDialog((row ? "Sửa " : "Thêm ") + cfg.noun, cfg.fields, values, function (data) {
         var record = cfg.fromForm ? cfg.fromForm(data) : data;
         var problem = cfg.validate && cfg.validate(record, row, rows);
         if (problem) throw new Error(problem);
@@ -55,6 +56,7 @@
         var job = row ? API.update(cfg.table, row.id, record) : API.create(cfg.table, record);
         return job.then(function () { App.toast(!row && cfg.created || "Đã lưu."); reload(); });
       });
+      if (cfg.onForm && dialog) cfg.onForm(dialog, row, rows);
     }
     function reload() { App.loadInto(out, draw); }
     if (!cfg.readOnly) $(".add", root).onclick = function () { API.list(cfg.table).then(function (rows) { edit(null, rows); }).catch(function (e) { App.toast(e.message, "error"); }); };
@@ -90,31 +92,68 @@
   });
 
   if (page === "sim-editor") need("lessons", function (lessons) {
-    var preview;
+    var preview, ptype = $("#ptype");
     var types = Object.keys(Sim.TYPES).map(function (k) { return [k, Sim.TYPES[k].name]; });
+    /* Tham số mặc định hợp lệ cho từng loại thí nghiệm */
+    var DEFAULTS = {
+      projectile: { angle: 45, speed: 20 },
+      pendulum: { length: 1.5, amplitude: 20 },
+      circuit: { voltage: 12, r1: 4, r2: 8 },
+      refraction: { incident: 40, n1: 1, n2: 1.5 },
+      buoyancy: { density: 600, volume: 4 },
+      newton: { force: 20, mass: 4, friction: 0.1 }
+    };
+    function defaultParams(type) {
+      var out = {}, def = Sim.TYPES[type];
+      if (!def) return out;
+      def.params.forEach(function (d) {
+        out[d[0]] = DEFAULTS[type] && DEFAULTS[type][d[0]] != null ? DEFAULTS[type][d[0]] : d[2];
+      });
+      return out;
+    }
     crud({
-      el: "#crud", table: "simulations", noun: "thí nghiệm", search: "title", statuses: ["active", "closed"], defaults: { type: "projectile", status: "active", params: "angle=45, speed=20" },
-      columns: [col("Tên", "title"), ["Loại", function (r) { return esc(Sim.TYPES[r.type].name); }], ["Tham số", function (r) { return esc(toText(r.params)); }]],
+      el: "#crud", table: "simulations", noun: "thí nghiệm", search: "title", statuses: ["active", "closed"], defaults: { type: "projectile", status: "active", params: toText(defaultParams("projectile")) },
+      columns: [col("Tên", "title"), ["Loại", function (r) { return esc((Sim.TYPES[r.type] || { name: r.type }).name); }], ["Tham số", function (r) { return esc(toText(r.params)); }]],
       fields: [{ name: "title", label: "Tên thí nghiệm", required: true }, { name: "type", label: "Loại", type: "select", options: types }, { name: "lessonId", label: "Thuộc bài", type: "select", options: pick(lessons), number: true }, { name: "params", label: "Tham số (dạng ten=giá trị, cách nhau dấu phẩy)", required: true }, { name: "description", label: "Mô tả", type: "textarea", required: true }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "closed"]) }],
-      toForm: function (r) { return Object.assign({}, r, { params: toText(r.params) }); },
+      toForm: function (r) { return Object.assign({}, r, { params: toText(r.params || {}) }); },
       fromForm: function (d) {
-        var p = {};
-        d.params.split(",").forEach(function (part) { var kv = part.split("="); p[kv[0].trim()] = Number((kv[1] || "").trim() || NaN); });
-        return Object.assign({}, d, { params: p });
+        var p = {}, def = Sim.TYPES[d.type];
+        String(d.params || "").split(",").forEach(function (part) {
+          if (!part.trim()) return;
+          var kv = part.split("=");
+          var raw = String(kv[1] == null ? "" : kv[1]).trim();
+          p[kv[0].trim()] = raw === "" ? NaN : Number(raw);
+        });
+        var keep = {};
+        if (def) def.params.forEach(function (x) { keep[x[0]] = p[x[0]]; });
+        return Object.assign({}, d, { params: keep });
       },
       validate: function (rec) {
-        var bad = Sim.TYPES[rec.type].params.find(function (d) { var v = rec.params[d[0]]; return !(v >= d[2] && v <= d[3]); });
+        var def = Sim.TYPES[rec.type];
+        if (!def) return "Loại thí nghiệm không tồn tại.";
+        var bad = def.params.find(function (d) { var v = rec.params[d[0]]; return !(v >= d[2] && v <= d[3]); });
         return bad ? "Cần có " + bad[0] + " trong khoảng " + bad[2] + " đến " + bad[3] + "." : "";
       },
-      actions: function (r) { return [r.status === "active" ? ["closed", "Đóng"] : ["active", "Mở"], ["delete", "Xoá"]]; }
+      onForm: function (dialog, row) { /* đổi loại thì gợi ý tham số hợp lệ của loại mới */
+        var form = $("form", dialog), typeEl = form.elements.type, paramsEl = form.elements.params;
+        typeEl.onchange = function () { paramsEl.value = toText(defaultParams(typeEl.value)); };
+      },
+      onAction: function (act, row) { /* xem trước đúng loại và tham số của thí nghiệm đang chọn */
+        if (act !== "preview") return false;
+        if (!Sim.TYPES[row.type]) { App.toast("Loại thí nghiệm không tồn tại.", "error"); return true; }
+        ptype.value = row.type;
+        show(row.params);
+        return true;
+      },
+      actions: function (r) { return [["preview", "Xem trước"], r.status === "active" ? ["closed", "Đóng"] : ["active", "Mở"], ["delete", "Xoá"]]; }
     });
-    function toText(p) { return Object.keys(p).map(function (k) { return k + "=" + p[k]; }).join(", "); }
-    Object.keys(Sim.TYPES).forEach(function (k) { $("#ptype").add(new Option(Sim.TYPES[k].name, k)); });
-    var show = function () {
+    function toText(p) { return Object.keys(p || {}).map(function (k) { return k + "=" + p[k]; }).join(", "); }
+    Object.keys(Sim.TYPES).forEach(function (k) { ptype.add(new Option(Sim.TYPES[k].name, k)); });
+    var show = function (params) {
       if (preview) preview.stop();
-      preview = Sim.mount($("#stage"), $("#ptype").value);
+      preview = Sim.mount($("#stage"), ptype.value, params || defaultParams(ptype.value));
     };
-    $("#ptype").onchange = show; show();
+    ptype.onchange = function () { show(); }; show();
   });
 
   if (page === "assignment-manager") {
