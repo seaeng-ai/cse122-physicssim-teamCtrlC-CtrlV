@@ -60,6 +60,7 @@ window.SEED = {
   exams: [
     { id: 1, chapterId: 1, title: "Kiểm tra Cơ học", questionIds: [1, 2, 3], minutes: 10, status: "active" },
     { id: 2, chapterId: 3, title: "Kiểm tra Điện học", questionIds: [4, 5], minutes: 5, status: "active" },
+    { id: 6, chapterId: 1, title: "Bài tập tổng hợp Công và Nhiệt", questionIds: [7, 8], minutes: 10, status: "active" },
     { id: 3, chapterId: 1, title: "Đề tổng hợp", questionIds: [1, 2, 3, 4, 5, 6, 7, 8], minutes: 15, status: "active" },
     { id: 4, chapterId: 5, title: "Kiểm tra Quang học", questionIds: [6], minutes: 5, status: "active" },
     { id: 5, chapterId: 2, title: "Đề đã huỷ", questionIds: [7], minutes: 5, status: "cancelled" }
@@ -70,7 +71,9 @@ window.SEED = {
     { id: 3, studentId: 4, kind: "assignment", refId: 2, answer: "2", score: null, status: "pending", feedback: "", createdAt: "2026-12-26" },
     { id: 4, studentId: 4, kind: "exam", refId: 1, answer: "", score: 3.3, status: "graded", feedback: "", wrong: [2, 3], createdAt: "2026-12-23" },
     { id: 5, studentId: 5, kind: "exam", refId: 2, answer: "", score: 10, status: "graded", feedback: "", wrong: [], createdAt: "2026-12-24" },
-    { id: 6, studentId: 5, kind: "assignment", refId: 3, answer: "4", score: null, status: "pending", feedback: "", createdAt: "2026-12-27" }
+    { id: 6, studentId: 5, kind: "assignment", refId: 3, answer: "3", score: null, status: "pending", feedback: "", createdAt: "2026-12-27" },
+    { id: 7, studentId: 3, kind: "exam", refId: 1, answer: "", score: 8, status: "graded", feedback: "", wrong: [3], createdAt: "2026-12-28" },
+    { id: 8, studentId: 4, kind: "assignment", refId: 5, answer: "19.5", score: 10, status: "graded", feedback: "Làm đúng.", createdAt: "2026-12-28" }
   ],
   flashcards: [{"id": 1, "lessonId": 1, "front": "Đơn vị của lực là gì?", "back": "Niutơn (N)", "status": "active"}, {"id": 2, "lessonId": 2, "front": "Góc ném nào cho tầm xa lớn nhất (bỏ qua sức cản)?", "back": "45°", "status": "active"}, {"id": 3, "lessonId": 3, "front": "Muốn con lắc dao động chậm hơn thì làm gì?", "back": "Tăng chiều dài dây", "status": "active"}, {"id": 4, "lessonId": 4, "front": "Đơn vị của điện trở là gì?", "back": "Ôm (Ω)", "status": "active"}, {"id": 5, "lessonId": 5, "front": "Chiết suất của không khí xấp xỉ bằng bao nhiêu?", "back": "1", "status": "active"}],
   cases: [
