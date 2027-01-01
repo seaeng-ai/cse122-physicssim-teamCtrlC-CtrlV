@@ -36,7 +36,7 @@
             var job = act === "delete" ? API.remove(cfg.table, row.id)
               : act === "up" || act === "down" ? move(rows, row, act === "up" ? -1 : 1)
               : API.update(cfg.table, row.id, { status: act });
-            job.then(function () { App.toast("Đã cập nhật."); reload(); }).catch(function (e) { App.toast(e.message, "error"); reload(); });
+            job.then(function () { App.toast("Đã cập nhật."); reload(); }).catch(function (e) { App.toast((e && e.message) || "Không cập nhật được dữ liệu.", "error"); reload(); });
           };
         });
       });
@@ -54,7 +54,9 @@
         if (problem) throw new Error(problem);
         if (!row && cfg.onNew) cfg.onNew(record, rows);
         var job = row ? API.update(cfg.table, row.id, record) : API.create(cfg.table, record);
-        return job.then(function () { App.toast(!row && cfg.created || "Đã lưu."); reload(); });
+        return job.then(function () { App.toast(!row && cfg.created || "Đã lưu."); reload(); }, function (e) {
+          throw new Error((e && e.message) || "Không lưu được dữ liệu. Vui lòng thử lại.");
+        });
       });
       if (cfg.onForm && dialog) cfg.onForm(dialog, row, rows);
     }
@@ -278,14 +280,17 @@
               var s = rows.find(function (x) { return x.id === Number(b.dataset.toggle); });
               var status = s.status !== "disabled" ? "disabled" : s.score == null ? "pending" : "graded";
               b.disabled = true;
-              API.update("submissions", s.id, { status: status }).then(function () { App.toast("Đã cập nhật bài nộp."); grading(); });
+              API.update("submissions", s.id, { status: status }).then(function () { App.toast("Đã cập nhật bài nộp."); grading(); })
+                .catch(function (e) { App.toast((e && e.message) || "Không cập nhật được bài nộp.", "error"); b.disabled = false; });
             };
           });
           $$("[data-grade]").forEach(function (b) {
             b.onclick = function () {
               var s = rows.find(function (x) { return x.id === Number(b.dataset.grade); });
               App.formDialog("Chấm bài", [{ name: "score", label: "Điểm (0 đến 10)", type: "number", min: 0, max: 10, step: "0.1", required: true }, { name: "feedback", label: "Nhận xét", type: "textarea" }], s, function (d) {
-                return API.update("submissions", s.id, { score: d.score, feedback: d.feedback, status: "graded" }).then(function () { App.toast("Đã chấm bài."); grading(); });
+                return API.update("submissions", s.id, { score: d.score, feedback: d.feedback, status: "graded" }).then(function () { App.toast("Đã chấm bài."); grading(); }, function (e) {
+                  throw new Error((e && e.message) || "Không lưu được điểm. Vui lòng thử lại.");
+                });
               });
             };
           });
@@ -388,7 +393,8 @@
       var name = form.elements.siteName.value.trim();
       if (!name) { $(".form-error", form).textContent = "Tên hệ thống không được để trống."; return; }
       $(".form-error", form).textContent = "";
-      API.update("config", 1, { siteName: name, allowRegister: form.elements.allowRegister.checked }).then(function () { App.setSiteName(name); App.toast("Đã lưu cấu hình."); });
+      API.update("config", 1, { siteName: name, allowRegister: form.elements.allowRegister.checked }).then(function () { App.setSiteName(name); App.toast("Đã lưu cấu hình."); })
+        .catch(function (e) { $(".form-error", form).textContent = (e && e.message) || "Không lưu được cấu hình. Vui lòng thử lại."; });
     };
   }
 })();
