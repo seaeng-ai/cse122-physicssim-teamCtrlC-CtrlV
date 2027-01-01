@@ -6,6 +6,17 @@
   var memory = null; // dùng khi trình duyệt chặn LocalStorage
 
   function copy(x) { return JSON.parse(JSON.stringify(x)); }
+  /* Sinh mã mới: bỏ qua mã không phải số và không trùng mã đã có */
+  function nextId(rows) {
+    var max = 0;
+    rows.forEach(function (r) {
+      var n = Number(r && r.id);
+      if (isFinite(n) && n > max) max = Math.floor(n);
+    });
+    var id = max + 1;
+    while (rows.some(function (r) { return r && r.id === id; })) id++;
+    return id;
+  }
 
   function load() {
     try {
@@ -20,7 +31,7 @@
           var sims = old.simulations;
           window.SEED.simulations.forEach(function (s) {
             if (s.type === "buoyancy" && !sims.some(function (x) { return x.type === s.type; }))
-              sims.push(Object.assign(copy(s), { id: sims.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1 }));
+              sims.push(Object.assign(copy(s), { id: nextId(sims) }));
           });
           old.migrated = Object.assign({}, old.migrated, { buoyancy: true });
           changed = true;
@@ -96,7 +107,7 @@
         validateNew(table, data);
         var db = load();
         var rows = db[table] || (db[table] = []);
-        var id = rows.reduce(function (m, r) { return Math.max(m, r.id); }, 0) + 1;
+        var id = nextId(rows);
         var row = Object.assign({}, data, { id: id });
         rows.push(row); save(db);
         return copy(row);
