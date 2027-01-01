@@ -65,16 +65,23 @@
     update: function (table, id, changes) {
       return respond(function () {
         var db = load();
-        var row = db[table].find(function (r) { return r.id === Number(id); });
+        var rows = db[table];
+        var row = rows && rows.find(function (r) { return r.id === Number(id); });
         if (!row) throw new Error("Không tìm thấy dữ liệu.");
-        Object.assign(row, changes); save(db);
+        if (!changes || typeof changes !== "object") throw new Error("Dữ liệu cập nhật không hợp lệ.");
+        var patch = Object.assign({}, changes);
+        delete patch.id; /* không cho đổi mã bản ghi */
+        Object.assign(row, patch); save(db);
         return copy(row);
       });
     },
     remove: function (table, id) {
       return respond(function () {
         var db = load();
-        db[table] = db[table].filter(function (r) { return r.id !== Number(id); });
+        var rows = db[table];
+        var row = rows && rows.find(function (r) { return r.id === Number(id); });
+        if (!row) throw new Error("Không tìm thấy dữ liệu.");
+        db[table] = rows.filter(function (r) { return r.id !== Number(id); });
         save(db);
         return true;
       });
