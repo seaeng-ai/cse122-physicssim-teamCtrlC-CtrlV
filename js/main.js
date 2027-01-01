@@ -33,6 +33,16 @@
     ["Kiểm tra", ["practice.html", "exam-taking.html", "my-progress.html"]]
   ];
 
+  /* Tên hệ thống do quản trị viên đặt ở Bảng điều khiển */
+  var baseTitle = document.title;
+  function setSiteName(name) {
+    store("physicssim_name", name);
+    var logo = $("#app-header .logo"), foot = $("#app-footer p");
+    if (logo) logo.textContent = "⚛ " + name;
+    if (foot) foot.textContent = name + " · Bài tập lớn CSE122 · Dữ liệu giả lập";
+    document.title = baseTitle.replace("PhysicsSim", function () { return name; });
+  }
+
   function layout() {
     var links = MENU.guest.concat(user && !user.guest ? MENU[user.role] : []);
     var current = page === "lesson-view.html" ? "roadmap.html" : page;
@@ -167,6 +177,7 @@
       });
     };
     d.showModal();
+    return d;
   }
 
   /* Phi hành gia dẫn đường (hình tự vẽ): hiện lời nhắn ở góc màn hình */
@@ -196,5 +207,8 @@
   if (need && user.guest) { location.replace(url("login.html") + "?next=" + page); return; }
   if (need && need !== "any" && user.role !== need) { location.replace(url("403.html")); return; }
   layout();
+  window.App.setSiteName = setSiteName;
+  setSiteName(store("physicssim_name") || "PhysicsSim"); /* hiện ngay, rồi lấy lại từ cấu hình */
+  API.get("config", 1).then(function (c) { if (c) setSiteName(c.siteName); }).catch(function () {});
   window.App.ready = true;
 })();
