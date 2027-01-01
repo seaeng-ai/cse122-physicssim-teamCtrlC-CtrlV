@@ -2,9 +2,9 @@
 
 | Thành viên | Họ tên | Phụ trách | Trách nhiệm chéo |
 |---|---|---|---|
-| SV1 | | Khách + Sinh viên: `index`, `courses`, `sim-library`, `roadmap`, `lesson-view`, `simulation`, `practice`, `flashcards`, `formulas`, `detective`, `exam-taking`, `my-progress` | Giao diện dùng chung, responsive |
-| SV2 | | Giảng viên: `lesson-editor`, `flashcard-editor`, `sim-editor`, `assignment-manager`, `class-stats` | JavaScript, mock API, review PR |
-| SV3 | | Quản trị viên + tích hợp: `admin-dashboard`, `admin-users`, `admin-topics`, `login`, `register`, `forgot-password`, `profile`, `settings`, `notifications`, `guide`, `403`, `404` | Nhất quán, phát hành |
+| SV1 | Nguyễn Đắc Hải Anh | Khách + Sinh viên: `index`, `courses`, `sim-library`, `roadmap`, `lesson-view`, `simulation`, `practice`, `flashcards`, `formulas`, `detective`, `exam-taking`, `my-progress` | Giao diện dùng chung, responsive |
+| SV2 | Vũ Thị Hương Giang | Giảng viên: `lesson-editor`, `flashcard-editor`, `sim-editor`, `assignment-manager`, `class-stats` | JavaScript, mock API, review PR |
+| SV3 | Đào Thị Minh Hiếu | Quản trị viên + tích hợp: `admin-dashboard`, `admin-users`, `admin-topics`, `login`, `register`, `forgot-password`, `profile`, `settings`, `notifications`, `guide`, `403`, `404` | Nhất quán, phát hành |
 
 ## Quy ước Git
 

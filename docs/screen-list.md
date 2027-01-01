@@ -7,11 +7,12 @@ Tổng: **29 màn hình**
 | Khách | index.html | Trang chủ, demo thí nghiệm, bài mới nhất | R | SV1 | |
 | Khách | courses.html | Danh sách khoá học, lọc học kỳ | R/C | SV1 | |
 | Khách | sim-library.html | Thư viện thí nghiệm | R | SV1 | |
+| Khách | guide.html | Hướng dẫn sử dụng | R | SV1 | |
 | Sinh viên | roadmap.html | Lộ trình học mở khoá theo thứ tự | R/C | SV1 | |
 | Sinh viên | lesson-view.html | Học bài, quang học từng bước | R/C | SV1 | |
 | Sinh viên | simulation.html | Thí nghiệm ảo, lưu kết quả đo | R/C/U | SV1 | |
 | Sinh viên | practice.html | Bài tập, FBD, flashcard, sổ lỗi sai | R/C | SV1 | |
-| Sinh viên | flashcards.html | Ôn flashcard theo bộ thẻ | R/C | SV1 | |
+| Sinh viên | flashcards.html | Ôn flashcard, tự tạo thẻ | C/R/D | SV1 | |
 | Sinh viên | formulas.html | Sổ công thức | R/C | SV1 | |
 | Sinh viên | detective.html | Phá án vật lý | R/C | SV1 | |
 | Sinh viên | exam-taking.html | Làm đề có đồng hồ | R/C | SV1 | |
@@ -22,7 +23,7 @@ Tổng: **29 màn hình**
 | Giảng viên | assignment-manager.html | Quản lý bài, đề, chấm | C/R/U | SV2 | |
 | Giảng viên | class-stats.html | Thống kê lớp | R | SV2 | |
 | Quản trị | admin-users.html | Tài khoản | C/R/U/D | SV3 | |
-| Quản trị | admin-topics.html | Chương | C/R/U/D | SV3 | |
+| Quản trị | admin-topics.html | Khoá học, chương, thứ tự bài giảng | C/R/U/D | SV3 | |
 | Quản trị | admin-dashboard.html | Bảng điều khiển, cấu hình | R/U | SV3 | |
 | Dùng chung | guide.html | Hướng dẫn sử dụng | R | SV3 | |
 | Dùng chung | login.html | Đăng nhập | R | SV3 | |

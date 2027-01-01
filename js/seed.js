@@ -48,21 +48,22 @@ window.SEED = {
     { id: 5, chapterId: 3, type: "choice", difficulty: "trung_binh", text: "R1 = 4 Ω nối tiếp R2 = 8 Ω. Điện trở tương đương là?", options: ["2,67 Ω", "4 Ω", "12 Ω", "32 Ω"], answer: 2, explain: "Nối tiếp: R = R1 + R2 = 12 Ω.", status: "active" },
     { id: 6, chapterId: 5, type: "choice", difficulty: "kho", text: "Phản xạ toàn phần có thể xảy ra khi ánh sáng đi từ?", options: ["Không khí vào nước", "Không khí vào thuỷ tinh", "Thuỷ tinh ra không khí", "Chân không vào nước"], answer: 2, explain: "Cần đi từ môi trường chiết suất lớn sang nhỏ.", status: "active" },
     { id: 7, chapterId: 2, type: "choice", difficulty: "trung_binh", text: "Hệ nhận nhiệt 100 J và sinh công 40 J. Nội năng thay đổi?", options: ["+60 J", "+140 J", "-60 J", "-140 J"], answer: 0, explain: "ΔU = Q + A = 100 - 40 = 60 J.", status: "active" },
-    { id: 8, chapterId: 4, type: "choice", difficulty: "de", text: "Đơn vị của cảm ứng từ là?", options: ["Tesla", "Vêbe", "Henry", "Fara"], answer: 0, explain: "Cảm ứng từ B đo bằng tesla (T).", status: "active" }
+    { id: 8, chapterId: 4, type: "choice", difficulty: "de", text: "Đơn vị của cảm ứng từ là?", options: ["Tesla", "Wêb", "Henry", "Farad"], answer: 0, explain: "Cảm ứng từ B đo bằng tesla (T).", status: "active" }
   ],
   assignments: [
     { id: 1, lessonId: 1, title: "Bài tập định luật Newton", type: "essay", difficulty: "trung_binh", due: "2027-01-03", status: "active", prompt: "Vật 5 kg được kéo trên sàn ngang bằng lực 30 N, hệ số ma sát 0,2, g = 10 m/s². Tính gia tốc.", steps: ["Vẽ 4 lực: trọng lực, phản lực, lực kéo, ma sát.", "Phương đứng: N = m.g = 50 N.", "Lực ma sát: Fms = 0,2 × 50 = 10 N.", "Phương ngang: a = (30 - 10)/5 = 4 m/s²."], answer: 4, unit: "m/s²" },
     { id: 2, lessonId: 2, title: "Bài tập ném xiên", type: "essay", difficulty: "trung_binh", due: "2027-01-03", status: "active", prompt: "Ném vật với v0 = 20 m/s, góc 30°, g = 10 m/s². Tính thời gian bay.", steps: ["v0y = 20 × sin30° = 10 m/s.", "Thời gian bay t = 2.v0y/g = 2 s."], answer: 2, unit: "s" },
     { id: 3, lessonId: 4, title: "Bài tập định luật Ohm", type: "essay", difficulty: "de", due: "2027-01-03", status: "active", prompt: "U = 24 V, R1 = 3 Ω nối tiếp R2 = 5 Ω. Tính I.", steps: ["R = 3 + 5 = 8 Ω.", "I = U/R = 24/8 = 3 A."], answer: 3, unit: "A" },
-    { id: 4, lessonId: 3, title: "Bài tập con lắc đơn", type: "essay", difficulty: "kho", due: "2027-01-03", status: "active", prompt: "Con lắc dài 1 m, g = π² m/s². Tính chu kì.", steps: ["T = 2π.√(l/g) = 2π/π = 2 s."], answer: 2, unit: "s" },
+    { id: 4, lessonId: 3, title: "Bài tập con lắc đơn", type: "essay", difficulty: "kho", due: "2027-01-03", status: "active", prompt: "Con lắc dài 1 m, g = π² m/s². Tính chu kì.", steps: ["T = 2π.√(l/g).","Với l = 1 m và g = π² m/s² thì √(l/g) = 1/π.","Vậy T = 2π/π = 2 s."], answer: 2, unit: "s" },
     { id: 5, lessonId: 5, title: "Bài tập khúc xạ", type: "essay", difficulty: "kho", due: "2026-12-20", status: "closed", prompt: "Tia sáng từ không khí vào thuỷ tinh n = 1,5 với i = 30°. Tính góc khúc xạ (độ, làm tròn 1 chữ số).", steps: ["sin r = sin30°/1,5 = 0,333.", "r ≈ 19,5°."], answer: 19.5, unit: "độ" }
   ],
   exams: [
-    { id: 1, title: "Kiểm tra Cơ học", questionIds: [1, 2, 3], minutes: 10, status: "active" },
-    { id: 2, title: "Kiểm tra Điện học", questionIds: [4, 5], minutes: 5, status: "active" },
-    { id: 3, title: "Đề tổng hợp", questionIds: [1, 2, 3, 4, 5, 6, 7, 8], minutes: 15, status: "active" },
-    { id: 4, title: "Kiểm tra Quang học", questionIds: [6], minutes: 5, status: "active" },
-    { id: 5, title: "Đề đã huỷ", questionIds: [7], minutes: 5, status: "cancelled" }
+    { id: 1, chapterId: 1, title: "Kiểm tra Cơ học", questionIds: [1, 2, 3], minutes: 10, status: "active" },
+    { id: 2, chapterId: 3, title: "Kiểm tra Điện học", questionIds: [4, 5], minutes: 5, status: "active" },
+    { id: 6, chapterId: 1, title: "Bài tập tổng hợp Công và Nhiệt", questionIds: [7, 8], minutes: 10, status: "active" },
+    { id: 3, chapterId: 1, title: "Đề tổng hợp", questionIds: [1, 2, 3, 4, 5, 6, 7, 8], minutes: 15, status: "active" },
+    { id: 4, chapterId: 5, title: "Kiểm tra Quang học", questionIds: [6], minutes: 5, status: "active" },
+    { id: 5, chapterId: 2, title: "Đề đã huỷ", questionIds: [7], minutes: 5, status: "cancelled" }
   ],
   submissions: [
     { id: 1, studentId: 3, kind: "assignment", refId: 1, answer: "4", score: 10, status: "graded", feedback: "Làm tốt.", createdAt: "2026-12-20" },
@@ -70,7 +71,9 @@ window.SEED = {
     { id: 3, studentId: 4, kind: "assignment", refId: 2, answer: "2", score: null, status: "pending", feedback: "", createdAt: "2026-12-26" },
     { id: 4, studentId: 4, kind: "exam", refId: 1, answer: "", score: 3.3, status: "graded", feedback: "", wrong: [2, 3], createdAt: "2026-12-23" },
     { id: 5, studentId: 5, kind: "exam", refId: 2, answer: "", score: 10, status: "graded", feedback: "", wrong: [], createdAt: "2026-12-24" },
-    { id: 6, studentId: 5, kind: "assignment", refId: 3, answer: "4", score: null, status: "pending", feedback: "", createdAt: "2026-12-27" }
+    { id: 6, studentId: 5, kind: "assignment", refId: 3, answer: "3", score: null, status: "pending", feedback: "", createdAt: "2026-12-27" },
+    { id: 7, studentId: 3, kind: "exam", refId: 1, answer: "", score: 8, status: "graded", feedback: "", wrong: [3], createdAt: "2026-12-28" },
+    { id: 8, studentId: 4, kind: "assignment", refId: 5, answer: "19.5", score: 10, status: "graded", feedback: "Làm đúng.", createdAt: "2026-12-28" }
   ],
   flashcards: [{"id": 1, "lessonId": 1, "front": "Đơn vị của lực là gì?", "back": "Niutơn (N)", "status": "active"}, {"id": 2, "lessonId": 2, "front": "Góc ném nào cho tầm xa lớn nhất (bỏ qua sức cản)?", "back": "45°", "status": "active"}, {"id": 3, "lessonId": 3, "front": "Muốn con lắc dao động chậm hơn thì làm gì?", "back": "Tăng chiều dài dây", "status": "active"}, {"id": 4, "lessonId": 4, "front": "Đơn vị của điện trở là gì?", "back": "Ôm (Ω)", "status": "active"}, {"id": 5, "lessonId": 5, "front": "Chiết suất của không khí xấp xỉ bằng bao nhiêu?", "back": "1", "status": "active"}],
   cases: [
