@@ -4,6 +4,7 @@
 (function () {
   var KEY = "physicssim_db_v2";
   var memory = null; // dùng khi trình duyệt chặn LocalStorage
+  var memOnly = false; // true khi ghi LocalStorage thất bại
 
   function copy(x) { return JSON.parse(JSON.stringify(x)); }
   /* Sinh mã mới: bỏ qua mã không phải số và không trùng mã đã có */
@@ -19,6 +20,7 @@
   }
 
   function load() {
+    if (memOnly && memory) return memory; /* ghi LocalStorage lỗi: dùng bản trong bộ nhớ */
     try {
       var raw = localStorage.getItem(KEY);
       if (raw) {
@@ -46,7 +48,8 @@
   }
   function save(db) {
     memory = db;
-    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* bỏ qua */ }
+    try { localStorage.setItem(KEY, JSON.stringify(db)); memOnly = false; }
+    catch (e) { memOnly = true; /* không ghi được thì vẫn giữ dữ liệu trong bộ nhớ */ }
   }
   /* Trường bắt buộc của từng bảng khi tạo bản ghi mới */
   var REQUIRED = {
