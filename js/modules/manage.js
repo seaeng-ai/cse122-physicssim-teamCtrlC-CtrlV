@@ -77,6 +77,11 @@
       el: "#crud", table: "lessons", noun: "bài giảng", onNew: function (rec, rows) { rec.order = rows.reduce(function (n, l) { return Math.max(n, l.order || 0); }, 0) + 1; }, search: "title", statuses: ["draft", "published", "closed"], defaults: { status: "draft", chapterId: 1 },
       columns: [col("Tên bài", "title"), ["Chương", function (r) { return esc(byId(chapters, r.chapterId)); }], ["Mô phỏng", function (r) { return esc((sims.find(function (s) { return s[0] === r.sim; }) || sims[0])[1]); }]],
       fields: [{ name: "title", label: "Tên bài", required: true }, { name: "chapterId", label: "Chương", type: "select", options: pick(chapters), number: true }, { name: "content", label: "Nội dung", type: "textarea", required: true }, { name: "sim", label: "Nhúng mô phỏng", type: "select", options: sims }, { name: "status", label: "Trạng thái", type: "select", options: options(["draft", "published", "closed"]) }],
+      validate: function (rec, row, rows) {
+        if (!chapters.some(function (c) { return c.id === rec.chapterId; })) return "Chương không tồn tại.";
+        if (rows.some(function (l) { return l.title.trim().toLowerCase() === rec.title.trim().toLowerCase() && (!row || l.id !== row.id); })) return "Tên bài giảng đã tồn tại.";
+        return "";
+      },
       actions: function (r) { return [r.status === "published" ? ["closed", "Đóng"] : ["published", "Xuất bản"], ["delete", "Xoá"]]; }
     });
   });
@@ -87,6 +92,11 @@
       sort: function (a, b) { return a.lessonId - b.lessonId || a.id - b.id; },
       columns: [["Bài", function (r) { return esc(byId(lessons, r.lessonId)); }], col("Mặt trước (câu hỏi)", "front"), col("Mặt sau (đáp án)", "back")],
       fields: [{ name: "lessonId", label: "Thuộc bài", type: "select", options: pick(lessons), number: true }, { name: "front", label: "Mặt trước (câu hỏi)", type: "textarea", required: true }, { name: "back", label: "Mặt sau (đáp án)", type: "textarea", required: true }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "closed"]) }],
+      validate: function (rec) {
+        if (!lessons.some(function (l) { return l.id === rec.lessonId; })) return "Bài giảng không tồn tại.";
+        if (rec.front.trim().toLowerCase() === rec.back.trim().toLowerCase()) return "Câu hỏi và đáp án không được trùng nhau.";
+        return "";
+      },
       actions: function (r) { return [r.status === "active" ? ["closed", "Ẩn"] : ["active", "Hiện"], ["delete", "Xoá"]]; }
     });
   });
@@ -163,7 +173,14 @@
         columns: [col("Tên bài", "title"), ["Độ khó", function (r) { return App.label(r.difficulty); }], col("Hạn", "due")],
         fields: [{ name: "title", label: "Tên bài tập", required: true }, { name: "lessonId", label: "Thuộc bài", type: "select", options: pick(lessons), number: true }, { name: "prompt", label: "Đề bài", type: "textarea", required: true }, { name: "answer", label: "Đáp số", type: "number", step: "any", required: true }, { name: "unit", label: "Đơn vị", required: true }, { name: "steps", label: "Lời giải (mỗi dòng một bước)", type: "textarea", required: true }, { name: "difficulty", label: "Độ khó", type: "select", options: options(["de", "trung_binh", "kho"]) }, { name: "due", label: "Hạn nộp", type: "date", required: true }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "closed"]) }],
         toForm: function (r) { return Object.assign({}, r, { steps: (r.steps || []).join("\n") }); },
-        fromForm: function (d) { return Object.assign({}, d, { type: "essay", steps: d.steps.split("\n").filter(Boolean) }); },
+        fromForm: function (d) { return Object.assign({}, d, { type: "essay", steps: d.steps.split("\n").map(function (s) { return s.trim(); }).filter(Boolean) }); },
+        validate: function (rec) {
+          if (!lessons.some(function (l) { return l.id === rec.lessonId; })) return "Bài giảng không tồn tại.";
+          if (!isFinite(rec.due && new Date(rec.due).getTime())) return "Hạn nộp không hợp lệ.";
+          if (typeof rec.answer !== "number" || !isFinite(rec.answer)) return "Đáp số phải là một số.";
+          if (!rec.steps.length) return "Cần ít nhất một bước lời giải.";
+          return "";
+        },
         actions: function (r) { return [r.status === "active" ? ["closed", "Đóng"] : ["active", "Mở lại"]]; }
       });
     });
@@ -173,8 +190,13 @@
         columns: [col("Tên đề", "title"), ["Số câu", function (r) { return r.questionIds.length; }], col("Phút", "minutes")],
         fields: [{ name: "title", label: "Tên đề", required: true }, { name: "questionIds", label: "Mã câu hỏi (1 đến " + questions.length + ", cách nhau dấu phẩy)", required: true }, { name: "minutes", label: "Thời gian (phút)", type: "number", min: 1, max: 180, required: true }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "cancelled"]) }],
         toForm: function (r) { return Object.assign({}, r, { questionIds: r.questionIds.join(",") }); },
-        fromForm: function (d) { return Object.assign({}, d, { questionIds: d.questionIds.split(",").map(Number) }); },
-        validate: function (rec) { return rec.questionIds.every(function (id) { return questions.some(function (q) { return q.id === id; }); }) ? "" : "Có mã câu hỏi không tồn tại."; },
+        fromForm: function (d) { return Object.assign({}, d, { questionIds: d.questionIds.split(",").map(function (s) { return s.trim(); }).filter(Boolean).map(Number) }); },
+        validate: function (rec) {
+          if (!rec.questionIds.length) return "Cần ít nhất một câu hỏi.";
+          var dup = rec.questionIds.some(function (id, i) { return rec.questionIds.indexOf(id) !== i; });
+          if (dup) return "Có mã câu hỏi bị trùng.";
+          return rec.questionIds.every(function (id) { return questions.some(function (q) { return q.id === id; }); }) ? "" : "Có mã câu hỏi không tồn tại.";
+        },
         actions: function (r) { return [r.status === "active" ? ["cancelled", "Huỷ đề"] : ["active", "Khôi phục"]]; }
       });
     });
@@ -185,7 +207,11 @@
         fields: [{ name: "text", label: "Nội dung câu hỏi", type: "textarea", required: true }, { name: "chapterId", label: "Chương", type: "select", options: pick(chapters), number: true }, { name: "options", label: "Các phương án (mỗi dòng một phương án)", type: "textarea", required: true }, { name: "answer", label: "Phương án đúng là dòng số", type: "number", min: 1, max: 6, required: true }, { name: "explain", label: "Giải thích", type: "textarea", required: true }, { name: "difficulty", label: "Độ khó", type: "select", options: options(["de", "trung_binh", "kho"]) }, { name: "status", label: "Trạng thái", type: "select", options: options(["active", "archived"]) }],
         toForm: function (r) { return Object.assign({}, r, { options: r.options.join("\n"), answer: r.answer + 1 }); },
         fromForm: function (d) { return Object.assign({}, d, { type: "choice", options: d.options.split("\n").map(function (o) { return o.trim(); }).filter(Boolean), answer: d.answer - 1 }); },
-        validate: function (rec) { return rec.options.length >= 2 && Number.isInteger(rec.answer) && rec.answer < rec.options.length ? "" : "Cần ít nhất 2 phương án và số dòng đúng phải hợp lệ."; },
+        validate: function (rec) {
+          if (rec.options.length < 2 || !Number.isInteger(rec.answer) || rec.answer < 0 || rec.answer >= rec.options.length) return "Cần ít nhất 2 phương án và số dòng đúng phải hợp lệ.";
+          var dup = rec.options.some(function (o, i) { return rec.options.indexOf(o) !== i; });
+          return dup ? "Các phương án không được trùng nhau." : "";
+        },
         actions: function (r) { return [r.status === "active" ? ["archived", "Lưu trữ"] : ["active", "Khôi phục"]]; }
       });
     });
@@ -220,7 +246,12 @@
         delete record.verdict1; delete record.verdict2;
         return record;
       },
-      validate: function (rec) { return rec.clues.every(function (k) { return k[0] && k[1]; }) ? "" : "Mỗi manh mối viết theo dạng: Tên manh mối: nội dung."; },
+      validate: function (rec) {
+        if (!rec.clues.every(function (k) { return k[0] && k[1]; })) return "Mỗi manh mối viết theo dạng: Tên manh mối: nội dung.";
+        if (typeof rec.answer !== "number" || !isFinite(rec.answer)) return "Đáp số phải là một số.";
+        if (typeof rec.tol !== "number" || !isFinite(rec.tol) || rec.tol < 0) return "Sai số cho phép phải là số không âm.";
+        return "";
+      },
       onNew: function (rec) { rec.code = "case" + Date.now(); },
       actions: function (r) { return [r.status === "active" ? ["closed", "Ẩn"] : ["active", "Hiện"], ["delete", "Xoá"]]; }
     });
