@@ -14,7 +14,7 @@
   App.loadInto(box, function () {
     return Promise.all([API.list("lessons"), API.list("learned")]).then(function (r) {
       var learned = r[1].filter(function (x) { return x.studentId === App.user.id; }).map(function (x) { return x.lessonId; });
-      var lessons = r[0].filter(function (l) { return l.status === "published" && FORMULAS[l.sim]; }).sort(function (a, b) { return a.order - b.order; });
+      var lessons = r[0].filter(function (l) { return l.status === "published" && FORMULAS[l.sim]; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
       if (!lessons.length) { box.innerHTML = App.empty("Chưa có công thức nào."); return; }
       var open = lessons.filter(function (l) { return learned.indexOf(l.id) > -1; }).length;
       box.innerHTML = "<p>Đã mở " + open + "/" + lessons.length + ' bài.</p><p><button type="button" class="btn" id="print">🖨️ In sổ</button></p><div class="grid">' + lessons.map(function (l) {
