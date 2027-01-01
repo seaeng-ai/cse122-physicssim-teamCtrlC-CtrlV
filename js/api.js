@@ -37,6 +37,39 @@
     memory = db;
     try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* bỏ qua */ }
   }
+  /* Trường bắt buộc của từng bảng khi tạo bản ghi mới */
+  var REQUIRED = {
+    users: ["name", "email", "password", "role", "status"],
+    courses: ["title", "semester", "description", "syllabus", "status"],
+    chapters: ["title", "courseId", "status"],
+    lessons: ["title", "chapterId", "content", "status"],
+    flashcards: ["lessonId", "front", "back", "status"],
+    simulations: ["title", "type", "params", "description", "status"],
+    assignments: ["title", "lessonId", "prompt", "answer", "unit", "steps", "difficulty", "due", "status"],
+    exams: ["title", "questionIds", "minutes", "status"],
+    questions: ["text", "chapterId", "options", "answer", "explain", "difficulty", "status"],
+    cases: ["title", "chapter", "story", "clues", "question", "answer", "tol", "hint", "solve", "verdict", "right", "status"],
+    learned: ["studentId", "lessonId"],
+    results: ["studentId", "title"],
+    submissions: ["studentId", "kind", "refId", "status", "createdAt"]
+  };
+  function badValue(v) {
+    if (typeof v === "function" || typeof v === "symbol" || typeof v === "undefined") return true;
+    if (typeof v === "number" && !isFinite(v)) return true;
+    if (Array.isArray(v)) return v.some(badValue);
+    if (v && typeof v === "object") return Object.keys(v).some(function (k) { return badValue(v[k]); });
+    return false;
+  }
+  function validateNew(table, data) {
+    if (typeof table !== "string" || !table || !window.SEED[table]) throw new Error("Bảng dữ liệu không tồn tại.");
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Dữ liệu tạo mới không hợp lệ.");
+    if (badValue(data)) throw new Error("Dữ liệu tạo mới chứa giá trị không hợp lệ.");
+    var missing = (REQUIRED[table] || []).filter(function (k) {
+      var v = data[k];
+      return v === undefined || v === null || (typeof v === "string" && !v.trim());
+    });
+    if (missing.length) throw new Error("Thiếu trường bắt buộc: " + missing.join(", ") + ".");
+  }
   function respond(work) {
     return new Promise(function (resolve, reject) {
       setTimeout(function () {
@@ -60,6 +93,7 @@
     },
     create: function (table, data) {
       return respond(function () {
+        validateNew(table, data);
         var db = load();
         var rows = db[table] || (db[table] = []);
         var id = rows.reduce(function (m, r) { return Math.max(m, r.id); }, 0) + 1;
