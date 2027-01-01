@@ -60,6 +60,19 @@
   });
 
   if (page === "profile") {
+    var pass = $("#pass");
+    pass.onsubmit = function (e) {
+      e.preventDefault();
+      var f = pass.elements, out = $(".form-error", pass), btn = $("button", pass);
+      out.textContent = "";
+      if (f.fresh.value.length < 6) { out.textContent = "Mật khẩu mới ít nhất 6 ký tự."; return; }
+      if (f.fresh.value !== f.again.value) { out.textContent = "Mật khẩu nhập lại không khớp."; return; }
+      btn.disabled = true;
+      API.get("users", App.user.id).then(function (u) {
+        if (!u || u.password !== f.old.value) throw new Error("Mật khẩu hiện tại không đúng.");
+        return API.update("users", App.user.id, { password: f.fresh.value }).then(function () { pass.reset(); App.toast("Đã đổi mật khẩu."); });
+      }).catch(function (err) { out.textContent = err.message; }).then(function () { btn.disabled = false; });
+    };
     form.elements.name.value = App.user.name; form.elements.email.value = App.user.email;
     $("#role").textContent = App.label(App.user.role);
     submit(function () {
@@ -81,15 +94,21 @@
   }
 
   if (page === "notifications") {
+    var onlyUnread = false;
     var draw = function () {
       App.loadInto($("#list"), function () {
         return API.list("notifications").then(function (rows) {
           var readKey = "physicssim_read_" + App.user.id, read = App.store(readKey) || [];
           rows = rows.filter(function (n) { return n.role === "all" || n.role === App.user.role; });
-          $("#list").innerHTML = rows.length ? rows.map(function (n) {
+          var unread = rows.filter(function (n) { return read.indexOf(n.id) < 0; });
+          var shown = onlyUnread ? unread : rows;
+          var bar = '<div class="chips"><button type="button" class="chip" data-tab="all" aria-pressed="' + !onlyUnread + '">Tất cả (' + rows.length + ')</button><button type="button" class="chip" data-tab="unread" aria-pressed="' + onlyUnread + '">Chưa đọc (' + unread.length + ')</button><button type="button" class="chip" id="read-all"' + (unread.length ? "" : " disabled") + ">Đánh dấu tất cả đã đọc</button></div>";
+          $("#list").innerHTML = bar + (shown.length ? shown.map(function (n) {
             var done = read.indexOf(n.id) > -1;
             return '<article class="card"><h2>' + esc(n.title) + "</h2><p>" + esc(n.body) + '</p><button type="button" class="btn small" data-id="' + n.id + '"' + (done ? " disabled" : "") + ">" + (done ? "Đã đọc" : "Đánh dấu đã đọc") + "</button></article>";
-          }).join("") : App.empty("Không có thông báo.");
+          }).join("") : App.empty("Không có thông báo."));
+          $$("#list [data-tab]").forEach(function (b) { b.onclick = function () { onlyUnread = b.dataset.tab === "unread"; draw(); }; });
+          $("#read-all").onclick = function () { App.store(readKey, read.concat(unread.map(function (n) { return n.id; }))); draw(); };
           $$("#list [data-id]").forEach(function (b) { b.onclick = function () { App.store(readKey, read.concat(Number(b.dataset.id))); draw(); }; });
         });
       });

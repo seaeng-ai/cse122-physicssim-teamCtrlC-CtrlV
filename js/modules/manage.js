@@ -62,7 +62,9 @@
     }
     function reload() { App.loadInto(out, draw); }
     if (!cfg.readOnly) $(".add", root).onclick = function () { API.list(cfg.table).then(function (rows) { edit(null, rows); }).catch(function (e) { App.toast(e.message, "error"); }); };
+    if (location.hash === "#pending" && page === "admin-users") st.value = "pending";
     q.oninput = reload; st.onchange = reload; reload();
+    if (location.hash === "#add" && page === "admin-topics" && cfg.el === "#crud") $(".add", root).click();
   }
 
   function options(list) { return list.map(function (v) { return [v, App.label(v)]; }); }
@@ -403,7 +405,7 @@
       return Promise.all([API.list("users"), API.list("simulations"), API.list("lessons"), API.list("submissions")]).then(function (r) {
         var stat = function (t, n) { return '<div class="stat">' + t + "<strong>" + n + "</strong></div>"; };
         var count = function (rows, key, val) { return rows.filter(function (x) { return x[key] === val; }).length; };
-        $("#dash").innerHTML = '<div class="readout">' + stat("Người dùng", r[0].length) + stat("Chờ duyệt", count(r[0], "status", "pending")) + stat("Thí nghiệm hoạt động", count(r[1], "status", "active")) + stat("Bài đã xuất bản", count(r[2], "status", "published")) + stat("Lượt nộp bài", r[3].length) + "</div><h2>Người dùng theo vai trò</h2>" +
+        $("#dash").innerHTML = '<div class="readout">' + stat("Người dùng", r[0].length) + stat("Chờ duyệt", count(r[0], "status", "pending")) + stat("Thí nghiệm hoạt động", count(r[1], "status", "active")) + stat("Bài đã xuất bản", count(r[2], "status", "published")) + stat("Lượt nộp bài", r[3].length) + '</div><h2>Thao tác nhanh</h2><div class="chips"><a class="chip" href="admin-topics.html#add">+ Thêm chương</a><a class="chip" href="admin-users.html#pending">Duyệt tài khoản chờ (' + count(r[0], "status", "pending") + ")</a></div><h2>Người dùng theo vai trò</h2>" +
           ["student", "teacher", "admin"].map(function (role) {
             var n = count(r[0], "role", role);
             return "<p>" + App.label(role) + ": " + n + '</p><div class="bar"><span style="width:' + (r[0].length ? n / r[0].length * 100 : 0) + '%"></span></div>';
