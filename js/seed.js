@@ -48,7 +48,7 @@ window.SEED = {
     { id: 5, chapterId: 3, type: "choice", difficulty: "trung_binh", text: "R1 = 4 Ω nối tiếp R2 = 8 Ω. Điện trở tương đương là?", options: ["2,67 Ω", "4 Ω", "12 Ω", "32 Ω"], answer: 2, explain: "Nối tiếp: R = R1 + R2 = 12 Ω.", status: "active" },
     { id: 6, chapterId: 5, type: "choice", difficulty: "kho", text: "Phản xạ toàn phần có thể xảy ra khi ánh sáng đi từ?", options: ["Không khí vào nước", "Không khí vào thuỷ tinh", "Thuỷ tinh ra không khí", "Chân không vào nước"], answer: 2, explain: "Cần đi từ môi trường chiết suất lớn sang nhỏ.", status: "active" },
     { id: 7, chapterId: 2, type: "choice", difficulty: "trung_binh", text: "Hệ nhận nhiệt 100 J và sinh công 40 J. Nội năng thay đổi?", options: ["+60 J", "+140 J", "-60 J", "-140 J"], answer: 0, explain: "ΔU = Q + A = 100 - 40 = 60 J.", status: "active" },
-    { id: 8, chapterId: 4, type: "choice", difficulty: "de", text: "Đơn vị của cảm ứng từ là?", options: ["Tesla", "Vêbe", "Henry", "Fara"], answer: 0, explain: "Cảm ứng từ B đo bằng tesla (T).", status: "active" }
+    { id: 8, chapterId: 4, type: "choice", difficulty: "de", text: "Đơn vị của cảm ứng từ là?", options: ["Tesla", "Wêb", "Henry", "Farad"], answer: 0, explain: "Cảm ứng từ B đo bằng tesla (T).", status: "active" }
   ],
   assignments: [
     { id: 1, lessonId: 1, title: "Bài tập định luật Newton", type: "essay", difficulty: "trung_binh", due: "2027-01-03", status: "active", prompt: "Vật 5 kg được kéo trên sàn ngang bằng lực 30 N, hệ số ma sát 0,2, g = 10 m/s². Tính gia tốc.", steps: ["Vẽ 4 lực: trọng lực, phản lực, lực kéo, ma sát.", "Phương đứng: N = m.g = 50 N.", "Lực ma sát: Fms = 0,2 × 50 = 10 N.", "Phương ngang: a = (30 - 10)/5 = 4 m/s²."], answer: 4, unit: "m/s²" },
