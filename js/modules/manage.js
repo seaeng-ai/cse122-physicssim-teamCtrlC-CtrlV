@@ -74,7 +74,12 @@
   if (page === "lesson-editor") need("chapters", function (chapters) {
     var sims = [["", "Không có"], ["fbd", "Biểu đồ lực"]].concat(Object.keys(Sim.TYPES).map(function (k) { return [k, Sim.TYPES[k].name]; }));
     crud({
-      el: "#crud", table: "lessons", noun: "bài giảng", onNew: function (rec, rows) { rec.order = rows.reduce(function (n, l) { return Math.max(n, l.order || 0); }, 0) + 1; }, search: "title", statuses: ["draft", "published", "closed"], defaults: { status: "draft", chapterId: 1 },
+      el: "#crud", table: "lessons", noun: "bài giảng",
+      onNew: function (rec, rows) { /* số thứ tự tính riêng trong từng chương */
+        rec.order = rows.filter(function (l) { return l.chapterId === rec.chapterId; }).reduce(function (n, l) { return Math.max(n, l.order || 0); }, 0) + 1;
+      },
+      search: "title", statuses: ["draft", "published", "closed"], defaults: { status: "draft", chapterId: 1 },
+      group: "chapterId", sort: function (a, b) { return a.chapterId - b.chapterId || a.order - b.order; },
       columns: [col("Tên bài", "title"), ["Chương", function (r) { return esc(byId(chapters, r.chapterId)); }], ["Mô phỏng", function (r) { return esc((sims.find(function (s) { return s[0] === r.sim; }) || sims[0])[1]); }]],
       fields: [{ name: "title", label: "Tên bài", required: true }, { name: "chapterId", label: "Chương", type: "select", options: pick(chapters), number: true }, { name: "content", label: "Nội dung", type: "textarea", required: true }, { name: "sim", label: "Nhúng mô phỏng", type: "select", options: sims }, { name: "status", label: "Trạng thái", type: "select", options: options(["draft", "published", "closed"]) }],
       validate: function (rec, row, rows) {
@@ -82,7 +87,7 @@
         if (rows.some(function (l) { return l.title.trim().toLowerCase() === rec.title.trim().toLowerCase() && (!row || l.id !== row.id); })) return "Tên bài giảng đã tồn tại.";
         return "";
       },
-      actions: function (r) { return [r.status === "published" ? ["closed", "Đóng"] : ["published", "Xuất bản"], ["delete", "Xoá"]]; }
+      actions: function (r) { return [["up", "↑ Lên"], ["down", "↓ Xuống"], r.status === "published" ? ["closed", "Đóng"] : ["published", "Xuất bản"], ["delete", "Xoá"]]; }
     });
   });
 
