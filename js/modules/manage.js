@@ -312,23 +312,42 @@
   if (page === "class-stats") {
     App.loadInto($("#stats"), function () {
       return Promise.all([API.list("submissions"), API.list("users"), API.list("questions")]).then(function (r) {
-        var scored = r[0].filter(function (s) { return s.score != null && s.status !== "disabled"; });
-        if (!scored.length) { $("#stats").innerHTML = App.empty("Chưa có bài được chấm."); return; }
+        /* chỉ tính điểm hợp lệ từ 0 đến 10, bỏ bài đã vô hiệu hoá */
+        var scored = r[0].filter(function (s) {
+          return s.status !== "disabled" && typeof s.score === "number" && isFinite(s.score) && s.score >= 0 && s.score <= 10;
+        });
+        if (!scored.length) {
+          $("#stats").innerHTML = App.empty("Chưa có bài được chấm.");
+          $("#weak").innerHTML = App.empty("Chưa có dữ liệu để thống kê câu hỏi khó.");
+          return;
+        }
         var mean = function (a) { return a.reduce(function (t, s) { return t + s.score; }, 0) / a.length; };
         var students = r[1].filter(function (u) { return u.role === "student" && u.status === "active"; }).map(function (u) {
           var mine = scored.filter(function (s) { return s.studentId === u.id; });
           return { name: u.name, count: mine.length, avg: mine.length ? mean(mine) : null };
         });
+        var withData = students.filter(function (s) { return s.avg != null; });
+        var passed = withData.filter(function (s) { return s.avg >= 5; }).length;
+        var failed = withData.length - passed;
+        var noData = students.length - withData.length;
+        var classAvg = withData.length ? withData.reduce(function (t, s) { return t + s.avg; }, 0) / withData.length : mean(scored);
         var exams = scored.filter(function (s) { return s.kind === "exam"; });
         var wrong = r[2].map(function (q) {
           var n = exams.filter(function (s) { return (s.wrong || []).indexOf(q.id) > -1; }).length;
           return { text: q.text, n: n };
         }).filter(function (q) { return q.n; }).sort(function (a, b) { return b.n - a.n; });
-        $("#stats").innerHTML = '<div class="readout"><div class="stat">Điểm trung bình lớp<strong>' + mean(scored).toFixed(1) + '</strong></div><div class="stat">Bài đã chấm<strong>' + scored.length + '</strong></div><div class="stat">Sinh viên cần hỗ trợ<strong>' + students.filter(function (s) { return s.avg != null && s.avg < 5; }).length + "</strong></div></div><h2>Theo sinh viên</h2>" +
-          App.table([["Họ tên", function (s) { return esc(s.name); }], ["Số bài", function (s) { return s.count; }], ["Trung bình", function (s) { return s.avg == null ? "-" : s.avg.toFixed(1); }], ["Đánh giá", function (s) { return s.avg == null ? "Chưa có dữ liệu" : s.avg < 5 ? "⚠ Yếu" : s.avg < 8 ? "Đạt" : "Tốt"; }]], students) +
-          "<h2>Câu hỏi khó (hay sai trong đề kiểm tra)</h2>" + (wrong.length ? wrong.map(function (q) {
-            return "<p>" + esc(q.text) + " (" + q.n + ' lượt sai)</p><div class="bar"><span style="width:' + Math.min(100, Math.round(q.n / exams.length * 100)) + '%"></span></div>';
-          }).join("") : App.empty("Chưa có câu nào bị sai."));
+        $("#stats").innerHTML = '<div class="readout">' +
+          '<div class="stat">Điểm trung bình lớp<strong>' + classAvg.toFixed(1) + '</strong></div>' +
+          '<div class="stat">Bài đã chấm<strong>' + scored.length + '</strong></div>' +
+          '<div class="stat">Đạt (từ 5.0)<strong>' + passed + '</strong></div>' +
+          '<div class="stat">Chưa đạt (dưới 5.0)<strong>' + failed + '</strong></div>' +
+          '<div class="stat">Chưa có điểm<strong>' + noData + '</strong></div></div>' +
+          '<h2>Theo sinh viên</h2>' +
+          App.table([["Họ tên", function (s) { return esc(s.name); }], ["Số bài", function (s) { return s.count; }], ["Trung bình", function (s) { return s.avg == null ? "-" : s.avg.toFixed(1); }], ["Đánh giá", function (s) { return s.avg == null ? "Chưa có dữ liệu" : s.avg < 5 ? "⚠ Yếu" : s.avg < 8 ? "Đạt" : "Tốt"; }]], students);
+        $("#weak").innerHTML = wrong.length ? wrong.map(function (q) {
+          var pct = exams.length ? Math.min(100, Math.round(q.n / exams.length * 100)) : 0;
+          return "<p>" + esc(q.text) + " (" + q.n + ' lượt sai)</p><div class="bar"><span style="width:' + pct + '%"></span></div>';
+        }).join("") : App.empty("Chưa có câu nào bị sai.");
       });
     });
   }
