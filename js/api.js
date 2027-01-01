@@ -12,14 +12,20 @@
       var raw = localStorage.getItem(KEY);
       if (raw) {
         var old = JSON.parse(raw);
+        var changed = false;
         /* bản dữ liệu cũ thiếu bảng mới thì bổ sung từ dữ liệu mẫu */
-        Object.keys(window.SEED).forEach(function (t) { if (!old[t]) old[t] = copy(window.SEED[t]); });
-        /* máy đã mở web từ trước: thêm thí nghiệm mẫu mới */
-        var sims = old.simulations;
-        window.SEED.simulations.forEach(function (s) {
-          if (s.type === "buoyancy" && !sims.some(function (x) { return x.type === s.type; }))
-            sims.push(Object.assign(copy(s), { id: sims.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1 }));
-        });
+        Object.keys(window.SEED).forEach(function (t) { if (!old[t]) { old[t] = copy(window.SEED[t]); changed = true; } });
+        /* chỉ thêm thí nghiệm mẫu mới một lần, để xoá rồi không bị thêm lại */
+        if (!old.migrated || !old.migrated.buoyancy) {
+          var sims = old.simulations;
+          window.SEED.simulations.forEach(function (s) {
+            if (s.type === "buoyancy" && !sims.some(function (x) { return x.type === s.type; }))
+              sims.push(Object.assign(copy(s), { id: sims.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1 }));
+          });
+          old.migrated = Object.assign({}, old.migrated, { buoyancy: true });
+          changed = true;
+        }
+        if (changed) save(old);
         return old;
       }
     } catch (e) { if (memory) return memory; }
