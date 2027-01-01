@@ -263,18 +263,27 @@
       actions: function (r) { return [r.status === "active" ? ["closed", "Ẩn"] : ["active", "Hiện"], ["delete", "Xoá"]]; }
     });
 
+    var gFilter = "";
     var grading = function () {
       App.loadInto($("#grading"), function () {
         return Promise.all([API.list("submissions"), API.list("users"), API.list("assignments")]).then(function (r) {
-          var rows = r[0].filter(function (s) { return s.kind === "assignment"; }).reverse();
-          $("#grading").innerHTML = App.table([
+          var all = r[0].filter(function (s) { return s.kind === "assignment"; }).reverse();
+          var rows = all.filter(function (s) { return !gFilter || s.status === gFilter; });
+          var pending = all.filter(function (s) { return s.status === "pending"; }).length;
+          var graded = all.filter(function (s) { return s.status === "graded" && typeof s.score === "number" && isFinite(s.score); });
+          var avg = graded.length ? graded.reduce(function (t, s) { return t + s.score; }, 0) / graded.length : null;
+          $("#grading").innerHTML = '<div class="toolbar"><label>Lọc trạng thái<select class="gf"><option value="">Tất cả</option><option value="pending">Chờ chấm</option><option value="graded">Đã chấm</option><option value="disabled">Vô hiệu hoá</option></select></label></div>' +
+            '<p>Chờ chấm: ' + pending + ' · Đã chấm: ' + graded.length + ' · Điểm trung bình: ' + (avg == null ? "-" : avg.toFixed(1)) + "</p>" +
+            App.table([
             ["Sinh viên", function (s) { return esc(byId(r[1], s.studentId)); }],
             ["Bài", function (s) { return esc(byId(r[2], s.refId)); }],
             ["Trả lời / đáp số", function (s) { var a = r[2].find(function (x) { return x.id === s.refId; }); return esc(s.answer) + " / " + (a ? esc(a.answer) : "-"); }],
-            ["Điểm", function (s) { return s.score == null ? "-" : s.score; }],
+            ["Điểm", function (s) { return s.score == null ? "-" : esc(s.score); }],
             ["Trạng thái", function (s) { return App.badge(s.status); }],
             ["Thao tác", function (s) { return '<button type="button" class="btn small" data-grade="' + s.id + '"' + (s.status === "disabled" ? " disabled" : "") + '>Chấm</button> <button type="button" class="btn small ghost" data-toggle="' + s.id + '">' + (s.status === "disabled" ? "Khôi phục" : "Vô hiệu hoá") + "</button>"; }]
           ], rows);
+          var gf = $(".gf", $("#grading")); gf.value = gFilter;
+          gf.onchange = function () { gFilter = gf.value; grading(); };
           $$("[data-toggle]").forEach(function (b) {
             b.onclick = function () {
               var s = rows.find(function (x) { return x.id === Number(b.dataset.toggle); });
