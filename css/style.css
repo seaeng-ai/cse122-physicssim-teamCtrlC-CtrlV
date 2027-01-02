@@ -103,6 +103,7 @@ footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid va
 .btn.big:not(:disabled):focus-visible{transform:translateY(-1px)}
 .btn.small:not(:disabled):hover{transform:translateY(-1px)}
 .btn.small:active:not(:disabled){transform:translateY(1px)}
+.btn.small:not(:disabled):focus-visible{transform:translateY(-1px)}
 .btn.small:focus-visible{outline-offset:3px}
 .btn.small[aria-disabled=true]{opacity:.5;cursor:not-allowed;box-shadow:none}
 .btn.green[aria-disabled=true]{opacity:.5;cursor:not-allowed;box-shadow:none}
