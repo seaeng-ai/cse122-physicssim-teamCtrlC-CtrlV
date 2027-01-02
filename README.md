@@ -7,7 +7,7 @@ Website hỗ trợ dạy và học Vật lý đại cương, viết bằng HTML,
 ## Chức năng chính
 | Vai trò | Có thể làm gì |
 |---|---|
-| Khách | Xem khoá học, thư viện thí nghiệm, hướng dẫn; vào học thử không cần đăng nhập |
+| Khách | Xem khoá học, thư viện thí nghiệm, hướng dẫn; đăng nhập để vào học |
 | Sinh viên | Học theo lộ trình, làm thí nghiệm ảo, flashcard, bài tập, đề kiểm tra, phá án vật lý, xem tiến độ |
 | Giảng viên | Soạn bài giảng, flashcard, thí nghiệm; giao và chấm bài; xem thống kê lớp |
 | Quản trị viên | Quản lý tài khoản, khoá học, chương, thứ tự bài giảng; xem số liệu và cấu hình hệ thống |
