@@ -1,13 +1,12 @@
 # Bảng kiểm kê màn hình
-
+ 
 Tổng: **29 màn hình**
-
+ 
 | Vai trò | Tệp | Màn hình | CRUD | Phụ trách | Video OBS |
 |---|---|---|---|---|---|
 | Khách | index.html | Trang chủ, demo thí nghiệm, bài mới nhất | R | SV1 | |
 | Khách | courses.html | Danh sách khoá học, lọc học kỳ | R/C | SV1 | |
 | Khách | sim-library.html | Thư viện thí nghiệm | R | SV1 | |
-| Khách | guide.html | Hướng dẫn sử dụng | R | SV1 | |
 | Sinh viên | roadmap.html | Lộ trình học mở khoá theo thứ tự | R/C | SV1 | |
 | Sinh viên | lesson-view.html | Học bài, quang học từng bước | R/C | SV1 | |
 | Sinh viên | simulation.html | Thí nghiệm ảo, lưu kết quả đo | R/C/U | SV1 | |
@@ -34,8 +33,9 @@ Tổng: **29 màn hình**
 | Dùng chung | notifications.html | Thông báo | R/U | SV3 | |
 | Dùng chung | 403.html | Không có quyền | - | SV3 | |
 | Dùng chung | 404.html | Không tìm thấy | - | SV3 | |
-
+ 
 ## Ghi chú
-
+ 
 - Lộ trình học (`roadmap.html`): mỗi chặng là một bài, mở khoá theo thứ tự. Bấm chặng để vào bài (Bài giảng, Thí nghiệm, Flashcard, Bài tập).
 - Bộ trạng thái dùng chung (đang tải, rỗng, lỗi, thành công) được dùng lại ở mọi màn hình qua `js/main.js`; kiểm tra nhanh bằng `?state=error` hoặc `?state=empty`.
+ 
