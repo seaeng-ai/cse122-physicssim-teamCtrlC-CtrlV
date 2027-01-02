@@ -111,6 +111,7 @@ footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid va
 .btn.green[aria-disabled=true]{opacity:.5;cursor:not-allowed;box-shadow:none}
 .btn.green[aria-disabled=true]{opacity:.5;cursor:not-allowed;box-shadow:none}
 .btn.big:not(:disabled):active{transform:translateY(1px)}
+.btn.big:not(:disabled):focus-visible{transform:translateY(-1px)}
 .btn.big:disabled{transform:none}
 .btn.big:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
 .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
