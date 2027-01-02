@@ -171,7 +171,7 @@ canvas{width:100%;height:auto;background:#fff;border:1px solid var(--line);borde
 .pre{white-space:pre-line}
 
 /* 7. Học tập: flashcard, biểu đồ lực, lộ trình, huy hiệu, chứng nhận */
-@media print{.flash{break-inside:avoid;page-break-inside:avoid}.flash:not(.back){break-after:avoid-page}}.flash{width:100%;min-height:160px;font-size:1.3rem;padding:16px;border:0;border-radius:var(--radius);background:var(--soft);color:var(--text);cursor:pointer;font-family:inherit}
+@media print{.flash{break-inside:avoid;page-break-inside:avoid}.flash:not(.back){break-after:avoid-page}.certificate,.certificate *{visibility:visible}.certificate{position:absolute;inset:0 0 auto 0}.certificate .btn{display:none}}.quiz-body{backface-visibility:visible}.flash{width:100%;min-height:160px;font-size:1.3rem;padding:16px;border:0;border-radius:var(--radius);background:var(--soft);color:var(--text);cursor:pointer;font-family:inherit}
 .flash.back{background:var(--primary);color:var(--on-primary)}
 .fbd{position:relative;width:100%;max-width:360px;height:320px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
 .fbd .body{position:absolute;left:50%;top:50%;width:70px;height:56px;margin:-28px 0 0 -35px;background:#94a3b8;border-radius:8px;display:grid;place-items:center;color:#111}
