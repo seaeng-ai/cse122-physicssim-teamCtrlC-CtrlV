@@ -13,7 +13,7 @@ index.html (Trang chủ)
 ├── register.html                    Đăng ký
 └── forgot-password.html             Quên mật khẩu
  
-── Sinh viên (khách vào học thử được) ──
+── Sinh viên (cần đăng nhập) ──
 ├── roadmap.html                     Lộ trình học
 │   └── lesson-view.html             Bài giảng
 ├── formulas.html                    Sổ công thức
