@@ -124,6 +124,12 @@ fieldset{border:1px solid var(--line);border-radius:var(--radius);margin:0 0 12p
 .actions > *{flex:0 1 auto}
 .actions .btn+ .btn{margin-left:0}
 .actions .btn{inline-size:auto}
+/* Nút thao tác trong bảng thí nghiệm: ưu tiên chạm và gom nhóm theo loại */
+#stage .actions{justify-content:center;margin-top:16px;padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius)}
+#stage .actions .btn{min-width:132px}
+#stage .actions .btn.ghost{min-width:120px}
+@media (max-width:420px){#stage .actions .btn{width:100%;min-width:0;flex:0 0 100%}}
+@media print{#stage .actions{display:none}}
 .form-narrow{max-width:420px;margin:0 auto}
 .form-error{color:var(--bad);min-height:1.2em;margin:6px 0}
 
