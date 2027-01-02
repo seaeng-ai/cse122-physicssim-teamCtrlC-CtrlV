@@ -100,14 +100,12 @@ footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid va
 .btn.big:active:not(:disabled){transition-property:none}
 .btn.pill:not(:disabled):focus-visible{box-shadow:0 4px 0 rgba(30,10,120,.22),0 0 0 6px rgba(245,158,11,.35)}
 .btn.big:not(:disabled):hover{transform:translateY(-1px)}
-.btn.big:not(:disabled):focus-visible{transform:translateY(-1px)}
 .btn.small:not(:disabled):hover{transform:translateY(-1px)}
 .btn.small:active:not(:disabled){transform:translateY(1px)}
 .btn.small:focus-visible{outline-offset:3px}
 .btn.small[aria-disabled=true]{opacity:.5;cursor:not-allowed;box-shadow:none}
 .btn.green[aria-disabled=true]{opacity:.5;cursor:not-allowed;box-shadow:none}
 .btn.green[aria-disabled=true]{opacity:.5;cursor:not-allowed;box-shadow:none}
-.btn.big:not(:disabled):focus-visible{transform:translateY(-1px)}
 .btn.big:not(:disabled):active{transform:translateY(1px)}
 .btn.big:disabled{transform:none}
 .btn.big:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
